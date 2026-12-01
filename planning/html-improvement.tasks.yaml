@@ -1,0 +1,704 @@
+schema_version: 1
+project: HTML in de Klas
+updated: '2026-12-01'
+purpose: >-
+  Improve the write–preview–check loop and deliver one complete path from pupil
+  submission to teacher-approved feedback, then use the pilot to guide expansion.
+usage: >-
+  This is a Director-managed backlog. Task IDs are stable. Paths are relative to
+  the HTML repository root. An allowlist may name a future file or directory.
+  Status is maintained by the Director. Release groups are milestones, not dates.
+
+baseline:
+  revisions: {html: a30ff65, js: d5b7eb1, blockly: 79a681b}
+  findings:
+    html_lint: 'The vendored checker exposes HTMLHint.HTMLHint.verify. The platform credits malformed nested markup when the intended lint stage is bypassed.'
+    html_exercises: 'Exercise 9 lacks a usable clean-session fallback. Exercise 14 accepts an incomplete copy.'
+    html_revisions: 'After a pass and a failed revision, progress can stay green while the batch PDF uses the failed snapshot. An unchecked draft can survive reload without appearing in the batch.'
+    html_workspace: 'At 375 px the preview starts far below the editor. Workspace focus, error announcements, preview isolation and English coverage need work.'
+    js_patterns: 'Multiple test fixtures, graduated syntax help, exact submission evidence, rubric revisions, teacher approval and private feedback.'
+    blockly_patterns: 'Review before download, manual school-platform handoff, on-demand model answers, practical formularium and accessible motion. Private grading implementation was unavailable for review.'
+  references:
+    - platform.html
+    - content/exercises.js
+    - content/catalog.json
+    - ../jsindeklas/TEACHER_AUTHORING.md
+    - ../jsindeklas/docs/syntax-feedback-levels.md
+    - ../jsindeklas/grading/README.md
+    - ../Blockly/assessment/assessment.js
+    - ../Blockly/evaluations/exam-engine/exam-app.js
+    - ../Blockly/content/formularium/sections.json
+    - ../Blockly/common/platform-motion.js
+    - ../Blockly/PUBLICATION.md
+  local_evidence_if_available: .harness/runs/2026-11-30-family-assessment.md
+
+workflow:
+  owner: Director
+  task_template: .harness/templates/TASK.md
+  model_settings: .harness/models.json
+  model_setup: >-
+    Resolve unset choices during the setup chat, preserve explicit overrides and
+    verify provider and host support before dispatch. YAML profiles describe work
+    and inherit the configured worker. A profile does not select a model.
+  max_active_workers: 1
+  worker_delegation: false
+  worker_summary_limit_words: 400
+  narrowed_retry_limit: 1
+  statuses: [pending, active, in_review, blocked, done, deferred]
+  eligibility: >-
+    A pending task is eligible when its dependencies are done and its decision
+    gates are satisfied. Use release order and priority as the default queue.
+    When the pilot is the active goal, prioritise its eligible prerequisites.
+    Record the actual worker or Director assignment in the run packet.
+  status_updates:
+    active: 'The Director records the assignment and the bounded task packet.'
+    in_review: 'The implementer hands over the diff and actual check results.'
+    blocked: 'Record the missing dependency, decision or required verification and the next action.'
+    done: 'The Director accepts the work after the required criteria have evidence.'
+    deferred: 'Reconsider after the pilot. Move to pending when the Director puts the work back on the queue.'
+  handoff:
+    - Record the task ID, user outcome, baseline, acceptance, allowed paths and protected paths.
+    - Provide only the relevant excerpts, known evidence and checks with expected results.
+    - Ask for files changed, actual check results, evidence paths, open issues and the next step.
+    - Close the worker before assigning any subsequent build or review. The Director owns integration.
+  review:
+    - Inspect the diff for scope, compatibility, regressions and unsupported claims.
+    - Walk the normal user entry point with a success case and a failure or recovery case relevant to the task.
+    - Run the task-specific checks and record actual outcomes, including unavailable checks.
+    - Review changed UI with keyboard and pointer, accessible status, reduced motion, and 1440 px and 375 px layouts.
+    - For evidence and grading changes, compare the exported artifact with the exact source and verify synthetic records by hand.
+    - Request one bounded correction when needed. Record unresolved issues with their impact before marking the task done or blocked.
+  evidence_fields: [task_id, baseline_revision, worker_profile, files_changed, checks_and_results, reviewer, verdict, evidence_paths, remaining_issues]
+  review_verdicts: [accept, changes_requested, blocked]
+  gate_resolution_fields: [gate_id, decision, owner, evidence_path]
+  evidence_directory: .harness/runs/
+  boundaries:
+    - Use synthetic pupil data and submission samples during development and verification.
+    - Keep real submissions, roster files, private rubrics, decisions and reports out of the repository and public site.
+    - Treat sibling code as reference material. Keep changes inside the HTML task's write allowlist.
+    - Use a local static site for normal development. Teacher tooling can run separately from the learner app.
+    - Classroom trials, changes to school-platform settings and public deployment follow the user's authorization.
+
+agent_profiles:
+  director: {role: director, focus: 'Scope, product decisions, assignments, integration, review and escalation.'}
+  repository_explorer: {role: explorer, focus: 'Read-only discovery. Trace normal entry points and cite exact source and observed behavior.'}
+  diagnostics_builder: {role: builder, focus: 'Lint adapter, DOM checks, structured diagnostic results and checker regression coverage.'}
+  curriculum_builder: {role: builder, focus: 'Dutch pupil-facing exercises, starter code, concept metadata, examples and formularium content.'}
+  workspace_builder: {role: builder, focus: 'Learner UI, localization, accessibility, responsive layout and progress presentation.'}
+  persistence_builder: {role: builder, focus: 'Draft and checked revision model, migration, storage failure and reproducible exports.'}
+  submission_builder: {role: builder, focus: 'Review and download flows, exact source evidence and recoverable exports.'}
+  grading_builder: {role: builder, focus: 'Local intake, criterion rules, teacher review and private release workflows.'}
+  motion_builder: {role: builder, focus: 'Brand tokens, context-specific motion and reduced-motion behavior.'}
+  verification_builder: {role: builder, focus: 'Small synthetic regression fixtures and reproducible local browser checks.'}
+  browser_reviewer: {role: reviewer, focus: 'Read-only verification of normal entry points, keyboard, pointer and breakpoints.'}
+  curriculum_reviewer: {role: reviewer, focus: 'Read-only comparison of prompt, starter, checks, feedback and accepted variations.'}
+  evidence_reviewer: {role: reviewer, focus: 'Read-only comparison of source, versions, export, grading decisions and release evidence.'}
+
+decision_gates:
+  pilot_brief:
+    owner: Director
+    established_by: PILOT-01
+    resolution: 'Record the selected exercise, allowed assets, pupil-facing criteria and what the teacher will review. Use a stated default for a synthetic trial.'
+    decision: 'Use exercise 10 as ex10-recept-v1 for the synthetic trial. The assessed page uses an image and two lists. Video is optional.'
+    evidence_path: planning/html-pilot.md
+  hand_in_format:
+    owner: Director
+    established_by: SUB-01
+    resolution: 'Record the file format, version fields and sample handoff. Check actual school-platform constraints before using the format in class.'
+    decision: 'Use one ZIP with answer.html, manifest.json and review.pdf for the synthetic trial. Verify ZIP acceptance before a real classroom trial.'
+    evidence_path: planning/html-submission-contract.md
+  launch_motif:
+    owner: user
+    established_by: MOT-01
+    resolution: 'Select one of the proposed HTML motifs before building, per the local LAUNCH task.'
+    decision: 'On 2026-12-01 the project owner selected A. From tags to preview.'
+    evidence_path: planning/html-launch-options.md
+  classroom_trial:
+    owner: user
+    established_by: null
+    resolution: 'Agree on class timing, assignment instructions and a private feedback channel before a real trial.'
+  assessment_expansion:
+    owner: user
+    established_by: null
+    resolution: 'Choose whether the pilot warrants timed or variant-based assessment and what help is permitted.'
+
+releases:
+  - id: reliability
+    outcome: 'Feedback works, current exercises behave as written, and saved work has a clear revision.'
+    completion_tasks: [QA-01, CHK-01, CHK-02, CHK-03, CAT-01, PROG-01, PROG-02, PRE-01]
+  - id: learner_workflow
+    outcome: 'Pupils can move from an error to a revision and use the workspace on narrow screens and by keyboard.'
+    completion_tasks: [FB-01, FB-02, REF-01, UX-01, UX-02]
+  - id: submission_pilot
+    outcome: 'One synthesis assignment runs end to end with synthetic pupils before any classroom trial.'
+    completion_tasks: [PILOT-01, SUB-01, SUB-02, SUB-03, SUB-04, GRD-01, GRD-02, GRD-03, RET-01, RET-02, REL-01, QA-02]
+  - id: classroom_and_polish
+    outcome: 'Apply shared motion patterns and verify the chosen classroom handoff.'
+    completion_tasks: [MOT-01, MOT-02, MOT-03, PILOT-02]
+  - id: expansion
+    outcome: 'Extend curriculum and assessment based on the pilot.'
+    completion_tasks: [EXT-01, EXT-02, EXT-03]
+
+tasks:
+  QA-01:
+    title: Establish a reproducible HTML smoke check
+    priority: P0
+    status: done
+    depends_on: []
+    gates: []
+    agent: verification_builder
+    reviewer: browser_reviewer
+    paths: [scripts/check-html-workspace.cjs, tests/fixtures/html/]
+    outcome: 'A clean synthetic browser session records the current write, check, save, reload and download behavior.'
+    acceptance:
+      - Exercise navigation, a live preview update, reload persistence and an HTML or PDF download are verified through the UI.
+      - Checks use local assets and an isolated browser profile. Known failures have explicit expected outcomes or separate reproduction steps.
+    review_checks:
+      - Run the proposed smoke command from a fresh working copy using the documented browser dependency.
+      - Check that a missing browser gives a clear result and that the script emits useful assertion context.
+
+  CHK-01:
+    title: Restore the bundled HTMLHint diagnostic stage
+    priority: P0
+    status: done
+    depends_on: []
+    gates: []
+    agent: diagnostics_builder
+    reviewer: browser_reviewer
+    paths: [platform.html, scripts/check-html-workspace.cjs, tests/fixtures/html/lint/]
+    read_paths: [assets/vendor/htmlhint/htmlhint.min.js]
+    outcome: 'HTML syntax diagnostics run against the vendored browser bundle.'
+    acceptance:
+      - A mismatched closing tag produces a syntax diagnostic in the normal Check flow. Valid nested markup still passes.
+      - Linter unavailability or failure is visible. The app identifies which checks it could complete.
+    review_checks:
+      - Check malformed and valid fixtures through the learner button using the real vendored script.
+      - Block the checker asset in a synthetic browser context and confirm the diagnostic status and continued draft access.
+
+  CHK-02:
+    title: Fix the video exercise starter and its checks
+    priority: P0
+    status: done
+    depends_on: [CHK-01]
+    gates: []
+    agent: curriculum_builder
+    reviewer: curriculum_reviewer
+    paths: [content/exercises.js, platform.html, tests/fixtures/html/ex09/]
+    outcome: 'Exercise 9 is understandable and usable with or without saved work from exercise 8.'
+    acceptance:
+      - A fresh session starts with valid scaffold markup. The editor explains which part the pupil should change.
+      - Existing exercise 8 work can seed a new exercise 9. An existing exercise 9 draft takes precedence.
+      - The checker and prompt agree on required iframe markup. The prompt explains that media also depends on browser and school network availability.
+    review_checks:
+      - Open exercise 9 in a fresh profile, with an exercise 8 draft, and with both drafts. Compare editor content in each case.
+      - Check complete markup and absent source. Verify that the exercise makes no claim about successful playback based on syntax alone.
+
+  CHK-03:
+    title: Align exact-copy feedback with exercise 14
+    priority: P0
+    status: done
+    depends_on: [CHK-01]
+    gates: []
+    agent: diagnostics_builder
+    reviewer: curriculum_reviewer
+    paths: [content/exercises.js, platform.html, tests/fixtures/html/ex14/]
+    outcome: 'A pass reflects the promised text and formatting criteria.'
+    acceptance:
+      - Required text, order and targeted inline markup are checked where the prompt promises exact reproduction.
+      - The checker documents supported equivalents and insignificant whitespace. The previous incomplete reproduction fails with a useful message.
+    review_checks:
+      - Run a faithful solution, an allowed variation, a missing paragraph, swapped text and misplaced emphasis.
+      - Check that each failure identifies a criterion the pupil can find in the assignment.
+
+  CAT-01:
+    title: Give course content one source of truth and stable IDs
+    priority: P0
+    status: done
+    depends_on: [CHK-02, CHK-03]
+    gates: []
+    agent: curriculum_builder
+    reviewer: curriculum_reviewer
+    paths: [content/, platform.html, scripts/check-content.cjs, tests/fixtures/html/content/]
+    outcome: 'The course can be edited or reordered without mixing up saved exercises or allowing silent metadata drift.'
+    acceptance:
+      - One source owns order, stable IDs, chapter and concept references. Any secondary catalog is generated or checked against that source.
+      - Validation catches duplicate IDs, invalid checks and unknown references. Record the legacy index-to-ID mapping for all 14 exercises.
+      - The published app keeps its existing entry points and opens with its local course data.
+    review_checks:
+      - Verify the learner list and catalog agree with the original numbering and names.
+      - Inject duplicate IDs and broken references into synthetic content and confirm validation fails with a useful location.
+
+  PROG-01:
+    title: Distinguish draft, last checked and last passing revisions
+    priority: P0
+    status: done
+    depends_on: [CAT-01, QA-01]
+    gates: []
+    agent: persistence_builder
+    reviewer: evidence_reviewer
+    paths: [platform.html, assets/js/progress.js, scripts/check-html-workspace.cjs, tests/fixtures/html/storage/]
+    outcome: 'Progress describes the exact revision a pupil is editing or reviewing.'
+    acceptance:
+      - Saved records use stable exercise IDs and preserve historical passing evidence separately from the latest check and draft.
+      - Legacy records migrate without losing code, attempts, time, status or snapshots. Repeated initialization is safe.
+      - Current status changes coherently on edit, check, exercise switch and reload. The batch selector can consume a named revision.
+    review_checks:
+      - Replay pass, edit, fail, unchecked edit, reload and return to the exercise. Inspect visible status and the stored revision selected at each step.
+      - Migrate a synthetic legacy profile twice and confirm unchanged content and metrics.
+
+  PROG-02:
+    title: Make autosave and recovery visible
+    priority: P1
+    status: done
+    depends_on: [PROG-01]
+    gates: []
+    agent: persistence_builder
+    reviewer: browser_reviewer
+    paths: [platform.html, assets/js/progress.js, scripts/check-html-workspace.cjs, tests/fixtures/html/storage/]
+    outcome: 'Pupils know when work is saved and can recover or export during a storage failure.'
+    acceptance:
+      - Save status distinguishes saved, unsaved and unavailable storage. A storage failure leaves the current draft editable and exportable.
+      - Exercise switching and the tour preserve the right draft. Reset scope is explicit and leaves unrelated work intact.
+    review_checks:
+      - Force quota and denied-storage errors with synthetic data. Check the message, editing, retry and HTML download.
+      - Exercise both reset choices and return from the tour after making unsaved changes.
+
+  PRE-01:
+    title: Isolate the preview and keep core examples local
+    priority: P0
+    status: done
+    depends_on: [QA-01]
+    gates: []
+    agent: workspace_builder
+    reviewer: browser_reviewer
+    paths: [platform.html, assets/js/preview.js, assets/learning/, content/exercises.js, tests/fixtures/html/preview/]
+    outcome: 'Learner markup stays in an isolated preview, with predictable behavior when media is unavailable.'
+    acceptance:
+      - Preview restrictions are owned by the application. The frame keeps the isolation needed for rendering HTML and the supported course media.
+      - Core image exercises have predictable local examples. Media availability is distinct from exercise correctness.
+      - The downloaded HTML retains the original pupil source.
+    review_checks:
+      - Verify the frame restrictions and test plain HTML, a local image, an approved embed and an unavailable resource.
+      - Verify normal editor, progress and download behavior after the preview restrictions change.
+
+  FB-01:
+    title: Give HTML diagnostics clear categories and next steps
+    priority: P1
+    status: done
+    depends_on: [CHK-01, CHK-02, CHK-03, PRE-01, PROG-01]
+    gates: []
+    agent: diagnostics_builder
+    reviewer: curriculum_reviewer
+    paths: [platform.html, assets/js/diagnostics.js, content/, tests/fixtures/html/feedback/]
+    outcome: 'Pupils can tell what went wrong, where to look and what to try next.'
+    acceptance:
+      - Messages distinguish syntax or nesting errors, missing requirements, style advice and unavailable media.
+      - Use a reliable source location when available, a pupil-facing explanation and one next step. Include a stable concept link target.
+      - The check action label reflects checking. Live preview and editing continue during feedback.
+    review_checks:
+      - Verify representative cases from each category, simultaneous errors, a passing revision and a case without reliable line data.
+      - Read each result against the exercise and confirm permitted variants receive the expected outcome.
+
+  FB-02:
+    title: Localize the core pupil workflow explicitly
+    priority: P1
+    status: done
+    depends_on: [CAT-01, FB-01]
+    gates: []
+    agent: workspace_builder
+    reviewer: curriculum_reviewer
+    paths: [platform.html, index.html, en.html, assets/js/i18n.js, content/, tests/fixtures/html/i18n/]
+    outcome: 'Pupils who choose English can follow the supported workspace and know the language of lesson content.'
+    acceptance:
+      - Translate the common controls, live feedback, headings and accessible names through explicit message keys.
+      - State lesson and export language where content has not been translated. Pupil-authored text and source stay intact.
+    review_checks:
+      - Switch NL to EN and back after rendering, an error, a save and a reset confirmation. Inspect visible and accessible names.
+      - Confirm exercise data, stored code and filename rules survive the switch.
+
+  REF-01:
+    title: Connect diagnostics and exercises to the formularium
+    priority: P1
+    status: done
+    depends_on: [FB-01, FB-02]
+    gates: []
+    agent: curriculum_builder
+    reviewer: curriculum_reviewer
+    paths: [platform.html, content/formularium/, assets/js/formularium.js, tests/fixtures/html/feedback/]
+    outcome: 'Pupils can jump from an exercise or an error to the relevant example and return to their work.'
+    acceptance:
+      - Stable topics cover structure, nesting, links, images and alternative text, lists, and embeds.
+      - Add short wrong/right examples, the expected preview difference and a quick check before submission.
+      - Contextual entries preserve the draft and restore focus to the opening control.
+    review_checks:
+      - Open the general reference and a specific topic from an error with keyboard and pointer. Close via button and Escape.
+      - Compare examples with the checker rules and verify that valid alternatives remain valid.
+
+  UX-01:
+    title: Make the learner workspace keyboard accessible
+    priority: P1
+    status: done
+    depends_on: [FB-01]
+    gates: []
+    agent: workspace_builder
+    reviewer: browser_reviewer
+    paths: [platform.html, assets/css/workspace.css, assets/js/workspace.js, scripts/check-html-workspace.cjs]
+    outcome: 'A pupil can navigate, edit, check, use help and export with a keyboard.'
+    acceptance:
+      - Add a skip link, visible focus, an editor exit path, meaningful progress labels and status announcements.
+      - Verify dialogs hold focus while open and restore focus on close. Escape dismisses a choice dialog without committing a navigation action.
+      - Give the pane divider a keyboard alternative or an equivalent accessible layout control.
+    review_checks:
+      - Complete the full learner path with Tab, Shift+Tab, Enter and Escape. Verify focus on returning from PDF and help dialogs.
+      - Inspect the accessibility tree and verify that feedback is announced once without moving the editing caret.
+
+  UX-02:
+    title: Put assignment, code and preview within reach on mobile
+    priority: P1
+    status: done
+    depends_on: [UX-01, PRE-01]
+    gates: []
+    agent: workspace_builder
+    reviewer: browser_reviewer
+    paths: [platform.html, assets/css/workspace.css, assets/js/workspace.js, scripts/check-html-workspace.cjs]
+    outcome: 'Pupils can switch among Opgave, Code and Preview without scrolling past the full workspace.'
+    acceptance:
+      - Narrow layouts expose accessible view controls and a nearby Check action. Draft, caret and relevant scroll position survive switching.
+      - Wide layouts keep side-by-side editing and preview. Navigation actions and progress remain easy to find.
+    review_checks:
+      - Compare 375 px and 1440 px with short and long exercises, keyboard and pointer, and an open preview.
+      - Resize while editing and after a check. Confirm focus, panel state and draft content remain coherent.
+
+  PILOT-01:
+    title: Define one end-to-end synthesis assignment
+    priority: P1
+    status: done
+    depends_on: [CAT-01]
+    gates: []
+    agent: curriculum_builder
+    reviewer: curriculum_reviewer
+    paths: [content/, assets/learning/, planning/html-pilot.md, tests/fixtures/html/pilot/]
+    outcome: 'One short assignment has a teachable objective, testable criteria and an agreed review boundary.'
+    acceptance:
+      - Start from exercise 10 as a candidate. Document the final choice, starter, asset requirements and estimated classroom time.
+      - Define machine-checkable criteria and teacher judgement criteria in pupil-facing language. Include a worked example pupils can reveal after checking.
+      - Prepare synthetic successful, partial and revised submissions for the grading and feedback tasks.
+    review_checks:
+      - Walk the assignment from a fresh learner profile and compare rubric wording with the prompt.
+      - Check that a genuine alternative solution meets the intended criteria and that the worked example is clearly labelled.
+
+  SUB-01:
+    title: Define a versioned submission format and artifact contract
+    priority: P1
+    status: done
+    depends_on: [PILOT-01, PROG-01]
+    gates: [pilot_brief]
+    agent: repository_explorer
+    reviewer: evidence_reviewer
+    paths: []
+    read_paths: [platform.html, ../jsindeklas/grading/README.md, ../Blockly/assessment/assessment.js]
+    outcome: 'The Director records a compact handoff contract based on JS and Blockly and the needs of the HTML assignment.'
+    acceptance:
+      - Specify exercise and rubric revisions, source bytes, draft or checked state, check summary and minimum required identity metadata.
+      - Decide how the original HTML, machine-readable evidence and human-readable review travel together. Provide a synthetic sample and school-platform assumption.
+      - Define how legacy PDF-only exports are labelled, how versions compare, and what a source fingerprint can establish about file consistency.
+    review_checks:
+      - Walk through an unchanged download, a later code revision, a legacy PDF, a blank answer and a malformed or unsupported package.
+      - Check that the proposed format can support local review and a future manual upload without claiming delivery acknowledgement.
+    director_output: planning/html-submission-contract.md
+
+  SUB-02:
+    title: Build frozen submission artifacts and repeatable downloads
+    priority: P1
+    status: done
+    depends_on: [SUB-01, PROG-02, FB-01, PRE-01]
+    gates: [hand_in_format]
+    agent: submission_builder
+    reviewer: evidence_reviewer
+    paths: [platform.html, assets/js/submission.js, assets/js/pdf-export.js, tests/fixtures/html/submissions/]
+    outcome: 'A confirmed submission exports the exact revision and can be downloaded again without silently picking up edits.'
+    acceptance:
+      - Artifacts preserve the reviewed source, exercise revision and recorded check evidence according to the contract.
+      - Unchecked drafts and failed checks carry explicit labels. Preview text or images, if included, identify the same source revision.
+      - An export error preserves the frozen attempt and offers retry. A subsequent revision is a separate submission choice.
+    review_checks:
+      - Compare artifacts before and after a subsequent edit. Verify exact source bytes, metadata and repeat-download identity.
+      - Simulate a failed first download, retry it and confirm missing optional preview evidence is clearly labelled.
+
+  SUB-03:
+    title: Add a review screen and pupil hand-in instructions
+    priority: P1
+    status: done
+    depends_on: [SUB-02, UX-01]
+    gates: [hand_in_format]
+    agent: submission_builder
+    reviewer: browser_reviewer
+    paths: [platform.html, assets/js/submission.js, assets/js/workspace.js, assets/js/i18n.js, assets/css/workspace.css, content/exercises.js, scripts/check-html-workspace.cjs]
+    outcome: 'A pupil can check the chosen version, download it and follow clear instructions for the school assignment.'
+    acceptance:
+      - Show the selected revision, completion state, file name and the configured manual upload instructions. Identify work that changed since its last check.
+      - Keep editing available before final confirmation. Clearly distinguish a local download from school-platform receipt.
+    review_checks:
+      - On desktop and mobile, cancel review, revise, confirm, download and re-download with a keyboard-only pass.
+      - Verify a missing school link, a synthetic configured link and an interrupted download without using a real account.
+
+  SUB-04:
+    title: Align batch PDF export with the revision policy
+    priority: P1
+    status: done
+    depends_on: [PROG-01, SUB-02]
+    gates: [hand_in_format]
+    agent: submission_builder
+    reviewer: evidence_reviewer
+    paths: [platform.html, assets/js/pdf-export.js, assets/js/submission.js, tests/fixtures/html/submissions/]
+    outcome: 'A pupil and teacher can tell which version of each exercise appears in the batch PDF.'
+    acceptance:
+      - Show the included exercise versions and mark unchecked, failed, passed or omitted work explicitly.
+      - Preserve the existing day-batch use case with an explicit date and selection policy. Maintain readability and the teacher feedback section where promised.
+    review_checks:
+      - Export mixed checks across exercises and dates, including pass then fail and later unchecked edits. Compare each report section with the chosen source.
+      - Visually check pagination and long HTML lines in a synthetic exported report.
+
+  GRD-01:
+    title: Import HTML submissions into a local review workspace
+    priority: P1
+    status: done
+    depends_on: [SUB-02]
+    gates: [hand_in_format]
+    agent: grading_builder
+    reviewer: evidence_reviewer
+    paths: [grading/, tests/grading/]
+    outcome: 'A teacher can import the pilot’s files locally and see what arrived.'
+    acceptance:
+      - Validate the package structure and versions. Flag duplicates, malformed files, conflicts and unsupported revisions.
+      - Preserve source evidence and record import provenance. Treat submitted markup as data during review.
+      - Support a synthetic single submission and a class batch. Keep imported originals and their derivative files in a teacher-local workspace.
+    review_checks:
+      - Import valid, incomplete, duplicate and conflicting synthetic submissions twice. Compare audit records and imported source hashes.
+      - Check handling of unsupported versions, unexpected files and a package that exceeds documented input bounds.
+
+  GRD-02:
+    title: Turn the pilot criteria into a versioned grading rubric
+    priority: P1
+    status: done
+    depends_on: [GRD-01, PILOT-01, FB-01]
+    gates: [pilot_brief]
+    agent: grading_builder
+    reviewer: curriculum_reviewer
+    paths: [grading/, tests/grading/]
+    outcome: 'Checks propose evidence per criterion and the teacher owns the mark.'
+    acceptance:
+      - Bind each grading run to the exercise revision and rubric. Separate deterministic criteria from teacher judgement.
+      - Evaluate criteria independently. A malformed tag does not erase independently visible evidence about page structure or writing.
+      - Calibrate expected results using complete, partial, valid alternative and borderline synthetic work.
+    review_checks:
+      - Compare proposals with a manual scoring pass on the calibrated examples.
+      - Verify that an unknown revision is flagged and that changing a rubric creates a distinguishable review version.
+
+  GRD-03:
+    title: Give teachers a local review and approval workflow
+    priority: P1
+    status: done
+    depends_on: [GRD-02]
+    gates: []
+    agent: grading_builder
+    reviewer: evidence_reviewer
+    paths: [grading/, tests/grading/]
+    outcome: 'A teacher can review source, adjust proposed marks and approve the result.'
+    acceptance:
+      - Show the imported source, evidence and proposal together. Keep teacher decisions, changes and approval linked to the reviewed revision.
+      - Reopening an unfinished review restores it. Correcting an approved result creates a clearly distinguishable revision.
+    review_checks:
+      - Review, override, save, reopen, approve and revise an example. Confirm source linkage and decision history at each step.
+      - Check interrupted and repeated actions using synthetic results.
+
+  RET-01:
+    title: Draft feedback grounded in the submitted HTML
+    priority: P1
+    status: done
+    depends_on: [GRD-03]
+    gates: []
+    agent: grading_builder
+    reviewer: curriculum_reviewer
+    paths: [grading/, tests/grading/]
+    outcome: 'Each pupil receives one evidenced strength and one achievable next step where the evidence supports them.'
+    acceptance:
+      - Drafts refer to observable pupil-authored work and use age-appropriate wording.
+      - The workflow clearly handles blank work and scarce evidence. Teacher edits and approval precede release.
+      - The learner copy contains feedback and necessary assignment context, with internal review notes kept in the local dossier.
+    review_checks:
+      - Compare strength and next step against the exact source for successful, partial and blank work.
+      - Check that an override, teacher wording change and later revision appear in the intended learner copy.
+
+  RET-02:
+    title: Produce private learner copies ready for the school platform
+    priority: P1
+    status: done
+    depends_on: [RET-01]
+    gates: []
+    agent: grading_builder
+    reviewer: evidence_reviewer
+    paths: [grading/, tests/grading/]
+    outcome: 'A teacher can export approved feedback per pupil and identify missing or unapproved work.'
+    acceptance:
+      - Export approved copies with stable filenames and version context. Unapproved copies stay in review.
+      - Record what was exported and make repeat export predictable. The teacher controls delivery through the chosen private channel.
+    review_checks:
+      - Run a mixed synthetic class with approved, unapproved, missing and corrected work. Compare the output list and disclosures.
+      - Inspect a learner copy visually and check that it contains neither classmates' data nor private reviewer notes.
+
+  REL-01:
+    title: Verify the public learner bundle and local teacher boundary
+    priority: P1
+    status: done
+    depends_on: [SUB-03, SUB-04, RET-02, REF-01, UX-02]
+    gates: []
+    agent: verification_builder
+    reviewer: evidence_reviewer
+    paths: [scripts/check-public-site.cjs, planning/html-publication.md, tests/fixtures/html/publication/]
+    outcome: 'The static learner site can be packaged and checked independently of teacher files.'
+    acceptance:
+      - Check public application references and explicitly scoped assets. A synthetic private record inside the proposed bundle fails verification.
+      - Record the local build or packaging check and expected release contents. Validate learner entry points and required assets from the clean bundle.
+    review_checks:
+      - Verify a clean synthetic public bundle and a second bundle with a private fixture or missing asset.
+      - Start the packaged learner app and open the pilot exercise, help and export flow.
+
+  QA-02:
+    title: Verify the complete synthetic submission-to-feedback pilot
+    priority: P1
+    status: done
+    depends_on: [QA-01, SUB-03, RET-02]
+    gates: [pilot_brief, hand_in_format]
+    agent: verification_builder
+    reviewer: evidence_reviewer
+    paths: [scripts/check-html-pilot.cjs, scripts/check-html-workspace.cjs, tests/grading/, tests/fixtures/html/pilot/]
+    outcome: 'The Director can trace a synthetic pupil revision from editor to approved feedback.'
+    acceptance:
+      - Cover the normal pupil check, save, review, download, teacher intake, score review, feedback approval and export path.
+      - Cover a changed draft, a failed check, a retried download, a duplicate import and an unapproved feedback card.
+      - Record the exact test results and unresolved school-browser or school-platform assumptions.
+    review_checks:
+      - Independently replay one polished and one partial submission through the real entry points.
+      - Compare the original source, exported revision, criterion evidence and feedback copy in the synthetic run.
+
+  MOT-01:
+    title: Propose HTML-specific launch motifs
+    priority: P2
+    status: done
+    depends_on: []
+    gates: []
+    agent: director
+    reviewer: director
+    paths: [planning/html-launch-options.md]
+    read_paths: [brand_motion.md, .harness/policies/brand.md]
+    outcome: 'The user can choose from two or three motifs tied to the HTML workspace.'
+    acceptance:
+      - Explain the connection to markup or preview and describe the assembly, colour accent and reduced-motion treatment.
+      - Present options such as tags becoming a browser frame or document elements assembling into a page.
+    review_checks:
+      - Map each option to the brand baseline and verify its distinctiveness from JavaScript braces and Blockly’s loop block.
+
+  MOT-02:
+    title: Implement the chosen launch mark and accessible dismissal
+    priority: P2
+    status: done
+    depends_on: [MOT-01, UX-01, FB-02]
+    gates: [launch_motif]
+    agent: motion_builder
+    reviewer: browser_reviewer
+    paths: [index.html, en.html, platform.html, assets/css/launch.css, assets/js/launch.js, scripts/check-public-site.cjs, scripts/check-html-workspace.cjs]
+    outcome: 'HTML has a recognizable opening that pupils can skip immediately.'
+    acceptance:
+      - Use the chosen motif and local brand assets. Implement the local LAUNCH rules for timing, skip, focus, hidden tabs and reduced motion.
+      - Keep the underlying page inert during the launch and restore its interaction and focus when the panel closes.
+    review_checks:
+      - Record mid-animation and resting states at 1440 px and 375 px. Check a fresh session, subsequent navigation and a hidden tab.
+      - Test keyboard and pointer dismissal, reduced-motion fades and editor access after dismissal.
+
+  MOT-03:
+    title: Apply purposeful motion to the daily learner workflow
+    priority: P2
+    status: done
+    depends_on: [UX-02, FB-01, PROG-02, SUB-03]
+    gates: []
+    agent: motion_builder
+    reviewer: browser_reviewer
+    paths: [platform.html, assets/css/workspace.css, assets/js/workspace.js, assets/js/motion.js, assets/js/submission.js, scripts/check-public-site.cjs, scripts/check-html-workspace.cjs]
+    outcome: 'Navigation, feedback and save states use family motion patterns without adding friction to editing.'
+    acceptance:
+      - Add a moving active indicator, a brief feedback reveal and announced loading where work genuinely takes time.
+      - Keep input, focus and saving immediate. Rapid changes settle on the latest selection. Reduced-motion behavior uses purposeful fades.
+    review_checks:
+      - Switch rapidly across exercises and mobile panels, resize, and trigger save and feedback during a transition.
+      - Repeat with reduced motion and confirm the final visible panel, focus and message agree with the latest action.
+
+  PILOT-02:
+    title: Run and debrief a limited classroom trial
+    priority: P2
+    status: pending
+    depends_on: [QA-02, REL-01]
+    gates: [classroom_trial]
+    agent: director
+    reviewer: director
+    paths: [planning/html-pilot.md]
+    director_output: planning/html-pilot.md
+    outcome: 'Real classroom feedback informs the next round of HTML work.'
+    acceptance:
+      - Trial instructions cover the assignment, supported browser, sample submission, teacher workflow and private feedback delivery.
+      - Collect aggregate observations on confusing diagnostics, incomplete submissions, review time and pupil next steps.
+      - Record the fix list and release decision without including personal records.
+    review_checks:
+      - Confirm the school-browser and school-platform assumptions with the authorized trial.
+      - Compare classroom friction with the synthetic results and prioritise follow-up by impact.
+
+  EXT-01:
+    title: Extend the course with links and a small multi-page project
+    priority: P3
+    status: deferred
+    depends_on: [PILOT-02]
+    gates: []
+    agent: curriculum_builder
+    reviewer: curriculum_reviewer
+    paths: [content/, assets/learning/, platform.html, tests/fixtures/html/content/]
+    director_output: planning/html-extension-readiness.md
+    outcome: 'Pupils can use one page as the starting point for a small site and a later CSS or JavaScript activity.'
+    acceptance:
+      - Teach descriptive link text, relative paths and page structure with local assets and a coherent final project.
+      - Define previews, checks and export for the new exercise scope before it appears in the learner catalog.
+    review_checks:
+      - Complete the project from a clean start. Verify valid alternate link names, broken relative paths and usable exported files.
+
+  EXT-02:
+    title: Add class-level feedback summaries if the pilot supports them
+    priority: P3
+    status: deferred
+    depends_on: [PILOT-02, RET-02]
+    gates: []
+    agent: grading_builder
+    reviewer: evidence_reviewer
+    paths: [grading/, tests/grading/]
+    director_output: planning/html-extension-readiness.md
+    outcome: 'A teacher can choose a follow-up lesson using recurring rubric and feedback patterns.'
+    acceptance:
+      - A private report counts common issues from the applicable approved revisions, with clear denominators and missing-work counts.
+      - Keep draft decisions and superseded revisions out of the aggregate by default.
+    review_checks:
+      - Compare the report with a hand-counted synthetic class that includes revisions and missing work.
+
+  EXT-03:
+    title: Plan timed practice and assessment variants if needed
+    priority: P3
+    status: deferred
+    depends_on: [PILOT-02, QA-02]
+    gates: [assessment_expansion]
+    agent: director
+    reviewer: director
+    paths: [planning/html-assessment-expansion.md]
+    director_output: planning/html-assessment-expansion.md
+    outcome: 'A reviewed design exists for timing, revisioned variants and permitted help before any implementation.'
+    acceptance:
+      - Select practice versus formal assessment behavior, allowed formularium and diagnostic help, timing and recovery policy, and any school-browser requirement.
+      - Define variant equivalence, review criteria and release checks for exports and supported environments.
+    review_checks:
+      - Walk through timer expiry, reload, late export, different help levels and equivalent variants with synthetic scenarios.

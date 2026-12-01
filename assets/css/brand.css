@@ -1,0 +1,78 @@
+:root {
+  --brand: #5200ff;
+  --brand-dark: #3700b3;
+  --accent: #3dffd0;
+  --brand-purple: var(--brand);
+  --brand-purple-dark: var(--brand-dark);
+  --brand-aqua: var(--accent);
+  --brand-purple-rgb: 82, 0, 255;
+  --brand-aqua-rgb: 61, 255, 208;
+  --brand-purple-soft: #f7f3ff;
+  --brand-aqua-soft: #dffff7;
+  --ink: #160033;
+  --text: #1d1930;
+  --muted: #625b70;
+  --bg: #f8f7f3;
+  --surface: #fff;
+  --brand-white: var(--surface);
+  --panel: var(--surface);
+  --card: var(--surface);
+  --panel-soft: var(--brand-purple-soft);
+  --line: #e2ddea;
+  --border: var(--line);
+  --shadow: 0 18px 55px rgba(32, 20, 54, .10);
+  --focus-ring: var(--brand-purple-dark);
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --radius-small: 10px;
+  --radius-control: 12px;
+  --radius-panel: 14px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --motion-fast: 150ms;
+  --motion-medium: 260ms;
+  --motion-slow: 520ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:where(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(a[href], button):where(.btn, .tree-node, .menu-button, .brand-btn, .run-btn, .small-btn, .fab-help, .exercise-btn, .modal-btn):not(:disabled) {
+    transition: transform var(--motion-fast) var(--ease-standard), opacity var(--motion-fast) var(--ease-standard);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :where(a[href], button):where(.btn, .tree-node, .menu-button, .brand-btn, .run-btn, .small-btn, .fab-help, .exercise-btn, .modal-btn):not(:disabled):hover:not(:focus-visible) {
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root { scroll-behavior: auto; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  :where(a[href], button):where(.btn, .tree-node, .menu-button, .brand-btn, .run-btn, .small-btn, .fab-help, .exercise-btn, .modal-btn):not(:disabled) {
+    transition-property: opacity;
+  }
+  :where(a[href], button):where(.btn, .tree-node, .menu-button, .brand-btn, .run-btn, .small-btn, .fab-help, .exercise-btn, .modal-btn):not(:disabled):hover:not(:focus-visible) {
+    opacity: .94;
+  }
+}
+
+details[open] > :not(summary), .nav-panel.is-open {
+  animation: htmlk-detail-fade var(--motion-fast) var(--ease-out) both;
+}
+
+@keyframes htmlk-detail-fade {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}

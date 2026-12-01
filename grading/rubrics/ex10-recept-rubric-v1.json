@@ -1,0 +1,19 @@
+{
+  "exerciseId": "ex10-synthese-gerecht",
+  "exerciseRevision": "ex10-recept-v1",
+  "revision": "ex10-recept-rubric-v1",
+  "criteria": [
+    { "id": "document", "kind": "deterministic", "label": "Doctype en expliciete documenttags" },
+    { "id": "tab_title", "kind": "deterministic", "label": "Ingevulde titel in de head" },
+    { "id": "headings", "kind": "deterministic", "label": "Hoofdkop en tussenkop bevatten tekst" },
+    { "id": "intro", "kind": "deterministic", "label": "Alinea met tekst" },
+    { "id": "image_source", "kind": "deterministic", "label": "Afbeelding met ingevulde bron" },
+    { "id": "image_alt", "kind": "deterministic", "label": "Afbeelding met ingevulde alt-tekst" },
+    { "id": "ingredients", "kind": "deterministic", "label": "Minstens drie directe ingrediëntenitems in één ul" },
+    { "id": "steps", "kind": "deterministic", "label": "Minstens drie directe bereidingsitems in één ol" },
+    { "id": "syntax_review", "kind": "teacher", "label": "HTML-syntax en samenhang van de bron" },
+    { "id": "structure_quality", "kind": "teacher", "label": "Duidelijke opbouw voor een klasgenoot" },
+    { "id": "image_quality", "kind": "teacher", "label": "Passende afbeelding en betekenisvolle alt-tekst" },
+    { "id": "instructions_quality", "kind": "teacher", "label": "Duidelijke ingrediënten en uitvoerbare volgorde" }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "synthetic": true,
+  "learnerCode": "PUBLICATION-BOUNDARY-TEST",
+  "internalNotes": "Synthetic private feedback fixture. This file must fail public bundle validation."
+}

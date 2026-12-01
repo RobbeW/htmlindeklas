@@ -19,31 +19,9 @@
 
   <!-- html lint for evaluation -->
   <script src="assets/vendor/htmlhint/htmlhint.min.js"></script>
+  <link rel="stylesheet" href="assets/css/brand.css">
   <style>
     :root{
-      --brand:#5200FF;
-      --brand-dark:#3700B3;
-      --accent:#3DFFD0;
-      --ink:#160033;
-      --text:#1D1930;
-      --muted:#625B70;
-      --bg:#F8F7F3;
-      --surface:#FFFFFF;
-      --line:#E2DDEA;
-      --brand-purple:var(--brand);
-      --brand-purple-dark:var(--brand-dark);
-      --brand-aqua:var(--accent);
-      --brand-white:var(--surface);
-      --panel:var(--surface);
-      --card:var(--surface);
-      --border:var(--line);
-      --shadow:0 2px 12px rgba(82,0,255,0.08);
-      --motion-fast:150ms;
-      --motion-medium:260ms;
-      --motion-slow:520ms;
-      --ease-standard:cubic-bezier(0.2, 0, 0, 1);
-      --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
-
       /* Wordt in JS gesynchroniseerd met de echte topbar-hoogte */
       --topbar-h:70px;
     }
@@ -54,7 +32,7 @@
       padding:0;
       background:var(--bg);
       color:var(--ink);
-      font-family:system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      font-family:var(--font-ui);
       min-height:100vh;
       overflow-x:hidden;
     }
@@ -65,18 +43,10 @@
       min-height:100vh;
     }
 
-    .topbar, .editor-pane, .preview-pane, .main-layout,
-    .modal-content, .modal-box,
-    .toolbar button, .exercise-btn,
-    #feedback, #code-editor, .splitter,
-    .md-box, .preview-frame, .preview-tab, .preview-tabbar {
-      transition: background var(--motion-medium) var(--ease-standard), color var(--motion-medium) var(--ease-standard), border-color var(--motion-medium) var(--ease-standard), box-shadow var(--motion-medium) var(--ease-standard);
-    }
-
     .topbar{
       width:100%;
       box-sizing:border-box;
-      background:#fff;
+      background:var(--brand-white);
       border-bottom:1.5px solid #eee;
       padding:0.8rem 1.2rem;
       display:flex;
@@ -133,7 +103,7 @@
     .exercise-progress::-webkit-scrollbar{ height:6px; }
     .exercise-progress::-webkit-scrollbar-thumb{
       background:#d6d9e3;
-      border-radius:999px;
+      border-radius:var(--radius-pill);
     }
 
     .exercise-btn{
@@ -141,12 +111,12 @@
       height:32px;
       border-radius:50%;
       background:var(--brand-purple);
-      color:#fff;
+      color:var(--brand-white);
       font-size:1.05em;
       font-weight:900;
       border:none;
       cursor:pointer;
-      box-shadow:0 1px 6px rgba(82,0,255,0.08);
+      box-shadow:0 1px 6px rgba(var(--brand-purple-rgb),0.08);
       opacity:0.72;
       position:relative;
       display:grid;
@@ -159,11 +129,10 @@
     }
 
     .exercise-btn.current{
-      background:#fff;
+      background:var(--brand-white);
       color:var(--brand-purple);
       border:2px solid var(--brand-purple);
       box-shadow:0 0 0 3px #ece6fa;
-      transform:translateY(-0.5px) scale(1.13);
       opacity:1;
       z-index:2;
     }
@@ -184,13 +153,13 @@
     }
 
     .exercise-btn.current.done{
-      background:#fff;
+      background:var(--brand-white);
       color:var(--ok);
       border-color:var(--ok);
       box-shadow:0 0 0 3px rgba(25,169,116,0.18);
     }
     .exercise-btn.current.fail{
-      background:#fff;
+      background:var(--brand-white);
       color:var(--bad);
       border-color:var(--bad);
       box-shadow:0 0 0 3px rgba(214,69,69,0.18);
@@ -210,12 +179,12 @@
       background:var(--brand-purple);
       color:var(--brand-white);
       border:none;
-      border-radius:8px;
+      border-radius:var(--radius-small);
       padding:0.65em 1em;
       font-size:1rem;
       font-weight:900;
       cursor:pointer;
-      box-shadow:0 2px 8px rgba(82,0,255,0.10);
+      box-shadow:0 2px 8px rgba(var(--brand-purple-rgb),0.10);
       white-space:nowrap;
     }
     .brand-btn:hover, .brand-btn:focus{
@@ -240,7 +209,7 @@
       flex:0 0 clamp(360px, 42vw, 540px);
       min-width:300px;
       background:var(--panel);
-      border-radius:18px 0 0 18px;
+      border-radius:var(--radius-card) 0 0 var(--radius-card);
       padding:1.1rem;
       box-sizing:border-box;
       height:100%;
@@ -255,7 +224,7 @@
       flex:1 1 0;
       min-width:280px;
       background:var(--panel);
-      border-radius:0 18px 18px 0;
+      border-radius:0 var(--radius-card) var(--radius-card) 0;
       padding:1.1rem;
       box-sizing:border-box;
       overflow:auto;
@@ -272,7 +241,7 @@
       cursor:col-resize;
       background:linear-gradient(to right, #eee 0%, #ddd 100%);
       z-index:10;
-      border-radius:7px;
+      border-radius:var(--radius-small);
       height:100%;
       touch-action:none;
     }
@@ -292,9 +261,9 @@
     }
 
     .md-box{
-      background:#fff;
+      background:var(--brand-white);
       border:1.5px solid var(--border);
-      border-radius:12px;
+      border-radius:var(--radius-control);
       padding:0.9rem 1rem;
       box-shadow:var(--shadow);
     }
@@ -317,15 +286,15 @@
     .md-box code{
       background:#f2f0fd;
       padding:2px 6px;
-      border-radius:6px;
-      font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      border-radius:var(--radius-small);
+      font-family:var(--font-mono);
       font-size:0.95em;
     }
     .md-box pre{
-      background:#161820;
-      color:#fff;
+      background:var(--workspace-dark-bg);
+      color:var(--brand-white);
       padding:0.85rem 0.9rem;
-      border-radius:10px;
+      border-radius:var(--radius-small);
       overflow:auto;
       box-shadow:0 1px 4px rgba(0,0,0,0.08);
       margin:0.6rem 0;
@@ -340,11 +309,11 @@
       padding:0.7rem 0.85rem;
       border-left:5px solid var(--brand-purple);
       background:#f7f5ff;
-      border-radius:10px;
+      border-radius:var(--radius-small);
     }
     .md-box img{
       max-width:100%;
-      border-radius:12px;
+      border-radius:var(--radius-control);
       border:1px solid #eee;
       box-shadow:0 1px 10px rgba(0,0,0,0.06);
       display:block;
@@ -362,10 +331,10 @@
       flex:1 1 auto;
       min-height:clamp(170px, 26vh, 320px);
       height:auto;
-      border-radius:10px;
+      border-radius:var(--radius-small);
       overflow:hidden;
       border:1.5px solid var(--brand-purple);
-      background:#fff;
+      background:var(--brand-white);
     }
     #code-editor .CodeMirror{ height:100%; }
 
@@ -381,10 +350,10 @@
       min-width:150px;
     }
     .small-btn{
-      background:#fff;
+      background:var(--brand-white);
       color:var(--brand-purple);
       border:1.5px solid var(--brand-purple);
-      border-radius:8px;
+      border-radius:var(--radius-small);
       padding:0.65em 1em;
       font-size:1rem;
       font-weight:900;
@@ -408,17 +377,17 @@
     .concept-pill{
       display:inline-flex;
       align-items:center;
-      border:1px solid rgba(82,0,255,0.18);
+      border:1px solid rgba(var(--brand-purple-rgb),0.18);
       background:#f7f4ff;
       color:var(--brand-purple-dark);
-      border-radius:999px;
+      border-radius:var(--radius-pill);
       padding:0.32rem 0.62rem;
       font-size:0.86rem;
       font-weight:900;
       line-height:1;
     }
     .concept-pill.muted{
-      background:#fff;
+      background:var(--brand-white);
       color:var(--muted);
       border-color:#e6e7ef;
     }
@@ -438,21 +407,14 @@
       font-weight:900;
       line-height:1;
       cursor:pointer;
-      box-shadow:0 16px 38px rgba(82,0,255,0.32);
+      box-shadow:0 16px 38px rgba(var(--brand-purple-rgb),0.32);
       display:grid;
       place-items:center;
-      transition:transform .16s ease, box-shadow .16s ease, background .16s ease;
     }
     .fab-help:hover,
     .fab-help:focus{
       background:var(--brand-purple-dark);
-      transform:translateY(-2px);
-      box-shadow:0 20px 46px rgba(82,0,255,0.42);
-      outline:none;
-    }
-    .fab-help:focus-visible{
-      outline:3px solid var(--brand-aqua);
-      outline-offset:4px;
+      box-shadow:0 20px 46px rgba(var(--brand-purple-rgb),0.42);
     }
     body.tour-active:not(.tour-target-help) .fab-help{
       opacity:0;
@@ -460,11 +422,11 @@
     }
 
     #feedback{
-      background:#161820;
-      color:#fff;
-      border-radius:10px;
+      background:var(--workspace-dark-bg);
+      color:var(--brand-white);
+      border-radius:var(--radius-small);
       padding:0.65rem 1rem;
-      font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-family:var(--font-mono);
       font-size:0.98em;
       white-space:pre-line;
       box-shadow:0 1px 4px rgba(0,0,0,0.08);
@@ -482,10 +444,10 @@
       margin-bottom:0.15rem;
     }
     .preview-tab{
-      background:#fff;
+      background:var(--brand-white);
       border:2px solid var(--brand-purple);
       border-bottom:none;
-      border-radius:12px 12px 0 0;
+      border-radius:var(--radius-control) var(--radius-control) 0 0;
       padding:0.55rem 0.85rem;
       font-weight:900;
       color:var(--brand-purple);
@@ -515,8 +477,8 @@
       width:100%;
       min-height:clamp(260px, 50vh, 720px);
       border:2px solid var(--brand-purple);
-      border-radius:12px;
-      background:#fff;
+      border-radius:var(--radius-control);
+      background:var(--brand-white);
       box-shadow:var(--shadow);
     }
 
@@ -531,10 +493,9 @@
       z-index:1;
       box-sizing:border-box;
       border:3px solid var(--brand-purple);
-      border-radius:10px;
-      background:rgba(82,0,255,0.08);
-      box-shadow:0 0 0 9999px rgba(18,15,28,0.20), 0 14px 40px rgba(82,0,255,0.22);
-      transition:left var(--motion-medium) var(--ease-standard), top var(--motion-medium) var(--ease-standard), width var(--motion-medium) var(--ease-standard), height var(--motion-medium) var(--ease-standard);
+      border-radius:var(--radius-small);
+      background:rgba(var(--brand-purple-rgb),0.08);
+      box-shadow:0 0 0 9999px rgba(18,15,28,0.20), 0 14px 40px rgba(var(--brand-purple-rgb),0.22);
     }
     .tour-callout{
       position:fixed;
@@ -542,9 +503,9 @@
       pointer-events:auto;
       box-sizing:border-box;
       width:min(360px, calc(100vw - 24px));
-      border:1px solid rgba(82,0,255,0.18);
-      border-radius:8px;
-      background:#fff;
+      border:1px solid rgba(var(--brand-purple-rgb),0.18);
+      border-radius:var(--radius-small);
+      background:var(--brand-white);
       color:var(--ink);
       padding:0.9rem;
       box-shadow:0 18px 48px rgba(20,18,30,0.22);
@@ -578,7 +539,7 @@
       min-width:0;
       min-height:38px;
       padding:0.55em 0.85em;
-      border-radius:999px;
+      border-radius:var(--radius-pill);
       white-space:nowrap;
     }
     @media (max-width:420px){
@@ -619,7 +580,7 @@
     .modal-content, .modal-box{
       background:var(--brand-white);
       color:var(--ink);
-      border-radius:14px;
+      border-radius:var(--radius-panel);
       padding:2em 2em 1.5em 2em;
       min-width:320px;
       max-width:94vw;
@@ -653,7 +614,7 @@
       background:var(--brand-purple);
       color:var(--brand-white);
       border:none;
-      border-radius:8px;
+      border-radius:var(--radius-small);
       padding:0.7em 1.5em;
       font-size:1.07em;
       cursor:pointer;
@@ -689,13 +650,12 @@
     .field input{
       font-size:1.05rem;
       padding:0.65rem 0.75rem;
-      border-radius:10px;
+      border-radius:var(--radius-small);
       border:1.5px solid #ddd;
-      outline:none;
     }
     .field input:focus{
       border-color:var(--brand-purple);
-      box-shadow:0 0 0 3px rgba(82,0,255,0.10);
+      box-shadow:0 0 0 3px rgba(var(--brand-purple-rgb),0.10);
     }
 
     .help-modal-content{
@@ -731,9 +691,9 @@
     }
     .help-card{
       border:1px solid #ececf3;
-      border-radius:14px;
+      border-radius:var(--radius-panel);
       padding:0.9rem;
-      background:#fff;
+      background:var(--brand-white);
     }
     .help-card h3{
       margin:0 0 0.45rem;
@@ -751,24 +711,24 @@
     .help-card pre{
       margin:0.45rem 0 0;
       padding:0.7rem;
-      border-radius:10px;
-      background:#161820;
-      color:#fff;
+      border-radius:var(--radius-small);
+      background:var(--workspace-dark-bg);
+      color:var(--brand-white);
       overflow:auto;
       font-size:0.85rem;
       line-height:1.35;
     }
     .help-card code{
-      font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-family:var(--font-mono);
       background:#f2f0fd;
       color:var(--brand-purple-dark);
       padding:1px 5px;
-      border-radius:6px;
+      border-radius:var(--radius-small);
     }
     .help-card pre code{
       display:block;
       background:transparent;
-      color:#fff;
+      color:var(--brand-white);
       padding:0;
       border-radius:0;
       white-space:pre;
@@ -782,7 +742,7 @@
       padding:0.95em 1.4em;
       font-size:1.06em;
       font-weight:900;
-      border-radius:12px;
+      border-radius:var(--radius-control);
       z-index:9999;
       box-shadow:0 4px 16px rgba(0,0,0,0.16);
       max-width:85vw;
@@ -791,32 +751,32 @@
     }
 
     body.dark{
-      background:#161820;
-      color:#fff;
+      background:var(--workspace-dark-bg);
+      color:var(--brand-white);
     }
-    body.dark .main-layout{ background:#23272e; }
-    body.dark .topbar{ background:#23272e !important; border-bottom:1.5px solid #333; }
-    body.dark .editor-pane, body.dark .preview-pane{ background:#23272e; color:#fff; }
-    body.dark .md-box{ background:#23272e; border-color:#3a3f4d; box-shadow:none; }
-    body.dark .md-box blockquote{ background:#2b2f3c; border-left-color:var(--brand-aqua); }
-    body.dark .md-box code{ background:#363c4a; color:#fff; border:1px solid #444; }
-    body.dark #feedback{ background:#fff !important; color:#23272e !important; }
-    body.dark .concept-pill{ background:#302b42; color:#fff; border-color:#4a4264; }
-    body.dark .concept-pill.muted{ background:#23272e; color:#cbd2df; border-color:#444b5c; }
-    body.dark .help-card{ background:#23272e; border-color:#3a3f4d; }
-    body.dark .help-header{ border-bottom-color:#3a3f4d; }
-    body.dark .help-header p{ color:#cbd2df; }
+    body.dark .main-layout{ background:var(--workspace-dark-panel); }
+    body.dark .topbar{ background:var(--workspace-dark-panel) !important; border-bottom:1.5px solid #333; }
+    body.dark .editor-pane, body.dark .preview-pane{ background:var(--workspace-dark-panel); color:var(--brand-white); }
+    body.dark .md-box{ background:var(--workspace-dark-panel); border-color:var(--workspace-dark-border); box-shadow:none; }
+    body.dark .md-box blockquote{ background:var(--workspace-dark-soft); border-left-color:var(--brand-aqua); }
+    body.dark .md-box code{ background:var(--workspace-dark-code); color:var(--brand-white); border:1px solid #444; }
+    body.dark #feedback{ background:var(--brand-white) !important; color:var(--workspace-dark-panel) !important; }
+    body.dark .concept-pill{ background:#302b42; color:var(--brand-white); border-color:#4a4264; }
+    body.dark .concept-pill.muted{ background:var(--workspace-dark-panel); color:var(--workspace-dark-muted); border-color:#444b5c; }
+    body.dark .help-card{ background:var(--workspace-dark-panel); border-color:var(--workspace-dark-border); }
+    body.dark .help-header{ border-bottom-color:var(--workspace-dark-border); }
+    body.dark .help-header p{ color:var(--workspace-dark-muted); }
     body.dark .help-card code{
-      background:#363c4a;
-      color:#fff;
+      background:var(--workspace-dark-code);
+      color:var(--brand-white);
     }
     body.dark .help-card pre{
       background:#11141d;
-      color:#fff;
+      color:var(--brand-white);
     }
     body.dark .help-card pre code{
       background:transparent;
-      color:#fff;
+      color:var(--brand-white);
     }
     body.dark .brand-btn{
       background:var(--brand-white);
@@ -831,8 +791,8 @@
     body.dark .fab-help{
       background:var(--brand-aqua);
       color:var(--brand-purple);
-      border-color:#23272e;
-      box-shadow:0 18px 44px rgba(61,255,208,0.22);
+      border-color:var(--workspace-dark-panel);
+      box-shadow:0 18px 44px rgba(var(--brand-aqua-rgb),0.22);
     }
     body.dark .fab-help:hover,
     body.dark .fab-help:focus{
@@ -841,18 +801,18 @@
     }
     body.dark .exercise-btn{ opacity:0.8; }
     body.dark .exercise-btn.current{
-      background:#23272e;
+      background:var(--workspace-dark-panel);
       color:var(--brand-aqua);
       border-color:var(--brand-aqua);
-      box-shadow:0 0 0 3px rgba(61,255,208,0.18);
+      box-shadow:0 0 0 3px rgba(var(--brand-aqua-rgb),0.18);
     }
     body.dark .preview-tab{
-      background:#23272e;
+      background:var(--workspace-dark-panel);
       border-color:var(--brand-aqua);
       color:var(--brand-aqua);
       box-shadow:none;
     }
-    body.dark .preview-frame{ border-color:var(--brand-aqua); background:#fff; }
+    body.dark .preview-frame{ border-color:var(--brand-aqua); background:var(--brand-white); }
 
     @media (max-width:1360px), (max-height:900px){
       .topbar{
@@ -890,7 +850,7 @@
         width:100% !important;
         min-width:0 !important;
         padding:0.85rem !important;
-        border-radius:18px !important;
+        border-radius:var(--radius-card) !important;
         height:auto !important;
       }
       .editor-pane{ overflow:auto !important; }
@@ -948,11 +908,6 @@
 
     /* Platform visual consistency shared with the current landing pages. */
     :root{
-      --brand-purple:var(--brand);
-      --brand-purple-dark:var(--brand-dark);
-      --brand-aqua:var(--accent);
-      --panel:var(--surface);
-      --border:var(--line);
       --shadow:0 12px 34px rgba(15,23,42,.08);
       --card-shadow:0 10px 30px rgba(32,20,54,.08);
     }
@@ -961,7 +916,7 @@
     body{
       background:var(--bg);
       color:var(--ink);
-      font-family:system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      font-family:var(--font-ui);
     }
 
     .topbar{
@@ -970,12 +925,12 @@
       z-index:30;
       overflow:visible;
       border-bottom:0;
-      background:#160033;
-      color:#ffffff;
+      background:var(--ink);
+      color:var(--brand-white);
       padding:1rem max(1rem, calc((100% - 1480px) / 2));
     }
 
-    .brand .title{color:#ffffff}
+    .brand .title{color:var(--brand-white)}
     .brand .subtitle{color:#d7c7ff}
 
     .brand-btn,
@@ -986,20 +941,19 @@
       display:inline-flex;
       align-items:center;
       justify-content:center;
-      border-radius:999px;
+      border-radius:var(--radius-pill);
       padding:13px 18px;
       font-weight:900;
       line-height:1;
-      transition:transform var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard), background var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
       white-space:nowrap;
     }
 
     .brand-btn,
     .run-btn{
       background:var(--brand-purple);
-      color:#ffffff;
+      color:var(--brand-white);
       border-color:var(--brand-purple);
-      box-shadow:0 16px 30px rgba(82,0,255,.23);
+      box-shadow:0 16px 30px rgba(var(--brand-purple-rgb),.23);
     }
 
     .brand-btn:hover,
@@ -1008,8 +962,6 @@
     .run-btn:focus-visible{
       background:var(--brand-purple-dark);
       border-color:var(--brand-purple-dark);
-      transform:translateY(-1px);
-      outline:none;
     }
 
     .main-layout{
@@ -1023,24 +975,24 @@
     .modal-box,
     .modal-content{
       border-color:var(--border);
-      background:#ffffff;
+      background:var(--brand-white);
       box-shadow:var(--shadow);
     }
 
     .editor-pane,
     .preview-pane{
-      border-radius:8px !important;
+      border-radius:var(--radius-small) !important;
     }
 
     .md-box,
     .preview-frame{
-      border-radius:8px;
+      border-radius:var(--radius-small);
     }
 
     .exercise-btn.current{
       border-color:var(--brand-purple);
       color:var(--brand-purple);
-      box-shadow:0 0 0 3px rgba(82,0,255,.12);
+      box-shadow:0 0 0 3px rgba(var(--brand-purple-rgb),.12);
     }
 
     @media (max-width:900px){
@@ -1097,7 +1049,7 @@
     }
     /* JS in de Klas platformheader alignment. */
     .topbar{
-      background:#fff;
+      background:var(--brand-white);
       color:var(--ink);
       border-bottom:1.5px solid #eee;
       box-shadow:none;
@@ -1123,13 +1075,13 @@
     .toolbar button{
       min-height:42px;
       border:0;
-      border-radius:8px;
+      border-radius:var(--radius-small);
       padding:0.7em 1.1em;
       background:var(--brand-purple);
-      color:#fff;
+      color:var(--brand-white);
       font-weight:700;
       line-height:1;
-      box-shadow:0 2px 8px rgba(82,0,255,0.10);
+      box-shadow:0 2px 8px rgba(var(--brand-purple-rgb),0.10);
       white-space:nowrap;
     }
 
@@ -1142,8 +1094,7 @@
     .toolbar button:hover,
     .toolbar button:focus-visible{
       background:var(--brand-purple-dark);
-      color:#fff;
-      outline:none;
+      color:var(--brand-white);
     }
 
     .exercise-progress{
@@ -1152,7 +1103,7 @@
       overflow-y:hidden;
       padding:0.18rem 0.25rem;
       scrollbar-width:thin;
-      scrollbar-color:rgba(82,0,255,0.45) transparent;
+      scrollbar-color:rgba(var(--brand-purple-rgb),0.45) transparent;
     }
 
     .exercise-btn{
@@ -1160,17 +1111,16 @@
       width:32px;
       height:32px;
       background:var(--brand-purple);
-      color:#fff;
+      color:var(--brand-white);
       border:0;
       opacity:0.74;
     }
 
     .exercise-btn.current{
-      background:#fff;
+      background:var(--brand-white);
       color:var(--brand-purple);
       border:2px solid var(--brand-purple);
       box-shadow:0 0 0 3px #ece6fa;
-      transform:scale(1.13);
       opacity:1;
     }
 
@@ -1201,40 +1151,56 @@
         white-space:normal;
       }
     }
-  </style>
+    .draft-state {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:4px 12px;
+    margin:6px 0;
+    font-size:.85rem;
+  }
+  #revision-status { font-weight:650; }
+  #retry-save[hidden], #preview-media-status[hidden] { display:none; }
+  .language-note { margin:4px 0; font-size:.8rem; }
+  html:not([lang="en"]) .language-note { display:none; }
+  .feedback-entry { margin:0 0 10px; line-height:1.5; }
+  .feedback-entry:last-child { margin-bottom:0; }
+  .feedback-entry a { color:#9bffe8; text-decoration:underline; }
+  body.dark .feedback-entry a { color:var(--brand-purple-dark); }
+  .preview-media-status { margin:0; padding:4px 0; font-size:.85rem; }
+  @media (max-width:900px) {
+    body #feedback { max-height:none; }
+  }
+</style>
   <style id="platform-language-toggle-styles">
 .language-toggle {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  border: 1px solid rgba(82, 0, 255, 0.22);
-  border-radius: 999px;
-  background: #fff;
+  border: 1px solid rgba(var(--brand-purple-rgb), 0.22);
+  border-radius: var(--radius-pill);
+  background: var(--brand-white);
   padding: 4px;
-  box-shadow: 0 10px 24px rgba(82, 0, 255, 0.08);
+  box-shadow: 0 10px 24px rgba(var(--brand-purple-rgb), 0.08);
 }
 .language-toggle button {
   min-width: 44px;
   min-height: 34px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 7px 10px;
   background: transparent;
-  color: var(--muted, #625b70);
+  color: var(--muted, var(--muted));
   font: inherit;
   font-size: 0.84rem;
   font-weight: 900;
   cursor: pointer;
 }
 .language-toggle button.is-active {
-  background: var(--brand, var(--brand-purple, var(--primary, #5200FF)));
-  color: #fff;
-  box-shadow: 0 10px 22px rgba(82, 0, 255, 0.20);
-}
-.language-toggle button:focus-visible {
-  outline: 3px solid rgba(61, 255, 208, 0.75);
-  outline-offset: 2px;
+  background: var(--brand, var(--brand-purple, var(--primary, var(--brand-purple))));
+  color: var(--brand-white);
+  box-shadow: 0 10px 22px rgba(var(--brand-purple-rgb), 0.20);
 }
 .header-actions .language-toggle,
 .toolbar .language-toggle,
@@ -1252,15 +1218,15 @@
   --platform-aqua: var(--accent);
   --platform-ink: var(--ink);
   --platform-muted: var(--muted);
-  --platform-line: rgba(82, 0, 255, 0.16);
+  --platform-line: rgba(var(--brand-purple-rgb), 0.16);
   --platform-shadow: 0 10px 26px rgba(26, 34, 76, 0.06);
-  --platform-strong-shadow: 0 16px 30px rgba(82, 0, 255, 0.22);
+  --platform-strong-shadow: 0 16px 30px rgba(var(--brand-purple-rgb), 0.22);
 }
 .app-page .app-header,
 body > header.topbar,
 body > header:not(.site-header):not(.app-header):not(.topbar) {
   background: rgba(255, 255, 255, 0.94);
-  border-bottom: 1px solid rgba(82, 0, 255, 0.12);
+  border-bottom: 1px solid rgba(var(--brand-purple-rgb), 0.12);
   box-shadow: var(--platform-shadow);
   backdrop-filter: blur(14px);
 }
@@ -1312,10 +1278,10 @@ header .app-actions .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(82, 0, 255, 0.18);
-  border-radius: 999px;
+  border: 1px solid rgba(var(--brand-purple-rgb), 0.18);
+  border-radius: var(--radius-pill);
   padding: 10px 16px;
-  background: #ffffff;
+  background: var(--brand-white);
   color: var(--platform-brand-dark);
   font: inherit;
   font-weight: 900;
@@ -1324,7 +1290,6 @@ header .app-actions .btn {
   white-space: nowrap;
   cursor: pointer;
   box-shadow: var(--platform-shadow);
-  transition: transform var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard), background var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
 }
 .app-page .header-actions .primary-button,
 .topbar .toolbar > button.is-primary,
@@ -1332,7 +1297,7 @@ header .app-actions .btn.primary,
 header .app-actions #btn-pdf {
   border-color: var(--platform-brand);
   background: var(--platform-brand);
-  color: #ffffff;
+  color: var(--brand-white);
   box-shadow: var(--platform-strong-shadow);
 }
 .app-page .header-actions .primary-button:hover,
@@ -1340,9 +1305,8 @@ header .app-actions #btn-pdf {
 .app-page .header-actions .ghost-button:hover,
 .topbar .toolbar > button:hover,
 header .app-actions .btn:hover {
-  transform: translateY(-1px);
-  border-color: rgba(82, 0, 255, 0.45);
-  box-shadow: 0 14px 30px rgba(82, 0, 255, 0.12);
+  border-color: rgba(var(--brand-purple-rgb), 0.45);
+  box-shadow: 0 14px 30px rgba(var(--brand-purple-rgb), 0.12);
 }
 .app-page .header-actions .primary-button:hover,
 header .app-actions .btn.primary:hover,
@@ -1352,26 +1316,26 @@ header .app-actions #btn-pdf:hover {
 }
 .language-toggle {
   min-height: 42px;
-  border-color: rgba(82, 0, 255, 0.18) !important;
-  border-radius: 999px !important;
-  background: #ffffff !important;
+  border-color: rgba(var(--brand-purple-rgb), 0.18) !important;
+  border-radius: var(--radius-pill) !important;
+  background: var(--brand-white) !important;
   box-shadow: var(--platform-shadow) !important;
 }
 .language-toggle button {
-  border-radius: 999px !important;
+  border-radius: var(--radius-pill) !important;
   font-weight: 900 !important;
 }
 .language-toggle button.is-active {
   background: var(--platform-brand) !important;
-  color: #ffffff !important;
-  box-shadow: 0 10px 22px rgba(82, 0, 255, 0.20) !important;
+  color: var(--brand-white) !important;
+  box-shadow: 0 10px 22px rgba(var(--brand-purple-rgb), 0.20) !important;
 }
 .app-page .status-pill {
   min-height: 40px;
-  border: 1px solid rgba(82, 0, 255, 0.16);
-  border-radius: 999px;
+  border: 1px solid rgba(var(--brand-purple-rgb), 0.16);
+  border-radius: var(--radius-pill);
   padding: 9px 14px;
-  background: #ffffff;
+  background: var(--brand-white);
   color: var(--platform-brand-dark);
   font-weight: 900;
   box-shadow: var(--platform-shadow);
@@ -1379,16 +1343,16 @@ header .app-actions #btn-pdf:hover {
 body > header .tabs {
   display: inline-flex;
   gap: 4px;
-  border: 1px solid rgba(82, 0, 255, 0.16);
-  border-radius: 999px;
+  border: 1px solid rgba(var(--brand-purple-rgb), 0.16);
+  border-radius: var(--radius-pill);
   padding: 4px;
-  background: #ffffff;
+  background: var(--brand-white);
   box-shadow: var(--platform-shadow);
 }
 body > header .tab {
   min-height: 36px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 8px 14px;
   background: transparent;
   color: var(--platform-brand-dark);
@@ -1396,14 +1360,14 @@ body > header .tab {
 }
 body > header .tab.active {
   background: var(--platform-brand);
-  color: #ffffff;
-  box-shadow: 0 10px 22px rgba(82, 0, 255, 0.20);
+  color: var(--brand-white);
+  box-shadow: 0 10px 22px rgba(var(--brand-purple-rgb), 0.20);
 }
 .topbar .exercise-btn {
   box-shadow: var(--platform-shadow);
 }
 .topbar .exercise-btn.current {
-  box-shadow: 0 0 0 3px rgba(82, 0, 255, 0.14), var(--platform-shadow);
+  box-shadow: 0 0 0 3px rgba(var(--brand-purple-rgb), 0.14), var(--platform-shadow);
 }
     @media (min-width: 901px) {
       body > header.topbar {
@@ -1469,7 +1433,7 @@ body > header .tab.active {
         min-width: 300px !important;
         height: 100% !important;
         overflow: hidden !important;
-        border-radius: 8px 0 0 8px !important;
+        border-radius: var(--radius-small) 0 0 var(--radius-small) !important;
       }
 
       .preview-pane {
@@ -1478,7 +1442,7 @@ body > header .tab.active {
         min-width: 300px !important;
         height: 100% !important;
         overflow: auto !important;
-        border-radius: 0 8px 8px 0 !important;
+        border-radius: 0 var(--radius-small) var(--radius-small) 0 !important;
       }
 
       .splitter {
@@ -1522,7 +1486,7 @@ body > header .tab.active {
         width: 100% !important;
         min-width: 0 !important;
         height: auto !important;
-        border-radius: 18px !important;
+        border-radius: var(--radius-card) !important;
         overflow: visible !important;
       }
 
@@ -1554,7 +1518,7 @@ body > header.topbar.learning-header {
   gap: 14px;
   padding: 12px 18px;
   background: rgba(255, 255, 255, 0.94);
-  border-bottom: 1px solid rgba(82, 0, 255, 0.12);
+  border-bottom: 1px solid rgba(var(--brand-purple-rgb), 0.12);
   box-shadow: var(--platform-shadow);
   color: var(--platform-ink);
   backdrop-filter: blur(14px);
@@ -1567,7 +1531,7 @@ body > header.topbar.learning-header {
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: thin;
-  scrollbar-color: rgba(82, 0, 255, 0.45) transparent;
+  scrollbar-color: rgba(var(--brand-purple-rgb), 0.45) transparent;
 }
 
 .topbar.learning-header .opdracht {
@@ -1614,10 +1578,10 @@ body > header.topbar.learning-header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(82, 0, 255, 0.18);
-  border-radius: 999px;
+  border: 1px solid rgba(var(--brand-purple-rgb), 0.18);
+  border-radius: var(--radius-pill);
   padding: 10px 16px;
-  background: #ffffff;
+  background: var(--brand-white);
   color: var(--platform-brand-dark);
   font: inherit;
   font-weight: 900;
@@ -1632,12 +1596,10 @@ body > header.topbar.learning-header {
 .topbar.learning-header .app-actions > button:focus-visible,
 .topbar.learning-header .app-actions > .btn:hover,
 .topbar.learning-header .app-actions > .btn:focus-visible {
-  background: #ffffff;
-  border-color: rgba(82, 0, 255, 0.45);
+  background: var(--brand-white);
+  border-color: rgba(var(--brand-purple-rgb), 0.45);
   color: var(--platform-brand-dark);
-  transform: translateY(-1px);
-  box-shadow: 0 14px 30px rgba(82, 0, 255, 0.12);
-  outline: none;
+  box-shadow: 0 14px 30px rgba(var(--brand-purple-rgb), 0.12);
 }
 
 body.dark > header.topbar.learning-header,
@@ -1645,19 +1607,19 @@ html[data-theme="dark"] body > header.topbar.learning-header,
 html.dark body > header.topbar.learning-header {
   background: rgba(35, 39, 46, 0.96);
   border-bottom-color: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  color: var(--brand-white);
 }
 
 body.dark .topbar.learning-header .opdracht strong,
 html[data-theme="dark"] .topbar.learning-header .opdracht strong,
 html.dark .topbar.learning-header .opdracht strong {
-  color: #ffffff;
+  color: var(--brand-white);
 }
 
 body.dark .topbar.learning-header .opdracht span,
 html[data-theme="dark"] .topbar.learning-header .opdracht span,
 html.dark .topbar.learning-header .opdracht span {
-  color: #cbd2df;
+  color: var(--workspace-dark-muted);
 }
 
 @media (max-width: 900px) {
@@ -1736,222 +1698,234 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
 
 /* Compact exercise navigation uses the shared Smart Plants control states. */
 .exercise-btn {
-  border: 1px solid rgba(82, 0, 255, 0.32);
-  background: #ffffff;
+  border: 1px solid rgba(var(--brand-purple-rgb), 0.32);
+  background: var(--brand-white);
   color: var(--brand-purple);
-  transition: transform var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-medium) var(--ease-standard);
 }
 .exercise-btn.current,
 .exercise-btn.current.done,
 .exercise-btn.current.fail {
   border-color: var(--brand-purple);
   background: var(--brand-purple);
-  color: #ffffff;
+  color: var(--brand-white);
   box-shadow: 0 0 0 3px #ece6fa;
 }
 .exercise-btn:hover,
 .exercise-btn:focus-visible {
   border-color: var(--brand-purple);
-  transform: translateY(-2px);
-}
-.exercise-btn:focus-visible {
-  outline: 3px solid rgba(61, 255, 208, 0.6);
-  outline-offset: 2px;
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
 }
 </style>
+<link rel="stylesheet" href="assets/css/workspace.css?v=2">
+<link rel="stylesheet" href="assets/css/launch.css?v=3">
+<script>
+(() => {
+  const root = document.documentElement;
+  const seenKey = "htmlk-launch-seen";
+  let seen = false;
+  try { seen = sessionStorage.getItem(seenKey) === "1"; } catch {}
+  if (seen || document.hidden || typeof HTMLDialogElement !== "function" || typeof AbortController !== "function") return;
+  const listeners = new AbortController();
+  const options = { signal:listeners.signal };
+  const timer = setTimeout(release, 1500);
+  root.classList.add("aik-launch-pending");
+
+  function release() {
+    clearTimeout(timer);
+    root.classList.remove("aik-launch-pending");
+    listeners.abort();
+  }
+  function skip() {
+    try { sessionStorage.setItem(seenKey, "1"); } catch {}
+    release();
+  }
+  for (const type of ["keydown", "pointerdown", "drop"]) window.addEventListener(type, skip, options);
+  window.addEventListener("dragover", event => event.preventDefault(), options);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) release(); }, options);
+  document.addEventListener("htmlk-launch-ready", release, options);
+})();
+</script>
+<script src="assets/js/launch.js?v=3" async></script>
 </head>
 
 <body>
+  <a class="workspace-skip" href="#main-layout" data-i18n="skipWorkspace">Naar de werkruimte</a>
   <header class="topbar learning-header">
     <div class="exercise-progress" id="exercise-progress"></div>
 
     <div class="opdracht" id="opdracht">
-      <strong id="opdracht-titel">HTML in de Klas</strong>
-      <span id="exercise-title-top" class="opdracht-tekst">Oefening laden...</span>
+      <strong id="opdracht-titel" data-i18n="product">HTML in de Klas</strong>
+      <span id="exercise-title-top" lang="nl" class="opdracht-tekst">Oefening laden...</span>
     </div>
 
     <div class="toolbar">
       
-      <div class="language-toggle" role="group" aria-label="Taalkeuze">
+      <div class="language-toggle" data-i18n-label="language" role="group" aria-label="Taalkeuze">
         <button type="button" class="is-active" data-language-choice="nl" aria-pressed="true">NL</button>
         <button type="button" data-language-choice="en" aria-pressed="false">ENG</button>
       </div>
-      <button class="brand-btn" id="toggle-theme" title="Donkere/lichte modus">Thema</button>
-      <button class="brand-btn" id="export-batch" title="Exporteer reeks naar PDF">PDF-reeks</button>
+      <button class="brand-btn" id="toggle-theme" data-i18n-title="toggleTheme" data-i18n="theme" title="Donkere/lichte modus">Thema</button>
+      <button class="brand-btn" id="export-batch" data-i18n-title="pdfBatchHint" data-i18n="pdfBatch" title="Exporteer reeks naar PDF">PDF-reeks</button>
       <button class="brand-btn tour-launch-button" id="start-tour" type="button">Start rondleiding</button>
-      <button class="brand-btn" id="reset-progress" title="Wis opgeslagen voortgang">Voortgang wissen</button>
+      <button class="brand-btn" id="reset-progress" data-i18n-title="resetHint" data-i18n="reset" title="Wis opgeslagen voortgang">Voortgang wissen</button>
     </div>
   </header>
 
-  <main class="main-layout" id="main-layout">
-    <section class="editor-pane" id="editor-pane">
-      <div class="section-label">Oefening</div>
-      <div class="md-box" id="md-render"></div>
-      <div class="concept-strip" id="concept-strip" aria-label="Conceptfocus"></div>
-
-      <div class="section-label">Code-editor</div>
-      <div id="code-editor"></div>
-
-      <div class="run-row">
-        <button id="run-code" class="brand-btn run-btn">Render website</button>
-        <button id="save-html-file" class="small-btn">Exporteer jouw HTML</button>
+  <main class="main-layout" id="main-layout" tabindex="-1">
+    <div id="mobile-workspace-controls">
+      <div id="workspace-views" role="tablist" data-i18n-label="workspaceViews" aria-label="Werkruimteweergaven">
+        <button id="view-assignment" type="button" role="tab" aria-selected="true" data-view="assignment" aria-controls="assignment-panel" data-i18n="viewAssignment">Opgave</button>
+        <button id="view-code" type="button" role="tab" aria-selected="false" data-view="code" aria-controls="code-panel" data-i18n="viewCode" tabindex="-1">Code</button>
+        <button id="view-preview" type="button" role="tab" aria-selected="false" data-view="preview" aria-controls="preview-pane" data-i18n="viewPreview" tabindex="-1">Preview</button>
       </div>
+      <div id="narrow-actions"></div>
+    </div>
+    <div class="editor-pane" id="editor-pane">
+      <section id="assignment-panel" class="workspace-panel assignment-view">
+        <div class="section-label" id="assignment-heading" data-i18n="assignment">Oefening</div>
+        <div class="md-box" id="md-render" role="region" aria-labelledby="assignment-heading" tabindex="0" lang="nl"></div>
+        <p class="language-note" data-i18n="languageNote"></p>
+        <div class="concept-strip" id="concept-strip" lang="nl" data-i18n-label="conceptFocus" aria-label="Conceptfocus"></div>
+        <button type="button" id="exercise-reference" class="small-btn assignment-reference" aria-haspopup="dialog" aria-controls="help-modal" aria-expanded="false" data-reference-topic="structure" data-i18n="exerciseReference">Hulp bij deze oefening</button>
+        <details id="worked-example" lang="nl" hidden>
+          <summary>Uitgewerkt voorbeeld</summary>
+          <p>Vergelijk de opbouw met jouw pagina en pas daarna je eigen recept verder aan.</p>
+          <pre><code></code></pre>
+        </details>
+      </section>
 
-      <div class="section-label">Feedback</div>
-      <div id="feedback"></div>
-    </section>
+      <section id="code-panel" class="workspace-panel code-view">
+        <div class="section-label" data-i18n="editor">Code-editor</div>
+        <p class="editor-exit-hint" id="editor-exit-hint" data-i18n="editorExit">Druk op Escape om verder te gaan naar Controleer mijn HTML.</p>
+        <div id="code-editor"></div>
+        <div id="desktop-actions">
+          <div class="run-row" id="workspace-actions">
+            <button id="run-code" type="button" data-i18n="check" class="brand-btn run-btn">Controleer mijn HTML</button>
+            <button id="save-html-file" type="button" data-i18n="exportHtml" class="small-btn">Exporteer jouw HTML</button>
+            <button id="open-submission" type="button" class="small-btn" aria-haspopup="dialog" aria-controls="submission-dialog" data-i18n="submissionReview" hidden>Inzending nakijken</button>
+          </div>
+        </div>
 
-    <div class="splitter" id="splitter"></div>
+      <div class="draft-state">
+        <span id="save-status" role="status"></span>
+        <button id="retry-save" data-i18n="retrySave" class="small-btn" type="button" hidden>Probeer opnieuw op te slaan</button>
+        <span id="revision-status"></span>
+      </div>
+      <div class="section-label" data-i18n="feedback">Feedback</div>
+        <div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+      </section>
+    </div>
 
-    <section class="preview-pane" id="preview-pane">
-      <div class="section-label">Live preview</div>
+    <div class="splitter" id="splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="editor-pane" data-i18n-label="resizeWorkspace" aria-label="Breedte van de code-editor aanpassen"></div>
+
+    <section class="preview-pane workspace-panel" id="preview-pane">
+      <div class="section-label" data-i18n="livePreview">Live preview</div>
       <div class="preview-tabbar">
         <div class="preview-tab" id="preview-tab-title">Zonder titel</div>
       </div>
-      <iframe id="preview" class="preview-frame" title="Live HTML preview"></iframe>
+      <p id="preview-media-status" class="preview-media-status" role="status" hidden></p>
+      <iframe id="preview" class="preview-frame" title="Live HTML preview" data-i18n-title="previewName" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
     </section>
   </main>
 
-  <button class="fab-help" id="help-open" type="button" title="Toon HTML-formularium" aria-label="Toon HTML-formularium" aria-expanded="false">?</button>
+  <button class="fab-help" id="help-open" data-i18n-label="help" data-i18n-title="help" type="button" title="Toon HTML-formularium" aria-label="Toon HTML-formularium" aria-haspopup="dialog" aria-controls="help-modal" aria-expanded="false">?</button>
 
-  <!-- Confirm modal -->
-  <div id="confirm-modal" class="modal">
+  <dialog id="confirm-modal" class="modal workspace-dialog" aria-labelledby="confirm-modal-msg">
     <div class="modal-box">
       <div id="confirm-modal-msg" class="modal-message"></div>
       <div id="confirm-modal-extra" class="modal-extra"></div>
       <div class="modal-actions">
-        <button id="confirm-modal-ok" class="modal-btn">OK</button>
-        <button id="confirm-modal-cancel" class="modal-btn modal-btn-secondary">Annuleren</button>
+        <button id="confirm-modal-ok" type="button" data-dialog-choice="export" data-i18n="exportPdf" class="modal-btn">Exporteer oefening (PDF)</button>
+        <button id="confirm-modal-cancel" type="button" data-dialog-choice="next" data-i18n="saveNext" class="modal-btn modal-btn-secondary">Bewaar en ga verder</button>
+        <button id="confirm-modal-stay" type="button" data-dialog-choice="" data-i18n="close" class="modal-btn modal-btn-secondary">Sluiten</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- Export modal (name/class) -->
-  <div id="export-modal" class="modal">
-    <div class="modal-content">
-      <div class="modal-message">Gegevens voor export</div>
+  <dialog id="export-modal" class="modal workspace-dialog" aria-labelledby="export-modal-title">
+    <form id="export-details-form" class="modal-content">
+      <div id="export-modal-title" class="modal-message" data-i18n="exportDetails">Gegevens voor export</div>
 
       <div class="field">
-        <label for="student-name">Naam</label>
-        <input id="student-name" type="text" autocomplete="off">
+        <label for="student-name" data-i18n="name">Naam</label>
+        <input id="student-name" type="text" autocomplete="off" required>
       </div>
 
       <div class="field">
-        <label for="student-class">Klas</label>
-        <input id="student-class" type="text" autocomplete="off">
+        <label for="student-class" data-i18n="class">Klas</label>
+        <input id="student-class" type="text" autocomplete="off" required>
       </div>
-
+      <p id="export-details-error" role="status" hidden></p>
       <div class="modal-actions">
-        <button id="export-modal-ok" class="modal-btn">Doorgaan</button>
-        <button id="export-modal-cancel" class="modal-btn modal-btn-secondary">Annuleren</button>
+        <button id="export-modal-ok" type="submit" data-i18n="continue" class="modal-btn">Doorgaan</button>
+        <button id="export-modal-cancel" type="button" data-dialog-choice="" data-i18n="cancel" class="modal-btn modal-btn-secondary">Annuleren</button>
       </div>
-    </div>
-  </div>
+    </form>
+  </dialog>
 
-  <!-- Reset modal -->
-  <div id="reset-modal" class="modal">
+  <dialog id="reset-modal" class="modal workspace-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
     <div class="modal-box">
-      <div class="modal-message">Reset</div>
-      <div class="modal-extra">Kies wat je wil wissen.</div>
+      <div id="reset-title" class="modal-message" data-i18n="reset">Voortgang wissen</div>
+      <div id="reset-description" class="modal-extra" data-i18n="resetQuestion">Kies wat je wil wissen.</div>
       <div class="modal-actions">
-        <button id="reset-current" class="modal-btn">Alleen huidige oefening</button>
-        <button id="reset-all" class="modal-btn modal-btn-secondary">Volledige reeks</button>
-        <button id="reset-cancel" class="modal-btn modal-btn-secondary">Annuleren</button>
+        <button id="reset-current" type="button" data-dialog-choice="current" data-i18n="resetCurrent" class="modal-btn">Alleen huidige oefening</button>
+        <button id="reset-all" type="button" data-dialog-choice="all" data-i18n="resetAll" class="modal-btn modal-btn-secondary">Volledige reeks</button>
+        <button id="reset-cancel" type="button" data-dialog-choice="" data-i18n="cancel" class="modal-btn modal-btn-secondary">Annuleren</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- HTML formularium -->
-  <div id="help-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+  <dialog id="help-modal" class="modal workspace-dialog" aria-labelledby="help-title">
     <div class="modal-content help-modal-content">
       <div class="help-header">
         <div>
-          <h2 id="help-title">HTML Formularium</h2>
-          <p>Kort spieken mag. Zoek het stukje dat je nodig hebt en keer dan terug naar je pagina.</p>
+          <h2 id="help-title" data-i18n="reference">HTML-formularium</h2>
+          <p lang="nl">Kies een onderwerp. Vergelijk je eigen HTML met een kort voorbeeld.</p>
         </div>
-        <button id="help-close" class="modal-btn modal-btn-secondary" type="button">Sluiten</button>
+        <button id="help-close" type="button" data-dialog-choice="" data-i18n="close" class="modal-btn modal-btn-secondary">Sluiten</button>
       </div>
-      <div class="help-grid">
-        <section class="help-card">
-          <h3>Basisstructuur</h3>
-          <p>Elke HTML-pagina heeft een duidelijke kapstok.</p>
-          <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="nl"&gt;
-&lt;head&gt;
-  &lt;title&gt;Mijn pagina&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  Inhoud voor de bezoeker
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        </section>
-        <section class="help-card">
-          <h3>Tags openen en sluiten</h3>
-          <p>De meeste tags hebben een begin en een einde.</p>
-          <ul>
-            <li><code>&lt;h1&gt;Titel&lt;/h1&gt;</code></li>
-            <li><code>&lt;p&gt;Een alinea&lt;/p&gt;</code></li>
-            <li>Sluit tags in de omgekeerde volgorde waarin je ze opent.</li>
-          </ul>
-        </section>
-        <section class="help-card">
-          <h3>Attributen</h3>
-          <p>Attributen geven extra informatie aan een tag.</p>
-          <pre><code>&lt;img src="foto.jpg" alt="Beschrijving" width="50%"&gt;</code></pre>
-          <ul>
-            <li><code>src</code>: waar staat het bestand?</li>
-            <li><code>alt</code>: wat is er te zien?</li>
-            <li><code>width</code>: hoe breed toon je het?</li>
-          </ul>
-        </section>
-        <section class="help-card">
-          <h3>Tekststructuur</h3>
-          <ul>
-            <li><code>&lt;h1&gt;</code>: hoofdtitel</li>
-            <li><code>&lt;h2&gt;</code>: tussentitel</li>
-            <li><code>&lt;p&gt;</code>: alinea</li>
-            <li><code>&lt;strong&gt;</code> of <code>&lt;b&gt;</code>: nadruk</li>
-            <li><code>&lt;em&gt;</code> of <code>&lt;i&gt;</code>: schuin</li>
-          </ul>
-        </section>
-        <section class="help-card">
-          <h3>Lijsten</h3>
-          <p>Gebruik <code>ol</code> voor stappen en <code>ul</code> voor opsommingen.</p>
-          <pre><code>&lt;ol&gt;
-  &lt;li&gt;Eerste stap&lt;/li&gt;
-  &lt;li&gt;Tweede stap&lt;/li&gt;
-&lt;/ol&gt;</code></pre>
-        </section>
-        <section class="help-card">
-          <h3>Media en embeds</h3>
-          <p>Een video voeg je in met een embedcode, meestal een <code>iframe</code>.</p>
-          <pre><code>&lt;iframe src="https://www.youtube.com/embed/..."&gt;&lt;/iframe&gt;</code></pre>
-          <p>Gebruik een veilige embedlink en geen gewone kijklink.</p>
-        </section>
-        <section class="help-card">
-          <h3>Veelgemaakte fouten</h3>
-          <ul>
-            <li><code>&lt;...&gt;</code> laten staan in plaats van echte tags.</li>
-            <li>Een sluitingstag vergeten.</li>
-            <li>Tekst in de <code>head</code> zetten in plaats van in de <code>body</code>.</li>
-            <li>Attributen zonder aanhalingstekens schrijven.</li>
-          </ul>
-        </section>
-        <section class="help-card">
-          <h3>Debuggen</h3>
-          <p>Lees eerst de foutmelding. Kijk daarna naar de live preview. Vaak zie je meteen welke tag of tekst op de verkeerde plaats staat.</p>
-        </section>
-      </div>
+      <nav id="reference-topics" lang="nl" aria-label="Onderwerpen"></nav>
+      <div id="reference-sections" lang="nl"></div>
     </div>
-  </div>
+  </dialog>
+
+  <dialog id="submission-dialog" class="modal workspace-dialog" aria-labelledby="submission-title">
+    <div class="modal-content">
+      <header class="submission-heading">
+        <h2 id="submission-title" data-i18n="submissionTitle">Je inzending nakijken</h2>
+        <button type="button" class="modal-btn modal-btn-secondary" data-dialog-choice="" data-i18n="close">Sluiten</button>
+      </header>
+      <p id="submission-exercise" lang="nl"></p>
+      <dl class="submission-details">
+        <dt data-i18n="submissionVersion">Opdrachtversie</dt><dd id="submission-version"></dd>
+        <dt data-i18n="submissionStatus">Status van deze bron</dt><dd id="submission-state"></dd>
+        <dt data-i18n="submissionFilename">Bestand</dt><dd id="submission-filename"></dd>
+      </dl>
+      <details id="submission-source-details">
+        <summary id="submission-source-label" data-i18n="submissionSource">Bekijk de te bevriezen HTML</summary>
+        <pre id="submission-source" tabindex="0" aria-labelledby="submission-source-label"></pre>
+      </details>
+      <form id="submission-form">
+        <div class="submission-identity">
+          <div class="field"><label for="submission-class" data-i18n="submissionClass">Klascode</label><input id="submission-class" required maxlength="128" autocomplete="off"></div>
+          <div class="field"><label for="submission-learner" data-i18n="submissionLearner">Leerlingcode</label><input id="submission-learner" required maxlength="128" autocomplete="off"></div>
+        </div>
+        <button id="submission-confirm" type="submit" class="modal-btn" data-i18n="submissionConfirm">Bevries en download ZIP</button>
+      </form>
+      <div id="submission-history" class="field" hidden>
+        <label for="submission-older" data-i18n="submissionHistory">Eerdere inzendingen op dit toestel</label>
+        <select id="submission-older"></select>
+        <button id="submission-repeat" type="button" class="modal-btn modal-btn-secondary" data-i18n="submissionRepeat">Download gekozen ZIP opnieuw</button>
+      </div>
+      <p id="submission-message" role="status"></p>
+      <div id="submission-loading" class="aik-loading" aria-hidden="true" hidden>
+        <span class="aik-loading-dots"><span></span><span></span><span></span></span>
+        <span class="aik-loading-shimmer"></span>
+      </div>
+      <p id="submission-instructions"></p>
+      <a id="submission-school-link" target="_blank" rel="noopener noreferrer" data-i18n="submissionSchoolLink" hidden>Open de schoolopdracht</a>
+      <p data-i18n="submissionUploadStatus">Controleer de ontvangst bij de schoolopdracht.</p>
+    </div>
+  </dialog>
 
   <div id="eval-toast"></div>
 
@@ -1960,6 +1934,16 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
   <script src="assets/vendor/codemirror/xml.min.js"></script>
   <script src="assets/vendor/codemirror/htmlmixed.min.js"></script>
   <script src="content/exercises.js"></script>
+  <script src="assets/js/progress.js"></script>
+  <script src="assets/js/preview.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/diagnostics.js"></script>
+  <script src="assets/js/motion.js?v=2"></script>
+  <script src="assets/js/workspace.js"></script>
+  <script src="content/formularium/topics.js"></script>
+  <script src="assets/js/formularium.js"></script>
+  <script src="assets/js/pdf-export.js"></script>
+  <script src="assets/js/submission.js"></script>
 
   <script>
   /* =========================================================
@@ -1976,36 +1960,56 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
   }
 
   const _SAVE_PREFIX = `htmlk-saved-${COURSE_ID}`;
-  const _SAVE_INDEX_KEY = `${_SAVE_PREFIX}-index`;
+  const progress = window.HTMLKProgress;
+  const tr = window.HTMLKI18n.t;
+  const dialogChoice = window.HTMLKWorkspace.dialogChoice;
+  let workspaceViews;
+  let exerciseIndicator;
   const _STUDENT_NAME_KEY  = `htmlk-student-name-${COURSE_ID}`;
   const _STUDENT_CLASS_KEY = `htmlk-student-class-${COURSE_ID}`;
 
-  function codeKey(idx){ return `htmlk-code-${COURSE_ID}-${idx}`; }
-  function doneKey(idx){ return `htmlk-done-${COURSE_ID}-${idx}`; }  // stored but not shown on UI
+  const EXERCISE_KEYS = ["code", "done", "attempts", "timeMs", "lastResult", "lastPass"];
+  function exerciseKey(field, id){ return `htmlk-${field}-${COURSE_ID}-${id}`; }
+  function codeKey(idx){ return exerciseKey("code", EXERCISES[idx].id); }
+  function doneKey(idx){ return exerciseKey("done", EXERCISES[idx].id); }
+  function attemptsKey(idx){ return exerciseKey("attempts", EXERCISES[idx].id); }
+  function timeKey(idx){ return exerciseKey("timeMs", EXERCISES[idx].id); }
+  function resultKey(idx){ return exerciseKey("lastResult", EXERCISES[idx].id); }
+  function passingKey(idx){ return exerciseKey("lastPass", EXERCISES[idx].id); }
+  function snapshotKey(idx, date, status){
+    return `${_SAVE_PREFIX}-${date}-${EXERCISES[idx].id}-${status}-latest`;
+  }
 
-  // Metrics keys (pogingen + tijd)
-  function attemptsKey(idx){ return `htmlk-attempts-${COURSE_ID}-${idx}`; }
-  function timeKey(idx){ return `htmlk-timeMs-${COURSE_ID}-${idx}`; }
-  function resultKey(idx){ return `htmlk-lastResult-${COURSE_ID}-${idx}`; }
-
-  function _loadSaveIndex(){
-    try{
-      const raw = localStorage.getItem(_SAVE_INDEX_KEY);
-      const arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr : [];
-    } catch(e){
-      return [];
+  function migrateLegacyProgress(){
+    LEGACY_EXERCISE_IDS.forEach((id, index) => {
+      for (const field of EXERCISE_KEYS){
+        const legacy = exerciseKey(field, index);
+        const value = progress.get(legacy);
+        if (value === null) continue;
+        const target = exerciseKey(field, id);
+        if (progress.get(target) === null && !progress.set(target, value)) continue;
+        progress.remove(legacy);
+      }
+    });
+    // Read historical reports by stable exercise ID while preserving their original evidence.
+    const latest = new Map();
+    const passing = new Map();
+    for (const record of readSnapshots()){
+      const previous = latest.get(record.exerciseId);
+      if (!previous || String(record.savedAt || "") >= String(previous.savedAt || "")) latest.set(record.exerciseId, record);
+      const previousPass = passing.get(record.exerciseId);
+      if (record.status === "success" && (!previousPass || String(record.savedAt || "") >= String(previousPass.savedAt || ""))){
+        passing.set(record.exerciseId, record);
+      }
     }
-  }
-  function _writeSaveIndex(keys){
-    try{ localStorage.setItem(_SAVE_INDEX_KEY, JSON.stringify(keys)); } catch(e){}
-  }
-  function _upsertIndexKey(key){
-    const keys = _loadSaveIndex();
-    const i = keys.indexOf(key);
-    if (i !== -1) keys.splice(i, 1);
-    keys.push(key);
-    _writeSaveIndex(keys);
+    for (const [id, record] of latest){
+      const idx = EXERCISE_INDEX.get(id);
+      if (idx === undefined) continue;
+      const result = progress.get(resultKey(idx));
+      if (result !== record.key) progress.set(resultKey(idx), record.key);
+      const pass = passing.get(id);
+      if (pass && progress.get(passingKey(idx)) !== pass.key) progress.set(passingKey(idx), pass.key);
+    }
   }
 
   function _sanitizeFilePart(s){
@@ -2026,9 +2030,11 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
      1) Exercises (markdown + starter + eval config)
      ========================================================= */
 
-  const COURSE_CONTENT = window.HTMLK_CONTENT || { concepts:{}, chapters:[], exercises:[] };
-  const EXERCISES = Array.isArray(window.HTMLK_EXERCISES) ? window.HTMLK_EXERCISES : COURSE_CONTENT.exercises;
-  const CONCEPTS = COURSE_CONTENT.concepts || {};
+  const COURSE_CONTENT = window.HTMLK_CONTENT || { concepts:{}, exercises:[], legacyExerciseIds:[] };
+  const EXERCISES = COURSE_CONTENT.exercises.slice().sort((a, b) => a.order - b.order);
+  const EXERCISE_INDEX = new Map(EXERCISES.map((exercise, index) => [exercise.id, index]));
+  const LEGACY_EXERCISE_IDS = COURSE_CONTENT.legacyExerciseIds ?? COURSE_CONTENT.exercises.map(exercise => exercise.id);
+  const CONCEPTS = COURSE_CONTENT.concepts;
 
   function conceptLabel(id){
     const concept = CONCEPTS[id];
@@ -2049,15 +2055,9 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
   }
 
   const DEFAULT_LINT_RULES = {
-    "tagname-lowercase": true,
-    "attr-lowercase": true,
-    "attr-value-double-quotes": true,
     "doctype-first": true,
     "tag-pair": true,
-    "tag-self-close": false,
-    "spec-char-escape": false,
-    "id-unique": true,
-    "title-require": false
+    "id-unique": true
   };
 
   function lintRulesForExercise(ex){
@@ -2065,32 +2065,19 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
   }
 
   function runHtmlLint(raw, rules){
-    if (!window.HTMLHint || typeof window.HTMLHint.verify !== "function"){
-      return { ok:true, errors:[], warnings:[], info:"(HTMLHint niet geladen)" };
-    }
-
-    let messages = [];
+    const checker = window.HTMLHint?.HTMLHint;
+    if (typeof checker?.verify !== "function") return { items:[], notice:"syntaxUnavailable" };
     try{
-      messages = window.HTMLHint.verify(String(raw || ""), rules || DEFAULT_LINT_RULES) || [];
-    }catch(e){
-      return { ok:true, errors:[], warnings:[], info:"(Lint crash: genegeerd)" };
+      const messages = checker.verify(raw, {
+        "tagname-lowercase":true,
+        "attr-lowercase":true,
+        "attr-value-double-quotes":true,
+        ...rules
+      });
+      return { items:window.HTMLKDiagnostics.fromLint(messages) };
+    }catch{
+      return { items:[], notice:"syntaxFailed" };
     }
-
-    const errors = messages.filter(m => m && m.type === "error");
-    const warnings = messages.filter(m => m && m.type === "warning");
-    return { ok: errors.length === 0, errors, warnings, info:"" };
-  }
-
-  function formatLintMessages(lint, max=6){
-    const pick = (lint.errors || []).slice(0, max);
-    if (!pick.length) return "";
-
-    return pick.map((m, i) => {
-      const line = m.line ?? "?";
-      const col  = m.col ?? "?";
-      const rule = m.rule?.id ? ` (${m.rule.id})` : "";
-      return `${i+1}. L${line}:${col} - ${m.message}${rule}`;
-    }).join("\n");
   }
 
   /* =========================================================
@@ -2226,46 +2213,127 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
     window.addEventListener("orientationchange", syncTopbarHeight);
   }
 
-  function clearFeedback(){ feedback.textContent = ""; }
-  function logFeedback(line){
-    feedback.textContent += (feedback.textContent ? "\n" : "") + String(line);
+  let feedbackNote = "waitingFeedback";
+  let checkFeedback = [];
+
+  function renderFeedback(reveal = false){
+    const output = document.createDocumentFragment();
+    if (feedbackNote){
+      const note = document.createElement("p");
+      note.className = "feedback-entry";
+      note.textContent = tr(feedbackNote);
+      output.append(note);
+    }
+    for (const item of checkFeedback){
+      const row = document.createElement("div");
+      row.className = "feedback-entry";
+      row.dataset.category = item.category;
+      const title = document.createElement("strong");
+      title.textContent = tr(item.category);
+      row.append(title);
+      if (Number.isInteger(item.line) && item.line > 0){
+        const key = Number.isInteger(item.column) && item.column > 0 ? "location" : "lineOnly";
+        row.append(" · " + tr(key, item));
+      }
+      const args = { ...item.values };
+      if (args.partKey) args.part = tr(args.partKey, args);
+      row.append("\n" + tr(item.key, args));
+      row.append("\n" + tr(item.step || item.category + "Step"));
+      const topic = window.HTMLKFormularium.topicFor(EXERCISES[currentIdx], item);
+      const link = document.createElement("a");
+      link.href = "#reference-" + topic;
+      link.dataset.referenceTopic = topic;
+      link.setAttribute("aria-haspopup", "dialog");
+      link.setAttribute("aria-controls", "help-modal");
+      link.setAttribute("aria-expanded", "false");
+      link.textContent = tr("conceptLink");
+      row.append("\n", link);
+      output.append(row);
+    }
+    feedback.replaceChildren(output);
+    if (reveal) window.HTMLKMotion.reveal(feedback);
+  }
+
+  function noteFeedback(key){
+    feedbackNote = key;
+    checkFeedback = [];
+    renderFeedback();
+  }
+
+  function checkState(idx){
+    const result = progress.get(resultKey(idx));
+    const last = result?.startsWith(_SAVE_PREFIX + "-") ? readSnapshot(result) : null;
+    const draft = progress.get(codeKey(idx));
+    let status = draft === null ? "new" : "draft";
+    if (last && draft === last.html) status = last.status;
+    const passing = progress.get(passingKey(idx));
+    return { status, last, olderPass:passing !== null && readSnapshot(passing)?.status === "success" };
+  }
+
+  function renderSaveStatus(){
+    const draft = EXERCISES[currentIdx] && progress.get(codeKey(currentIdx));
+    let message = typeof draft === "string" ? "saveSaved" : "saveNew";
+    if (progress.hasPending) message = "saveUnsaved";
+    if (progress.unavailable) message = "saveUnavailable";
+    const text = document.getElementById("save-status");
+    const next = tr(message);
+    if (text.textContent !== next){
+      if (text.textContent) window.HTMLKMotion.reveal(text, { fadeOnly:true, duration:150 });
+      text.textContent = next;
+    }
+    document.getElementById("retry-save").hidden = !progress.hasPending;
   }
 
   function renderProgress(){
-    progressBar.innerHTML = "";
+    const buttons = progressBar.querySelectorAll("button");
     EXERCISES.forEach((ex, idx) => {
-      const btn = document.createElement("button");
-
+      let btn = buttons[idx];
+      if (!btn){
+        btn = document.createElement("button");
+        btn.textContent = idx + 1;
+        btn.type = "button";
+        btn.onclick = () => switchExercise(idx);
+        progressBar.appendChild(btn);
+      }
+      const state = checkState(idx);
       const isCurrent = idx === currentIdx;
-      const isDone = (localStorage.getItem(doneKey(idx)) === "1");
-      const last = localStorage.getItem(resultKey(idx)) || "";
-
-      let cls = "exercise-btn";
-      if (isCurrent) cls += " current";
-      if (isDone || last === "success") cls += " done";
-      else if (last === "fail") cls += " fail";
-
-      btn.className = cls;
-      btn.textContent = idx + 1;
-      btn.type = "button";
-
-      const statusLabel = (isDone || last === "success") ? "Correct" : (last === "fail" ? "Niet correct" : "Nog niet ingediend");
-      btn.title = `${ex.title} - ${statusLabel}`;
-
-      btn.onclick = () => switchExercise(idx);
-      progressBar.appendChild(btn);
+      btn.className = "exercise-btn" + (isCurrent ? " current" : "")
+        + (state.status === "success" ? " done" : state.status === "fail" ? " fail" : "");
+      btn.dataset.status = state.status;
+      const status = tr("revision_" + state.status);
+      btn.title = ex.title + " — " + status;
+      btn.setAttribute("aria-label", btn.title);
+      if (isCurrent) btn.setAttribute("aria-current", "step");
+      else btn.removeAttribute("aria-current");
+      if (isCurrent){
+        exerciseIndicator?.select(btn);
+        const outcome = state.status === "draft" && state.last ? " · " + tr("previous_" + state.last.status) : "";
+        const history = state.olderPass && state.status !== "success" && state.last?.status !== "success" ? " · " + tr("earlierPass") : "";
+        document.getElementById("revision-status").textContent = status + outcome + history;
+      }
     });
-
+    renderSaveStatus();
     syncTopbarHeight();
   }
 
   function renderMarkdown(ex){
-    const md = ex?.markdown || "";
+    document.getElementById("exercise-reference").dataset.referenceTopic = window.HTMLKFormularium.topicFor(ex);
+    const md = ex?.referenceMarkdown
+      ? ex.markdown + "\n\n## Gegeven\n\n" + ex.referenceMarkdown
+      : ex?.markdown || "";
     try{
       mdRender.innerHTML = marked.parse(md, { breaks:true, gfm:true });
     }catch(e){
       mdRender.textContent = md;
     }
+  }
+
+  function renderWorkedExample(exercise){
+    const details = document.getElementById("worked-example");
+    const ready = exercise?.workedExample && checkState(currentIdx).last?.exerciseRevision === exercise.revision;
+    details.hidden = !ready;
+    if (!ready) details.open = false;
+    details.querySelector("code").textContent = ready ? exercise.workedExample : "";
   }
 
   function renderConceptStrip(ex){
@@ -2281,10 +2349,12 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
       return;
     }
 
-    labels.forEach(label => {
+    labels.forEach((label, index) => {
       const pill = document.createElement("span");
       pill.className = "concept-pill";
       pill.textContent = label;
+      pill.id = "concept-" + ex.concepts[index];
+      pill.tabIndex = -1;
       conceptStrip.appendChild(pill);
     });
   }
@@ -2308,7 +2378,7 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
 
   function isTourCompleted(){
     try{
-      return localStorage.getItem(TOUR_COMPLETE_KEY) === "1";
+      return progress.get(TOUR_COMPLETE_KEY) === "1";
     }catch(e){
       return false;
     }
@@ -2317,14 +2387,17 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
   function updateTourButtonState(){
     if (!tourButton) return;
     const completed = isTourCompleted();
-    tourButton.textContent = completed ? "Rondleiding opnieuw starten" : "Start rondleiding";
+    tourButton.textContent = tr(completed ? "tourAgain" : "tourStart");
   }
 
-  function setEditorValueForTour(value){
+  function setEditorValueWithoutAutosave(value){
     if (!editor) return;
     suppressEditorAutosave = true;
-    editor.setValue(value);
-    suppressEditorAutosave = false;
+    try{
+      editor.setValue(value);
+    }finally{
+      suppressEditorAutosave = false;
+    }
   }
 
   function getTourDemoExerciseIndex(){
@@ -2352,11 +2425,10 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
     topTitle.textContent = demoExercise?.title || "Rondleiding";
     renderMarkdown(demoExercise);
     renderConceptStrip(demoExercise);
-    setEditorValueForTour(TOUR_DEMO_SOURCE);
+    setEditorValueWithoutAutosave(TOUR_DEMO_SOURCE);
     updatePreviewTitle(TOUR_DEMO_SOURCE);
-    preview.srcdoc = makePreviewHtml(TOUR_DEMO_SOURCE);
-    clearFeedback();
-    logFeedback("Demo voor de rondleiding: deze code is tijdelijk en wordt niet opgeslagen als jouw oplossing.");
+    renderPreview(TOUR_DEMO_SOURCE);
+    noteFeedback("tourDemo");
     resetWorkTimerState();
     refreshEditorSoon();
     syncTopbarHeight();
@@ -2419,17 +2491,17 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
     const prevButton = document.createElement("button");
     prevButton.type = "button";
     prevButton.className = "brand-btn";
-    prevButton.textContent = "Vorige";
+    prevButton.textContent = tr("tourPrevious");
 
     const nextButton = document.createElement("button");
     nextButton.type = "button";
     nextButton.className = "brand-btn";
-    nextButton.textContent = "Volgende";
+    nextButton.textContent = tr("tourNext");
 
     const skipButton = document.createElement("button");
     skipButton.type = "button";
     skipButton.className = "brand-btn";
-    skipButton.textContent = "Overslaan";
+    skipButton.textContent = tr("tourSkip");
 
     controls.append(prevButton, nextButton, skipButton);
     callout.append(title, text, status, controls);
@@ -2507,17 +2579,18 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
       document.body.classList.toggle("tour-target-help", step.selector === "#help-open");
       title.textContent = step.title || `Stap ${stepIndex + 1}`;
       text.textContent = step.text || "";
-      status.textContent = `Stap ${stepIndex + 1} van ${steps.length}`;
+      status.textContent = tr("tourStep", { step:stepIndex + 1, total:steps.length });
       prevButton.disabled = stepIndex === 0;
-      nextButton.textContent = stepIndex === steps.length - 1 ? "Klaar" : "Volgende";
+      nextButton.textContent = tr(stepIndex === steps.length - 1 ? "tourDone" : "tourNext");
       positionTour();
+      window.HTMLKMotion.reveal(highlight, { fadeOnly:true, duration:150 });
       requestAnimationFrame(positionTour);
     }
 
     function finishTour(markComplete){
       clearActiveTour(false);
       if (markComplete) {
-        try{ localStorage.setItem(TOUR_COMPLETE_KEY, "1"); }catch(e){}
+        try{ progress.set(TOUR_COMPLETE_KEY, "1"); }catch(e){}
         updateTourButtonState();
       }
       restoreTourBackdrop();
@@ -2589,7 +2662,7 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
   function updatePreviewTitle(raw){
     const doc = _parseDom(raw);
     let t = doc ? _textOf(doc, "title") : "";
-    t = t || "Zonder titel";
+    t = t || tr("untitled");
     previewTabTitle.textContent = t;
     return t;
   }
@@ -2612,19 +2685,19 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
   const _workTimer = { running:false, lastStart:0 };
 
   function _getAttempts(idx){
-    return parseInt(localStorage.getItem(attemptsKey(idx)) || "0", 10);
+    return parseInt(progress.get(attemptsKey(idx)) || "0", 10);
   }
   function _incAttempts(idx){
     const n = _getAttempts(idx) + 1;
-    try{ localStorage.setItem(attemptsKey(idx), String(n)); }catch(e){}
+    try{ progress.set(attemptsKey(idx), String(n)); }catch(e){}
     return n;
   }
 
   function _getTimeMs(idx){
-    return parseInt(localStorage.getItem(timeKey(idx)) || "0", 10);
+    return parseInt(progress.get(timeKey(idx)) || "0", 10);
   }
   function _setTimeMs(idx, ms){
-    try{ localStorage.setItem(timeKey(idx), String(ms)); }catch(e){}
+    try{ progress.set(timeKey(idx), String(ms)); }catch(e){}
   }
   function _addTimeMs(idx, ms){
     _setTimeMs(idx, _getTimeMs(idx) + ms);
@@ -2638,7 +2711,7 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
   }
 
   function startWorkTimer(){
-    if (_workTimer.running) return;
+    if (_workTimer.running || !EXERCISES[currentIdx]) return;
     _workTimer.running = true;
     _workTimer.lastStart = Date.now();
   }
@@ -2665,78 +2738,51 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
   function metricsSummaryHtml(){
     const attempts = _getAttempts(currentIdx);
     const tMs = _getTimeMs(currentIdx);
-    return `<p><strong>Statistiek</strong><br>Pogingen: ${attempts}<br>Tijd: ${_formatDuur(tMs)}</p>`;
+    return `<p><strong>${tr("statistics")}</strong><br>${tr("attempts")}: ${attempts}<br>${tr("time")}: ${_formatDuur(tMs)}</p>`;
   }
 
   /* =========================================================
      5) Preview rendering
      ========================================================= */
 
-  function stripScriptsAndInlineHandlers(doc){
-    const scripts = Array.from(doc.querySelectorAll("script"));
-    scripts.forEach(s => s.remove());
+  let previewVersion = 0;
+  let mediaFeedback = [];
 
-    const all = Array.from(doc.querySelectorAll("*"));
-    for (const el of all){
-      const attrs = Array.from(el.attributes || []);
-      for (const a of attrs){
-        if (/^on/i.test(a.name)){
-          try{ el.removeAttribute(a.name); }catch(e){}
-        }
-      }
+  function renderMediaFeedback(){
+    const el = document.getElementById("preview-media-status");
+    const message = mediaFeedback.length ? tr("media") + " · " + mediaFeedback.map(key => tr(key)).join(" ") + " " + tr("mediaStep") : "";
+    if (el.textContent !== message) el.textContent = message;
+    el.hidden = !message;
+  }
+
+  async function renderPreview(code){
+    const version = ++previewVersion;
+    updatePreviewTitle(code);
+    const prepared = await window.HTMLKPreview.prepare(code);
+    if (version !== previewVersion) return;
+    preview.srcdoc = prepared.html;
+    mediaFeedback = [];
+    if (prepared.blockedImage) mediaFeedback.push("imageUnavailable");
+    if (prepared.blockedFrame) mediaFeedback.push("embedBlocked");
+    if (prepared.approvedFrame) mediaFeedback.push("embedExternal");
+    renderMediaFeedback();
+    for (const source of prepared.images){
+      const image = new Image();
+      image.onerror = () => {
+        if (version !== previewVersion || mediaFeedback.includes("imageUnavailable")) return;
+        mediaFeedback.push("imageUnavailable");
+        renderMediaFeedback();
+      };
+      image.referrerPolicy = "no-referrer";
+      image.src = source;
     }
-  }
-
-  function ensureCspMeta(doc){
-    let head = doc.querySelector("head");
-    if (!head){
-      head = doc.createElement("head");
-      const html = doc.querySelector("html");
-      if (html) html.insertBefore(head, html.firstChild);
-    }
-
-    const existing = head.querySelector('meta[http-equiv="Content-Security-Policy"]');
-    if (existing) return;
-
-    const meta = doc.createElement("meta");
-    meta.setAttribute("http-equiv", "Content-Security-Policy");
-    meta.setAttribute(
-      "content",
-      "default-src 'self' https: data:; img-src https: data:; media-src https: data:; frame-src https:; object-src 'none'; script-src 'none'; connect-src 'none'; base-uri 'none';"
-    );
-    head.insertBefore(meta, head.firstChild);
-  }
-
-  function makePreviewHtml(userCode){
-    const raw = String(userCode || "");
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(raw, "text/html");
-
-    stripScriptsAndInlineHandlers(doc);
-    ensureCspMeta(doc);
-
-    const htmlEl = doc.documentElement ? doc.documentElement.outerHTML : raw;
-    return "<!DOCTYPE html>\n" + htmlEl;
-  }
-
-  function previewLintErrorPage(text){
-    const safe = String(text || "").replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-    return `<!doctype html><html><head><meta charset="utf-8"><title>Fout</title></head>
-  <body style="font-family:system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;padding:16px">
-    <h2>HTML-fout</h2>
-    <pre>${safe}</pre>
-  
-</body></html>`;
   }
 
   let _renderTimer = null;
   function renderPreviewDebounced(){
-    if (_renderTimer) clearTimeout(_renderTimer);
-    _renderTimer = setTimeout(() => {
-      const code = editor.getValue();
-      updatePreviewTitle(code);
-      preview.srcdoc = makePreviewHtml(code);
-    }, 220);
+    previewVersion++;
+    clearTimeout(_renderTimer);
+    _renderTimer = setTimeout(() => renderPreview(editor.getValue()), 220);
   }
 
   /* =========================================================
@@ -2787,123 +2833,120 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
     return /<\s*\.{3}\s*>|<\s*\/\s*\.{3}\s*>/i.test(String(raw || ""));
   }
 
+  function copyText(element){
+    return element.textContent.replace(/\s+/g, " ").trim();
+  }
+
+  function copyFormatting(block){
+    const formats = ["b,strong", "i,em", "u"];
+    const walker = block.ownerDocument.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+    const marks = [];
+    while (walker.nextNode()){
+      const node = walker.currentNode;
+      const count = node.textContent.replace(/\s/g, "").length;
+      const signature = formats.map(selector => node.parentElement.closest(selector) ? "1" : "0").join("");
+      marks.push(signature.repeat(count));
+    }
+    return marks.join("");
+  }
+
+  function checkFormattedCopy(doc, referenceMarkdown){
+    if (typeof window.marked?.parse !== "function"){
+      return { key:"copyReference", step:"retryStep" };
+    }
+    const reference = _parseDom(window.marked.parse(referenceMarkdown, { breaks:true, gfm:true }));
+    const expected = Array.from(reference.body.children);
+    const actual = Array.from(doc.body.querySelectorAll("p, h1"));
+    if (actual.length !== expected.length || actual.slice(1).some(block => block.localName !== "p")){
+      return { key:"copyBlocks" };
+    }
+
+    const actualLength = actual.reduce((length, block) => length + copyText(block).replace(/ /g, "").length, 0);
+    if (actualLength !== copyText(doc.body).replace(/ /g, "").length){
+      return { key:"copyExtra" };
+    }
+
+    for (const [index, expectedBlock] of expected.entries()){
+      const actualBlock = actual[index];
+      const values = { partKey:index === 0 ? "copyTitle" : "copyParagraph", number:index };
+      if (copyText(actualBlock) !== copyText(expectedBlock)){
+        return { key:"copyText", values };
+      }
+      if (copyFormatting(actualBlock) !== copyFormatting(expectedBlock)){
+        return { key:"copyFormat", values };
+      }
+    }
+    return null;
+  }
+
   function evaluateCurrent(){
-    const ex = EXERCISES[currentIdx];
-    const cfg = ex.eval;
-    if (!cfg || !Array.isArray(cfg.checks)) return { ok:true, info:"Geen evaluatie ingesteld." };
-
+    const exercise = EXERCISES[currentIdx];
     const raw = editor.getValue();
-
-    const lint = runHtmlLint(raw, lintRulesForExercise(ex));
-    if (!lint.ok){
-      return {
-        ok:false,
-        kind:"lint",
-        info:"HTML-syntax / structuurfout:\n" + formatLintMessages(lint)
-      };
-    }
-
     if (_srcHasPlaceholderDots(raw)){
-      return {
-        ok:false,
-        kind:"lint",
-        info:'Je code bevat nog "<...>" of "</...>". Vervang dit door echte tags zoals <html>, <head>, <body>.'
-      };
+      return { ok:false, items:[{ category:"requirement", key:"placeholder" }] };
     }
-
+    const lint = runHtmlLint(raw, lintRulesForExercise(exercise));
     const doc = _parseDom(raw);
-    if (!doc) return { ok:false, info:"Kan HTML niet parsen. Controleer je tags." };
+    const requirements = doc ? (exercise.eval?.checks || []).flatMap(check => {
+      if (check.textCheck && !exercise.eval.enforceText) return [];
+      const issue = unmetRequirement(doc, raw, check, exercise);
+      return issue ? [{ category:"requirement", ...issue }] : [];
+    }) : [{ category:"requirement", key:"parseFailed" }];
+    const syntax = lint.items.filter(item => item.category === "syntax");
+    const style = lint.items.filter(item => item.category === "style");
+    return {
+      ok:syntax.length === 0 && requirements.length === 0,
+      notice:lint.notice,
+      items:[...syntax.slice(0, 4), ...requirements.filter(item => !syntax.some(error => error.key === item.key)).slice(0, 4), ...style.slice(0, 2)]
+    };
+  }
 
-    const enforceText = !!cfg.enforceText;
-
-    for (const check of cfg.checks){
-      if (check.textCheck === true && !enforceText) continue;
-
-      if (check.kind === "doctype"){
-        if (!_hasDoctype(raw)) return { ok:false, info:"DOCTYPE ontbreekt: voeg <!DOCTYPE html> toe bovenaan." };
-        continue;
-      }
-
-      if (check.kind === "tag"){
-        const sel = String(check.selector || "").trim();
-
-        const requireSource =
-          !!check.sourceRequired || ["html","head","body"].includes(sel.toLowerCase());
-
-        if (requireSource){
-          if (!_srcHasOpenTag(raw, sel) || !_srcHasCloseTag(raw, sel)){
-            return { ok:false, info:`Tag ontbreekt in je code: <${sel}> ... </${sel}>.` };
-          }
-        } else {
-          if (!_hasTag(doc, sel)){
-            return { ok:false, info:`Tag ontbreekt: <${sel}>.` };
-          }
+  function unmetRequirement(doc, raw, check, exercise){
+    const { kind, selector, attr, value, text, n, selectors } = check;
+    switch (kind){
+      case "doctype":
+        return !_hasDoctype(raw) && { key:"doctype" };
+      case "tag":
+        if (check.sourceRequired || ["html","head","body"].includes(selector.toLowerCase())){
+          return (!_srcHasOpenTag(raw, selector) || !_srcHasCloseTag(raw, selector)) && { key:"tagPairRequired", values:{selector} };
         }
-        continue;
+        return !_hasTag(doc, selector) && { key:"tagRequired", values:{selector} };
+      case "nonEmpty":
+        return !_textOf(doc, selector) && { key:kind, values:{selector} };
+      case "titleEquals":
+        return _textOf(doc, "title") !== value && { key:kind, values:{value} };
+      case "textEquals":
+        return _textOf(doc, selector) !== value && { key:kind, values:{selector, value} };
+      case "textContains":
+        return !_containsText(doc, selector, text) && { key:kind, values:{selector, text} };
+      case "minCount":
+        return _count(doc, selector) < n && { key:kind, values:{selector, n} };
+      case "minTextLength":
+        return _textOf(doc, selector).length < n && { key:kind, values:{selector, n} };
+      case "attrPresent":
+        return !_attrPresent(doc, selector, attr) && { key:kind, values:{selector, attr} };
+      case "anySelector":
+        return !_anySelector(doc, selectors) && { key:kind, values:{selectors:selectors.join(", ")} };
+      case "minCountEitherList":
+        return !_minCountEitherList(doc, n) && { key:"listCount", values:{n} };
+      case "minListItems": {
+        const enough = [...doc.querySelectorAll(selector)].some(list => list.querySelectorAll(":scope > li").length >= n);
+        return !enough && { key:kind, values:{ list:selector.split(" ").at(-1), n } };
       }
-
-      if (check.kind === "nonEmpty"){
-        const t = _textOf(doc, check.selector);
-        if (!t) return { ok:false, info:`Lege inhoud: ${check.selector} mag niet leeg zijn.` };
-        continue;
-      }
-
-      if (check.kind === "titleEquals"){
-        const t = _textOf(doc, "title");
-        if (t !== String(check.value || "")) return { ok:false, info:`Title klopt niet. Verwacht: "${check.value}".` };
-        continue;
-      }
-
-      if (check.kind === "textEquals"){
-        const t = _textOf(doc, check.selector);
-        if (t !== String(check.value || "")) return { ok:false, info:`Tekst in ${check.selector} klopt niet. Verwacht: "${check.value}".` };
-        continue;
-      }
-
-      if (check.kind === "textContains"){
-        if (!_containsText(doc, check.selector, check.text)) return { ok:false, info:`Tekst ontbreekt in ${check.selector}: "${check.text}".` };
-        continue;
-      }
-
-      if (check.kind === "minCount"){
-        const c = _count(doc, check.selector);
-        if (c < (check.n || 0)) return { ok:false, info:`Te weinig items: "${check.selector}" moet minstens ${check.n} keer voorkomen.` };
-        continue;
-      }
-
-      if (check.kind === "minTextLength"){
-        const el = doc.querySelector(check.selector);
-        const t = el ? (el.textContent || "").trim() : "";
-        if (t.length < (check.n || 0)) return { ok:false, info:`Te korte tekst in ${check.selector}. Schrijf minstens ${check.n} tekens.` };
-        continue;
-      }
-
-      if (check.kind === "attrPresent"){
-        if (!_attrPresent(doc, check.selector, check.attr)) return { ok:false, info:`Attribuut ontbreekt: ${check.selector} heeft "${check.attr}" nodig.` };
-        continue;
-      }
-
-      if (check.kind === "anySelector"){
-        if (!_anySelector(doc, check.selectors)) return { ok:false, info:`Minstens een van deze tags ontbreekt: ${check.selectors.join(", ")}.` };
-        continue;
-      }
-
-      if (check.kind === "minCountEitherList"){
-        if (!_minCountEitherList(doc, check.n || 0)) return { ok:false, info:`Lijst te kort. Maak minstens ${check.n} <li>-items in ol of ul.` };
-        continue;
-      }
+      case "formattedCopy":
+        return checkFormattedCopy(doc, exercise.referenceMarkdown);
+      default:
+        return null;
     }
-
-    return { ok:true, info:"Structuur ok." };
   }
 
   /* =========================================================
      7) Snapshots for PDF batch export
      ========================================================= */
 
-  function saveSnapshot(status){
+  function saveSnapshot(status, items){
     const dateKey = _dateKeyLocal(new Date());
-    const storageKey = `${_SAVE_PREFIX}-${dateKey}-${currentIdx}-${status}-latest`;
+    const storageKey = snapshotKey(currentIdx, dateKey, status);
 
     const code = editor.getValue();
     const previewTitle = updatePreviewTitle(code);
@@ -2915,10 +2958,17 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
       dateKey,
       savedAt: new Date().toISOString(),
       exerciseIdx: currentIdx,
+      exerciseId: EXERCISES[currentIdx].id,
+      exerciseRevision: EXERCISES[currentIdx].revision,
       exerciseTitle: EXERCISES[currentIdx]?.title || "",
       exerciseSummary: exerciseSummary(EXERCISES[currentIdx]),
       concepts: conceptLabelsForExercise(EXERCISES[currentIdx]),
       status,
+      diagnostics:items.map(item => ({
+        category:item.category, code:item.key,
+        ...(Number.isInteger(item.line) && item.line > 0 ? { line:item.line } : {}),
+        ...(Number.isInteger(item.column) && item.column > 0 ? { column:item.column } : {})
+      })),
       html: code,
       previewTitle,
       previewText: previewTextSummary(code),
@@ -2928,103 +2978,91 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
       userAgent: navigator.userAgent || ""
     };
 
-    try{
-      localStorage.setItem(storageKey, JSON.stringify(rec));
-      _upsertIndexKey(storageKey);
-      return { ok:true, key:storageKey };
-    }catch(e){
-      return { ok:false, reason:"quota" };
+    progress.set(storageKey, JSON.stringify(rec));
+    progress.set(resultKey(currentIdx), storageKey);
+    if (status === "success"){
+      progress.set(doneKey(currentIdx), "1");
+      progress.set(passingKey(currentIdx), storageKey);
     }
   }
 
-  function getSavedForDate(dateKey){
-    const keys = _loadSaveIndex();
-    const picked = new Map();
-
-    for (const k of keys){
-      if (!k.startsWith(`${_SAVE_PREFIX}-${dateKey}-`)) continue;
-      try{
-        const rec = JSON.parse(localStorage.getItem(k) || "null");
-        if (!rec) continue;
-
-        const id = String(rec.exerciseIdx);
-        const prev = picked.get(id);
-
-        if (!prev){
-          picked.set(id, rec);
-          continue;
-        }
-
-        if (prev.status !== "success" && rec.status === "success"){
-          picked.set(id, rec);
-          continue;
-        }
-
-        if (String(rec.savedAt||"") > String(prev.savedAt||"")){
-          picked.set(id, rec);
-        }
-      }catch(e){}
+  function readSnapshot(key){
+    try{
+      const record = JSON.parse(progress.get(key));
+      if (!record || !["success", "fail"].includes(record.status) || typeof record.html !== "string") return null;
+      const exerciseId = record.exerciseId ?? LEGACY_EXERCISE_IDS[record.exerciseIdx];
+      return exerciseId ? { ...record, exerciseId, key } : null;
+    }catch{
+      return null;
     }
+  }
 
-    const out = Array.from(picked.values());
-    out.sort((a,b) => (a.exerciseIdx ?? 0) - (b.exerciseIdx ?? 0));
-    return out;
+  function readSnapshots(date){
+    const prefix = _SAVE_PREFIX + "-" + (date ? date + "-" : "");
+    return progress.keys().filter(key => key.startsWith(prefix) && key.endsWith("-latest"))
+      .map(readSnapshot).filter(Boolean);
+  }
+
+  function getSavedForDate(date, revision = "checked"){
+    const picked = new Map();
+    for (const record of readSnapshots(date)){
+      if (revision === "passing" && record.status !== "success") continue;
+      const prev = picked.get(record.exerciseId);
+      const idx = EXERCISE_INDEX.get(record.exerciseId);
+      const newest = String(record.savedAt || "");
+      const previous = String(prev?.savedAt || "");
+      if (!prev || newest > previous || (newest === previous && idx !== undefined && progress.get(resultKey(idx)) === record.key)){
+        picked.set(record.exerciseId, record);
+      }
+    }
+    return [...picked.values()].sort((a, b) =>
+      (EXERCISE_INDEX.get(a.exerciseId) ?? a.exerciseIdx) - (EXERCISE_INDEX.get(b.exerciseId) ?? b.exerciseIdx));
   }
 
   function getStudentInfo(){
     return {
-      name: localStorage.getItem(_STUDENT_NAME_KEY) || "",
-      klas: localStorage.getItem(_STUDENT_CLASS_KEY) || ""
+      name: progress.get(_STUDENT_NAME_KEY) || "",
+      klas: progress.get(_STUDENT_CLASS_KEY) || ""
     };
   }
 
   function setStudentInfo(name, klas){
     try{
-      localStorage.setItem(_STUDENT_NAME_KEY, String(name || "").trim());
-      localStorage.setItem(_STUDENT_CLASS_KEY, String(klas || "").trim());
+      progress.set(_STUDENT_NAME_KEY, String(name || "").trim());
+      progress.set(_STUDENT_CLASS_KEY, String(klas || "").trim());
     }catch(e){}
   }
 
-  function ensureStudentInfo(){
-    return new Promise((resolve) => {
-      const modal = document.getElementById("export-modal");
-      const inName = document.getElementById("student-name");
-      const inClass = document.getElementById("student-class");
-      const ok = document.getElementById("export-modal-ok");
-      const cancel = document.getElementById("export-modal-cancel");
+  async function ensureStudentInfo(){
+    const modal = document.getElementById("export-modal");
+    const form = document.getElementById("export-details-form");
+    const inName = document.getElementById("student-name");
+    const inClass = document.getElementById("student-class");
+    const error = document.getElementById("export-details-error");
+    const current = getStudentInfo();
+    inName.value = current.name;
+    inClass.value = current.klas;
+    error.hidden = true;
 
-      const cur = getStudentInfo();
-      inName.value = cur.name;
-      inClass.value = cur.klas;
-
-      modal.style.display = "flex";
-      inName.focus();
-
-      function cleanup(result){
-        modal.style.display = "none";
-        ok.removeEventListener("click", onOk);
-        cancel.removeEventListener("click", onCancel);
-        modal.onclick = null;
-        resolve(result);
+    const onSubmit = event => {
+      event.preventDefault();
+      const name = inName.value.trim();
+      const klas = inClass.value.trim();
+      if (!name || !klas){
+        error.textContent = tr("exportIdentityRequired");
+        error.hidden = false;
+        (!name ? inName : inClass).focus();
+        return;
       }
-
-      function onOk(){
-        const name = inName.value.trim();
-        const klas = inClass.value.trim();
-        if (!name || !klas){
-          showToast("Vul naam en klas in.", false);
-          return;
-        }
-        setStudentInfo(name, klas);
-        cleanup(true);
-      }
-
-      function onCancel(){ cleanup(false); }
-
-      ok.addEventListener("click", onOk);
-      cancel.addEventListener("click", onCancel);
-      modal.onclick = (e) => { if (e.target === modal) cleanup(false); };
-    });
+      setStudentInfo(name, klas);
+      window.HTMLKWorkspace.closeDialog(modal, "export");
+    };
+    form.addEventListener("submit", onSubmit);
+    try {
+      return await dialogChoice(modal, { focus:inName }) === "export";
+    } finally {
+      form.removeEventListener("submit", onSubmit);
+    }
   }
 
   /* =========================================================
@@ -3079,7 +3117,7 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
     if (!saved){
       downloadTextFile(filename, content);
     }
-    showToast("HTML-bestand opgeslagen.", true);
+    showToast("htmlDownloaded", true);
   }
 
   /* =========================================================
@@ -3277,107 +3315,23 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
   }
 
   async function exportBatchPdfToday(){
-    const ok = await ensureStudentInfo();
-    if (!ok) return;
-
-    const { name, klas } = getStudentInfo();
-    const today = _dateKeyLocal(new Date());
-    const records = getSavedForDate(today);
-
-    if (!records.length){
-      showToast("Geen bewaarde oefeningen gevonden voor vandaag.", false);
+    const date = _dateKeyLocal();
+    const records = new Map(getSavedForDate(date, "checked").map(record => [record.exerciseId, record]));
+    const rows = EXERCISES.map((exercise, index) => {
+      const record = records.get(exercise.id);
+      const draft = checkState(index).status === "draft";
+      let state = draft ? "draft" : "omitted";
+      if (record) state = record.status === "success" ? "checked_pass" : "checked_fail";
+      return { title:exercise.title, state, record, draft };
+    });
+    if (!rows.some(row => row.record || row.draft)){
+      showToast("noBatch", false);
       return;
     }
-
-    const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF({ orientation:"portrait", unit:"pt", format:"a4" });
-
-    const pageHeight = pdf.internal.pageSize.height;
-    const margin = 36;
-    const contentWidth = 520;
-    let y = margin;
-
-    const PURPLE = [82,0,255];
-
-    function setBody(){ pdf.setFont("helvetica","normal"); pdf.setFontSize(12); pdf.setTextColor(0,0,0); }
-    function setH(){ pdf.setFont("helvetica","bold"); pdf.setFontSize(18); pdf.setTextColor(PURPLE[0],PURPLE[1],PURPLE[2]); }
-    function setLabel(){ pdf.setFont("helvetica","bold"); pdf.setFontSize(13); pdf.setTextColor(PURPLE[0],PURPLE[1],PURPLE[2]); }
-    function setCode(){ pdf.setFont("courier","normal"); pdf.setFontSize(10); pdf.setTextColor(0,0,0); }
-
-    setH();
-    pdf.text("HTML in de Klas - Gebundelde export", margin, y);
-    y += 28;
-
-    setBody();
-    pdf.text(`Naam: ${name}`, margin, y); y += 18;
-    pdf.text(`Klas: ${klas}`, margin, y); y += 18;
-    pdf.text(`Datum: ${today}`, margin, y); y += 24;
-
-    setLabel();
-    pdf.text("Inhoud:", margin, y); y += 16;
-    setBody();
-    const tocLines = records.map((r, idx) => `${idx+1}. ${(r.exerciseTitle || `Oefening ${Number(r.exerciseIdx||0)+1}`).trim()}`);
-    const tocText = tocLines.join("\n");
-    const tocWrapped = pdf.splitTextToSize(tocText, contentWidth);
-    pdf.text(tocWrapped, margin, y);
-
-    for (let i = 0; i < records.length; i++){
-      const r = records[i];
-      pdf.addPage();
-      y = margin;
-
-      setH();
-      pdf.text(`Oefening ${i+1} / ${records.length}`, margin, y);
-      y += 24;
-
-      setBody();
-      const title = (r.exerciseTitle || "").trim();
-      if (title){
-        pdf.text(title, margin, y);
-        y += 18;
-      }
-
-      const status = r.status === "success" ? "Correct" : (r.status === "fail" ? "Niet correct" : "Onbekend");
-      pdf.text(`Status: ${status}`, margin, y); y += 16;
-      pdf.text(`Pogingen: ${r.pogingen ?? ""}  |  Tijd: ${_formatDuur(r.tijdMs || 0)}`, margin, y); y += 22;
-
-      if (r.exerciseSummary){
-        y = _pdfAddBlock(pdf, "Opdracht:", r.exerciseSummary, {
-          y, margin, contentWidth, pageHeight, setLabel, setBody, setCode, isCode:false
-        });
-      }
-
-      if (Array.isArray(r.concepts) && r.concepts.length){
-        y = _pdfAddBlock(pdf, "Conceptfocus:", r.concepts.join(", "), {
-          y, margin, contentWidth, pageHeight, setLabel, setBody, setCode, isCode:false
-        });
-      }
-
-      y = _pdfAddBlock(pdf, "Tabtitel (title):", r.previewTitle || "Zonder titel", {
-        y, margin, contentWidth, pageHeight, setLabel, setBody, setCode, isCode:false
-      });
-
-      if (r.previewText){
-        y = _pdfAddBlock(pdf, "Previewtekst:", r.previewText, {
-          y, margin, contentWidth, pageHeight, setLabel, setBody, setCode, isCode:false
-        });
-      }
-
-      y = _pdfAddBlock(pdf, "HTML-code:", r.html || "", {
-        y, margin, contentWidth, pageHeight, setLabel, setBody, setCode, isCode:true
-      });
-
-      setLabel();
-      pdf.text("Verificatiegegevens:", margin, y); y += 16;
-      pdf.setFont("helvetica","normal"); pdf.setFontSize(9); pdf.setTextColor(0,0,0);
-      pdf.text(`Opgeslagen op: ${r.savedAt || ""}`, margin, y); y += 12;
-      pdf.text(`Verificatie-ID: ${r.verificatieId || ""}`, margin, y); y += 12;
-      pdf.text(`Pagina-URL: ${r.pageUrl || ""}`, margin, y); y += 12;
-      pdf.text(`Browser: ${r.userAgent || ""}`, margin, y); y += 12;
-    }
-
-    const fname = `${_sanitizeFilePart(name)}-${_sanitizeFilePart(klas)}-${today}-ALLE_OEFENINGEN.pdf`;
-    pdf.save(fname);
+    if (!await ensureStudentInfo()) return;
+    const { name, klas } = getStudentInfo();
+    const pdf = window.HTMLKPDF.batch({ date, name, klas, rows });
+    pdf.save(_sanitizeFilePart(name) + "-" + _sanitizeFilePart(klas) + "-" + date + "-ALLE_OEFENINGEN.pdf");
   }
 
   /* =========================================================
@@ -3386,62 +3340,66 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
 
   function loadExercise(){
     const ex = EXERCISES[currentIdx];
+    document.getElementById("open-submission").hidden = !ex?.rubricRevision;
     if (!ex){
-      topTitle.textContent = "Geen oefeningen gevonden";
-      mdRender.textContent = "De oefeningen konden niet geladen worden. Controleer content/exercises.js.";
+      topTitle.textContent = tr("noExercises");
+      mdRender.textContent = tr("courseMissing");
       if (editor) editor.setValue("");
-      clearFeedback();
-      logFeedback("Geen oefeningen gevonden.");
+      noteFeedback("noExercises");
       return;
     }
     topTitle.textContent = ex.title;
 
     renderMarkdown(ex);
     renderConceptStrip(ex);
+    renderWorkedExample(ex);
 
-    const saved = localStorage.getItem(codeKey(currentIdx));
+    const saved = progress.get(codeKey(currentIdx));
     let starter = ex.starter || "";
     let starterNote = "";
 
-    if (saved === null && ex.starterFromPrevious && Number.isInteger(ex.previousExerciseIdx)){
-      const previous = localStorage.getItem(codeKey(ex.previousExerciseIdx));
+    if (saved === null && ex.starterFromExerciseId){
+      const previousIdx = EXERCISE_INDEX.get(ex.starterFromExerciseId);
+      const previous = previousIdx === undefined ? null : progress.get(codeKey(previousIdx));
       if (previous && previous.trim()){
-        starter = `${previous.trim()}\n\n<!-- Voeg hieronder jouw iframe of embedcode toe. -->`;
-        starterNote = "Deze oefening start met jouw vorige pagina. Voeg nu de video of embed toe.";
-      } else if (ex.fallbackStarter){
-        starter = ex.fallbackStarter;
-        starterNote = "Geen vorige oefening gevonden. Je start met een basisstructuur.";
+        starter = previous;
+        starterNote = "previousPage";
+      } else {
+        starterNote = "starterPage";
       }
     }
 
-    editor.setValue(saved !== null ? saved : starter);
+    setEditorValueWithoutAutosave(saved !== null ? saved : starter);
 
-    clearFeedback();
-    logFeedback(starterNote || "Jouw feedback verschijnt hier.");
+    noteFeedback(starterNote || "waitingFeedback");
 
     renderPreviewDebounced();
 
     resetWorkTimerState();
     startWorkTimer();
     refreshEditorSoon();
-    syncTopbarHeight();
+    renderProgress();
   }
 
   function switchExercise(idx){
     clearActiveTour(true);
     stopWorkTimer();
     currentIdx = idx;
-    renderProgress();
     loadExercise();
+    if (!document.getElementById("assignment-panel").hidden) {
+      window.HTMLKMotion.reveal(document.getElementById("assignment-panel"));
+    }
   }
 
   /* =========================================================
      11) Confirm modal + toast
      ========================================================= */
 
-  function showToast(message, success){
+  let currentToastKey;
+  function showToast(key, success){
+    currentToastKey = key;
     const toast = document.getElementById("eval-toast");
-    toast.textContent = message;
+    toast.textContent = tr(key);
     toast.style.background = success ? "#e6fff8" : "#fff0f0";
     toast.style.color = success ? "#04695c" : "#c81c1c";
     toast.style.display = "block";
@@ -3449,80 +3407,13 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
     window.evalToastTimeout = setTimeout(() => { toast.style.display = "none"; }, 4200);
   }
 
-  window.confirmModal = function(message, options = {}) {
-    return new Promise((resolve) => {
-      const modal    = document.getElementById("confirm-modal");
-      const msgDiv   = document.getElementById("confirm-modal-msg");
-      const extraDiv = document.getElementById("confirm-modal-extra");
-      const okBtn    = document.getElementById("confirm-modal-ok");
-      const cancelBtn= document.getElementById("confirm-modal-cancel");
-
-      okBtn.textContent     = options.okLabel     || "OK";
-      cancelBtn.textContent = options.cancelLabel || "Annuleren";
-
-      msgDiv.textContent = message;
-
-      if (extraDiv) {
-        if (options.extraHTML) {
-          extraDiv.innerHTML = options.extraHTML;
-          extraDiv.style.display = "block";
-        } else {
-          extraDiv.innerHTML = "";
-          extraDiv.style.display = "none";
-        }
-      }
-
-      modal.style.display = "flex";
-
-      function cleanup(result){
-        modal.style.display = "none";
-        okBtn.removeEventListener("click", onOk);
-        cancelBtn.removeEventListener("click", onCancel);
-        document.removeEventListener("keydown", onKeyDown);
-        modal.onclick = null;
-        resolve(result);
-      }
-
-      function onOk(){ cleanup(true); }
-      function onCancel(){ cleanup(false); }
-
-      okBtn.addEventListener("click", onOk);
-      cancelBtn.addEventListener("click", onCancel);
-
-      function onKeyDown(e){
-        if (e.key === "Escape") cleanup(false);
-        if (e.key === "Enter") cleanup(true);
-      }
-      document.addEventListener("keydown", onKeyDown);
-
-      modal.onclick = function(e){
-        if (e.target === modal) cleanup(false);
-      };
-    });
-  };
-
-  function setupHelpModal(){
-    const modal = document.getElementById("help-modal");
-    const open = document.getElementById("help-open");
-    const close = document.getElementById("help-close");
-    if (!modal || !open || !close) return;
-
-    function setVisible(vis){
-      modal.style.display = vis ? "flex" : "none";
-      open.setAttribute("aria-expanded", vis ? "true" : "false");
-      if (vis) close.focus();
-    }
-
-    open.addEventListener("click", () => setVisible(true));
-    close.addEventListener("click", () => setVisible(false));
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) setVisible(false);
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal.style.display === "flex"){
-        setVisible(false);
-        open.focus();
-      }
+  function confirmCheck(values){
+    const modal = document.getElementById("confirm-modal");
+    document.getElementById("confirm-modal-msg").textContent = tr("checkSuccess", values);
+    document.getElementById("confirm-modal-extra").innerHTML = metricsSummaryHtml();
+    return dialogChoice(modal, {
+      trigger:document.getElementById("run-code"),
+      focus:document.getElementById("confirm-modal-cancel")
     });
   }
 
@@ -3535,72 +3426,60 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
       switchExercise(currentIdx + 1);
       return;
     }
-    showToast("Laatste oefening bereikt.", true);
+    showToast("finalExercise", true);
+  }
+
+  function readSubmissionCandidate(){
+    const exercise = EXERCISES[currentIdx];
+    if (!exercise?.rubricRevision) return null;
+    const source = editor.getValue();
+    const last = checkState(currentIdx).last;
+    const checked = last?.exerciseRevision === exercise.revision && source === last.html && Array.isArray(last.diagnostics);
+    return {
+      courseId:COURSE_ID, exerciseId:exercise.id, exerciseRevision:exercise.revision, rubricRevision:exercise.rubricRevision,
+      title:exercise.title, summary:exerciseSummary(exercise), schoolUrl:exercise.schoolSubmissionUrl,
+      source, changedSinceCheck:Boolean(last && last.html !== source),
+      check:checked ? { checkedAt:last.savedAt, outcome:last.status === "success" ? "pass" : "fail", diagnostics:last.diagnostics } : null
+    };
   }
 
   async function runAndCheck(){
-    clearFeedback();
-
+    const exercise = EXERCISES[currentIdx];
+    if (!exercise) return;
+    workspaceViews?.show("code");
+    clearTimeout(window.evalToastTimeout);
+    currentToastKey = null;
+    document.getElementById("eval-toast").style.display = "none";
     _incAttempts(currentIdx);
     stopWorkTimer();
 
     const code = editor.getValue();
-    updatePreviewTitle(code);
-    preview.srcdoc = makePreviewHtml(code);
+    clearTimeout(_renderTimer);
+    renderPreview(code);
+    const result = evaluateCurrent();
+    feedbackNote = result.ok ? (result.notice ? "syntaxPartial" : "checkPassed") : "";
+    checkFeedback = result.notice
+      ? [{ category:"syntax", key:result.notice, step:"retryStep" }, ...result.items]
+      : result.items;
+    renderFeedback(true);
 
-    const res = evaluateCurrent();
-
-    if (res.ok){
-      try{
-        localStorage.setItem(doneKey(currentIdx), "1");
-        localStorage.setItem(resultKey(currentIdx), "success");
-      }catch(e){}
-      renderProgress();
-
-      const saved = saveSnapshot("success");
-      if (!saved.ok && saved.reason === "quota"){
-        showToast("Opslaan mislukt: localStorage is vol. Doe batch export.", false);
-      }
-
-      const ex = EXERCISES[currentIdx];
-      const successMessage = `Oefening ${exerciseNumberLabel()}: jouw pagina werkt.\nDeze oefening testte vooral ${primaryConceptLabel(ex)}.\nKlaar voor de volgende?`;
-      const extraHtml = metricsSummaryHtml();
-
-      const doPdf = await window.confirmModal(
-        successMessage,
-        { okLabel:"Exporteer oefening (PDF)", cancelLabel:"Bewaar en ga verder", extraHTML: extraHtml }
-      );
-
-      if (doPdf){
-        await exportCurrentExerciseToPdf();
-        startWorkTimer();
-        return;
-      }
-
-      goNext();
+    progress.set(codeKey(currentIdx), code);
+    if (!result.notice) saveSnapshot(result.ok ? "success" : "fail", result.items);
+    renderWorkedExample(exercise);
+    renderProgress();
+    if (!result.ok || result.notice){
+      startWorkTimer();
       return;
     }
 
-    try{
-      localStorage.setItem(resultKey(currentIdx), "fail");
-    }catch(e){}
-    renderProgress();
-
-    const saved = saveSnapshot("fail");
-    if (!saved.ok && saved.reason === "quota"){
-      showToast("Opslaan mislukt: localStorage is vol. Doe batch export.", false);
+    const values = { number:exerciseNumberLabel(), concept:primaryConceptLabel(exercise) };
+    const action = await confirmCheck(values);
+    if (action === "next"){
+      workspaceViews?.show("assignment");
+      goNext();
+      return;
     }
-
-    const msg = res.info || "Controleer je HTML-structuur.";
-    logFeedback("Nog niet correct. Kijk eerst hiernaar:");
-    logFeedback(msg);
-
-    if (res.kind === "lint"){
-      logFeedback("");
-      logFeedback("Tip: zoek de eerste fout (Lx:y). Die veroorzaakt vaak de rest.");
-    }
-    showToast(msg, false);
-
+    if (action === "export") await exportCurrentExerciseToPdf();
     startWorkTimer();
   }
 
@@ -3609,84 +3488,47 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
      ========================================================= */
 
   function resetChoiceModal(){
-    return new Promise((resolve) => {
-      const modal = document.getElementById("reset-modal");
-      const btnCurrent = document.getElementById("reset-current");
-      const btnAll = document.getElementById("reset-all");
-      const btnCancel = document.getElementById("reset-cancel");
-
-      modal.style.display = "flex";
-
-      function cleanup(choice){
-        modal.style.display = "none";
-        btnCurrent.removeEventListener("click", onCurrent);
-        btnAll.removeEventListener("click", onAll);
-        btnCancel.removeEventListener("click", onCancel);
-        document.removeEventListener("keydown", onKey);
-        modal.onclick = null;
-        resolve(choice);
-      }
-
-      function onCurrent(){ cleanup("current"); }
-      function onAll(){ cleanup("all"); }
-      function onCancel(){ cleanup(null); }
-
-      function onKey(e){
-        if (e.key === "Escape") cleanup(null);
-      }
-
-      btnCurrent.addEventListener("click", onCurrent);
-      btnAll.addEventListener("click", onAll);
-      btnCancel.addEventListener("click", onCancel);
-      document.addEventListener("keydown", onKey);
-
-      modal.onclick = (e) => { if (e.target === modal) cleanup(null); };
-    });
+    const modal = document.getElementById("reset-modal");
+    return dialogChoice(modal, { focus:document.getElementById("reset-cancel") });
   }
 
   async function handleReset(){
     const choice = await resetChoiceModal();
     if (!choice) return;
+    const keys = progress.keys();
+    if (progress.unavailable){
+      showToast("resetUnavailable", false);
+      renderSaveStatus();
+      return;
+    }
 
     stopWorkTimer();
 
-    if (choice === "current"){
-      try{
-        localStorage.removeItem(codeKey(currentIdx));
-        localStorage.removeItem(doneKey(currentIdx));
-        localStorage.removeItem(attemptsKey(currentIdx));
-        localStorage.removeItem(timeKey(currentIdx));
-      }catch(e){}
-
-      const today = _dateKeyLocal(new Date());
-      const s1 = `${_SAVE_PREFIX}-${today}-${currentIdx}-success-latest`;
-      const s2 = `${_SAVE_PREFIX}-${today}-${currentIdx}-fail-latest`;
-      try{ localStorage.removeItem(s1); }catch(e){}
-      try{ localStorage.removeItem(s2); }catch(e){}
-      try{ localStorage.removeItem(resultKey(currentIdx)); }catch(e){}
-
-      try{
-        const keys = _loadSaveIndex().filter(k => k !== s1 && k !== s2);
-        _writeSaveIndex(keys);
-      }catch(e){}
-
+    if (choice === "current" && EXERCISES[currentIdx]){
+      const id = EXERCISES[currentIdx].id;
+      const slot = LEGACY_EXERCISE_IDS.indexOf(id);
+      for (const field of EXERCISE_KEYS){
+        progress.remove(exerciseKey(field, id));
+        if (slot >= 0) progress.remove(exerciseKey(field, slot));
+      }
+      for (const record of readSnapshots()){
+        if (record.exerciseId === id) progress.remove(record.key);
+      }
       loadExercise();
+      if (EXERCISES[currentIdx]?.rubricRevision && !await window.HTMLKSubmission.clear(id)) {
+        showToast("resetSubmissionUnavailable", false);
+      }
       return;
     }
 
     if (choice === "all"){
-      const keys = Object.keys(localStorage);
-      for (const k of keys){
-        if (k.startsWith(`htmlk-code-${COURSE_ID}-`)) localStorage.removeItem(k);
-        if (k.startsWith(`htmlk-done-${COURSE_ID}-`)) localStorage.removeItem(k);
-        if (k.startsWith(`htmlk-attempts-${COURSE_ID}-`)) localStorage.removeItem(k);
-        if (k.startsWith(`htmlk-timeMs-${COURSE_ID}-`)) localStorage.removeItem(k);
-        if (k.startsWith(_SAVE_PREFIX)) localStorage.removeItem(k);
-        if (k === _SAVE_INDEX_KEY) localStorage.removeItem(k);
-        if (k === _STUDENT_NAME_KEY || k === _STUDENT_CLASS_KEY) localStorage.removeItem(k);
-        if (k.startsWith(`htmlk-lastResult-${COURSE_ID}-`)) localStorage.removeItem(k);
+      const prefixes = EXERCISE_KEYS.map(field => exerciseKey(field, ""));
+      for (const key of keys){
+        if (key === _STUDENT_NAME_KEY || key === _STUDENT_CLASS_KEY || key.startsWith(_SAVE_PREFIX + "-")
+          || prefixes.some(prefix => key.startsWith(prefix))) progress.remove(key);
       }
       switchExercise(0);
+      if (!await window.HTMLKSubmission.clear()) showToast("resetSubmissionUnavailable", false);
       return;
     }
 
@@ -3714,23 +3556,44 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
 
     function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
 
+    function maximumEditorWidth(){
+      const dividerWidth = splitter.getBoundingClientRect().width || 7;
+      return Math.max(MIN_EDITOR, mainLayout.getBoundingClientRect().width - dividerWidth - MIN_PREVIEW);
+    }
+
+    function updateSplitterValue(width){
+      splitter.setAttribute("aria-valuemin", MIN_EDITOR);
+      splitter.setAttribute("aria-valuemax", Math.round(maximumEditorWidth()));
+      splitter.setAttribute("aria-valuenow", Math.round(width));
+    }
+
     function applyWidth(clientX){
       const rect = mainLayout.getBoundingClientRect();
-      const total = rect.width;
-
-      const sw = splitter.getBoundingClientRect().width || splitter.offsetWidth || 7;
-      const maxEditor = Math.max(MIN_EDITOR, total - sw - MIN_PREVIEW);
-
       const proposed = clientX - rect.left;
-      const w = clamp(proposed, MIN_EDITOR, maxEditor);
+      const w = clamp(proposed, MIN_EDITOR, maximumEditorWidth());
 
       editorPane.style.flex = `0 0 ${w}px`;
-      editorPane.style.flexBasis = `${w}px`;
+      editorPane.style.setProperty("--workspace-editor-width", w + "px");
       editorPane.style.width = "";
 
       previewPane.style.flex = "1 1 0";
       previewPane.style.width = "";
+      updateSplitterValue(w);
     }
+
+    updateSplitterValue(editorPane.getBoundingClientRect().width);
+    splitter.addEventListener("keydown", event => {
+      const width = editorPane.getBoundingClientRect().width;
+      let next;
+      if (event.key === "ArrowLeft") next = width - 24;
+      else if (event.key === "ArrowRight") next = width + 24;
+      else if (event.key === "Home") next = MIN_EDITOR;
+      else if (event.key === "End") next = maximumEditorWidth();
+      else return;
+      event.preventDefault();
+      applyWidth(mainLayout.getBoundingClientRect().left + next);
+      refreshEditorSoon();
+    });
 
     function stopDrag(){
       if (!dragging) return;
@@ -3787,11 +3650,12 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
       } else {
         splitter.style.display = "block";
 
-        const basis = parseFloat(getComputedStyle(editorPane).flexBasis || "0");
+        const basis = parseFloat(editorPane.style.getPropertyValue("--workspace-editor-width"));
         if (basis > 0){
           const rect = mainLayout.getBoundingClientRect();
           applyWidth(rect.left + basis);
         }
+        updateSplitterValue(editorPane.getBoundingClientRect().width);
       }
       refreshEditorSoon();
       syncTopbarHeight();
@@ -3802,29 +3666,46 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
      15) Boot
      ========================================================= */
 
+  document.addEventListener("htmlk-language-change", () => {
+    if (!editor) return;
+    editor.getInputField().setAttribute("aria-label", tr("editor"));
+    updateTourButtonState();
+    renderProgress();
+    renderFeedback();
+    renderMediaFeedback();
+    updatePreviewTitle(editor.getValue());
+    if (currentToastKey) document.getElementById("eval-toast").textContent = tr(currentToastKey);
+  });
+
   document.addEventListener("DOMContentLoaded", function(){
+    migrateLegacyProgress();
     editor = CodeMirror(document.getElementById("code-editor"), {
       value: (EXERCISES[0] && EXERCISES[0].starter) || "",
       mode:"htmlmixed",
       lineNumbers:true,
       theme:"default",
       tabSize:2,
-      autofocus:true
+      extraKeys:{ Esc:() => document.getElementById("run-code").focus() }
     });
+    editor.getInputField().setAttribute("aria-label", tr("editor"));
 
     window.addEventListener("resize", refreshEditorSoon);
     window.addEventListener("resize", syncTopbarHeight);
 
     editor.on("change", function(){
       startWorkTimer();
-      if (!suppressEditorAutosave) {
-        try{
-          localStorage.setItem(codeKey(currentIdx), editor.getValue());
-        }catch(e){}
+      if (!suppressEditorAutosave && EXERCISES[currentIdx]) {
+        progress.set(codeKey(currentIdx), editor.getValue());
+        renderProgress();
+        if (checkFeedback.length || feedbackNote === "checkPassed") noteFeedback("editedFeedback");
       }
       renderPreviewDebounced();
     });
 
+    document.getElementById("retry-save").onclick = () => {
+      progress.retry();
+      renderProgress();
+    };
     document.getElementById("run-code").onclick = runAndCheck;
     document.getElementById("save-html-file").onclick = saveCurrentHtmlForStudent;
     if (tourButton) {
@@ -3841,438 +3722,17 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
     document.getElementById("reset-progress").onclick = handleReset;
 
     setupTopbarObservers();
-    setupHelpModal();
+    editor.getInputField().setAttribute("aria-describedby", "editor-exit-hint");
+    window.HTMLKFormularium.setup();
+    window.HTMLKSubmission.setup({ readCandidate:readSubmissionCandidate, t:tr });
+    exerciseIndicator = window.HTMLKMotion.indicator(progressBar, { side:9, bottom:6 });
+    workspaceViews = window.HTMLKWorkspace.setupViews(editor);
     setupSplitter();
-    renderProgress();
-    syncTopbarHeight();
     loadExercise();
 
     setTimeout(syncTopbarHeight, 0);
     setTimeout(syncTopbarHeight, 180);
   });
   </script>
-<script id="platform-language-toggle-script">
-(() => {
-  const LANGUAGE_KEY = "aiindeklas:index-language";
-  const TRANSLATIONS = {
-  "Taalkeuze": "Language selection",
-  "Startpagina": "Start page",
-  "Start platform": "Start platform",
-  "Start leerplatform": "Start learning platform",
-  "Niet verbonden": "Not connected",
-  "Verbind": "Connect",
-  "Verbinden": "Connecting",
-  "Bouw": "Build",
-  "Bouwen": "Building",
-  "Voorspel": "Predict",
-  "Voorspellen": "Predicting",
-  "Meet": "Measure",
-  "Meten": "Measuring",
-  "Vergelijk": "Compare",
-  "Vergelijken": "Comparing",
-  "Besluit": "Conclusion",
-  "Besluiten": "Concluding",
-  "Kalibreer": "Calibrate",
-  "Kalibreren": "Calibrating",
-  "Observeer": "Observe",
-  "Observeren": "Observing",
-  "Speel": "Play",
-  "Model": "Model",
-  "Kies model": "Choose model",
-  "Test": "Test",
-  "Testen": "Testing",
-  "Sorteer": "Sort",
-  "Sorteren": "Sorting",
-  "Menu": "Menu",
-  "Inhoud": "Contents",
-  "Sluiten": "Close",
-  "Sluiten X": "Close X",
-  "x": "x",
-  "X": "X",
-  "Oefening": "Exercise",
-  "OEFENING": "EXERCISE",
-  "Code-editor": "Code editor",
-  "Editor": "Editor",
-  "Uitvoeren": "Run",
-  "Uitvoer": "Output",
-  "Console-uitvoer": "Console output",
-  "Feedback": "Feedback",
-  "Status": "Status",
-  "Data": "Data",
-  "Diagnose": "Diagnostics",
-  "Nog geen data ontvangen.": "No data received yet.",
-  "Laatste regel: --": "Last line: --",
-  "Laatste code: --": "Last code: --",
-  "Rapport": "Report",
-  "Rapportinstellingen": "Report settings",
-  "Wie maakt dit rapport?": "Who is making this report?",
-  "Naam": "Name",
-  "Naam:": "Name:",
-  "Naam of namen": "Name or names",
-  "Klas": "Class",
-  "Klas:": "Class:",
-  "Annuleren": "Cancel",
-  "Annuleer": "Cancel",
-  "OK": "OK",
-  "Doorgaan": "Continue",
-  "Reset": "Reset",
-  "Genereer PDF": "Generate PDF",
-  "Maak PDF": "Create PDF",
-  "Exporteren": "Export",
-  "Exporteren naar PDF": "Export to PDF",
-  "Reeks exporteren naar PDF": "Export series to PDF",
-  "PDF-reeks": "PDF series",
-  "Exporteer reeks naar PDF": "Export series to PDF",
-  "Start rondleiding": "Start tour",
-  "Rondleiding opnieuw starten": "Restart tour",
-  "Vorige": "Previous",
-  "Volgende": "Next",
-  "Overslaan": "Skip",
-  "Klaar": "Done",
-  "Wegwijs in HTML in de Klas": "Finding your way in HTML in the Classroom",
-  "Oefeningstitel": "Exercise title",
-  "Live preview": "Live preview",
-  "Demo voor de rondleiding: deze code is tijdelijk en wordt niet opgeslagen als jouw oplossing.": "Tour demo: this code is temporary and is not saved as your solution.",
-  "Vooruitgang wissen": "Clear progress",
-  "Voortgang wissen": "Clear progress",
-  "Wis voortgang": "Clear progress",
-  "Wis opgeslagen voortgang": "Clear saved progress",
-  "Alleen huidige oefening": "Current exercise only",
-  "Alle voortgang": "All progress",
-  "Volledige reeks": "Full series",
-  "Volledige cursus": "Full course",
-  "Kies wat je wil wissen.": "Choose what you want to clear.",
-  "Donker/Licht": "Dark/Light",
-  "Thema": "Theme",
-  "Thema wisselen": "Switch theme",
-  "Donkere/lichte modus": "Dark/light mode",
-  "Donkere of lichte modus": "Dark or light mode",
-  "Formularium": "Reference sheet",
-  "HTML Formularium": "HTML reference sheet",
-  "Python Formularium": "Python reference sheet",
-  "Blockly Formularium": "Blockly reference sheet",
-  "Hulp": "Help",
-  "Help": "Help",
-  "Schema": "Diagram",
-  "Checklist": "Checklist",
-  "Onderzoeksvraag": "Research question",
-  "Hypothese": "Hypothesis",
-  "Besluit en reflectie": "Conclusion and reflection",
-  "Reflectie": "Reflection",
-  "Korte reflectie": "Short reflection",
-  "Waarde": "Value",
-  "Variabele": "Variable",
-  "Proef": "Trial",
-  "Duur": "Duration",
-  "Plek": "Location",
-  "Tijd": "Time",
-  "Bron": "Source",
-  "Klasse": "Class",
-  "Zekerheid": "Confidence",
-  "Verwacht": "Expected",
-  "Voorspeld": "Predicted",
-  "Verstuurd": "Sent",
-  "Projectstappen": "Project steps",
-  "Onderzoeksstappen": "Research steps",
-  "Auteur: Robbe Wulgaert - AI in de Klas - robbewulgaert.be - (c) 2026 Robbe Wulgaert. Alle rechten voorbehouden.": "Author: Robbe Wulgaert - AI in de Klas - robbewulgaert.be - (c) 2026 Robbe Wulgaert. All rights reserved.",
-  "HTML in de Klas": "HTML in the Classroom",
-  "Gegevens voor export": "Export details",
-  "Render website": "Render website",
-  "Exporteer jouw HTML": "Export your HTML",
-  "Live preview": "Live preview",
-  "Zonder titel": "Untitled",
-  "Kort spieken mag. Zoek het stukje dat je nodig hebt en keer dan terug naar je pagina.": "A quick look is allowed. Find the part you need and return to your page.",
-  "Basisstructuur": "Basic structure",
-  "Elke HTML-pagina heeft een duidelijke kapstok.": "Every HTML page has a clear frame.",
-  "Inhoud voor de bezoeker": "Content for the visitor",
-  "Tags openen en sluiten": "Opening and closing tags",
-  "De meeste tags hebben een begin en een einde.": "Most tags have a beginning and an end.",
-  "Sluit tags in de omgekeerde volgorde waarin je ze opent.": "Close tags in the reverse order from how you opened them.",
-  "Attributen": "Attributes",
-  "Attributen geven extra informatie aan een tag.": "Attributes give extra information to a tag.",
-  ": waar staat het bestand?": ": where is the file?",
-  ": wat is er te zien?": ": what can be seen?",
-  ": hoe breed toon je het?": ": how wide do you show it?",
-  "Tekststructuur": "Text structure",
-  ": hoofdtitel": ": main title",
-  ": tussentitel": ": subtitle",
-  ": alinea": ": paragraph",
-  ": nadruk": ": emphasis",
-  ": schuin": ": italic",
-  "Lijsten": "Lists",
-  "Gebruik": "Use",
-  "voor stappen en": "for steps and",
-  "voor opsommingen.": "for lists.",
-  "Media en embeds": "Media and embeds",
-  "Een video voeg je in met een embedcode, meestal een": "You add a video with embed code, usually an",
-  "Gebruik een veilige embedlink en geen gewone kijklink.": "Use a safe embed link, not a normal watch link.",
-  "Veelgemaakte fouten": "Common mistakes",
-  "laten staan in plaats van echte tags.": "left in place instead of real tags.",
-  "Een sluitingstag vergeten.": "Forgetting a closing tag.",
-  "Tekst in de": "Text in the",
-  "zetten in plaats van in de": "instead of in the",
-  "Attributen zonder aanhalingstekens schrijven.": "Writing attributes without quotation marks.",
-  "Debuggen": "Debugging",
-  "Lees eerst de foutmelding. Kijk daarna naar de live preview. Vaak zie je meteen welke tag of tekst op de verkeerde plaats staat.": "Read the error message first. Then look at the live preview. Often you immediately see which tag or text is in the wrong place."
-};
-  const PATTERNS = [
-  {
-    "pattern": "^Voortgang: (.+)$",
-    "replacement": "Progress: $1"
-  },
-  {
-    "pattern": "^Snelheid: (.+) ms/stap$",
-    "replacement": "Speed: $1 ms/step"
-  },
-  {
-    "pattern": "^Snelheid: (.+)$",
-    "replacement": "Speed: $1"
-  },
-  {
-    "pattern": "^Pogingen: (.+) \\| Tijd: (.+)$",
-    "replacement": "Attempts: $1 | Time: $2"
-  },
-  {
-    "pattern": "^Level (.+)$",
-    "replacement": "Level $1"
-  },
-  {
-    "pattern": "^Turtle Level$",
-    "replacement": "Turtle level"
-  },
-  {
-    "pattern": "^Open: (.+)$",
-    "replacement": "Open: $1"
-  },
-  {
-    "pattern": "^Gesloten: (.+)$",
-    "replacement": "Closed: $1"
-  },
-  {
-    "pattern": "^Status: (.+)$",
-    "replacement": "Status: $1"
-  },
-  {
-    "pattern": "^Ronde (.+)$",
-    "replacement": "Round $1"
-  },
-  {
-    "pattern": "^dt = (.+) s\\. (.+)$",
-    "replacement": "dt = $1 s. $2"
-  }
-];
-  const META = {
-  "title": "HTML in the Classroom - Learning Platform",
-  "description": "HTML learning platform for class."
-};
-  const SKIP_SELECTOR = "script, style, noscript, textarea, input, canvas, svg, iframe, code, pre, kbd, samp, [contenteditable='true'], .CodeMirror, .cm-editor, .blocklySvg, .blocklyWidgetDiv, .blocklyTooltipDiv";
-  const TRANSLATABLE_ATTRIBUTES = ["aria-label", "alt", "title", "placeholder"];
-  const OBSERVER_OPTIONS = { childList: true, subtree: true, characterData: true };
-  const textRecords = new WeakMap();
-  const attrRecords = new WeakMap();
-  let currentLanguage = "nl";
-  let applying = false;
-  let observer = null;
-  let queuedMutations = [];
-  let translationScheduled = false;
-  let originalTitle = document.title;
-  let originalDescription = null;
-  const normalize = (value) => String(value || "").replace(/s+/g, " ").trim();
-  function preserveOuterWhitespace(original, translated) {
-    const start = String(original).match(/^s*/)?.[0] || "";
-    const end = String(original).match(/s*$/)?.[0] || "";
-    return start + translated + end;
-  }
-  function translateKey(key) {
-    if (Object.prototype.hasOwnProperty.call(TRANSLATIONS, key)) return TRANSLATIONS[key];
-    for (const item of PATTERNS) {
-      const regex = new RegExp(item.pattern);
-      if (regex.test(key)) return key.replace(regex, item.replacement);
-    }
-    return null;
-  }
-  function shouldSkipNode(node) {
-    const element = node.nodeType === Node.TEXT_NODE ? node.parentElement : node;
-    return !element || element.closest(SKIP_SELECTOR);
-  }
-  function setTextNodeValue(node, value, record) {
-    if (node.nodeValue !== value) node.nodeValue = value;
-    record.translated = value;
-    record.translatedByUs = true;
-  }
-  function translateTextNode(node) {
-    if (!node || node.nodeType !== Node.TEXT_NODE || shouldSkipNode(node)) return;
-    const raw = node.nodeValue || "";
-    if (!normalize(raw)) return;
-    let record = textRecords.get(node);
-    if (!record) {
-      record = { original: raw, translated: "", translatedByUs: false };
-      textRecords.set(node, record);
-    }
-    if (currentLanguage === "en") {
-      if (record.translatedByUs && raw === record.translated) return;
-      record.original = raw;
-      const translated = translateKey(normalize(record.original));
-      if (!translated) {
-        record.translated = "";
-        record.translatedByUs = false;
-        return;
-      }
-      const next = preserveOuterWhitespace(record.original, translated);
-      if (next !== raw) setTextNodeValue(node, next, record);
-      else {
-        record.translated = "";
-        record.translatedByUs = false;
-      }
-    } else if (record.translatedByUs) {
-      if (raw !== record.original) node.nodeValue = record.original;
-      record.translated = "";
-      record.translatedByUs = false;
-    }
-  }
-  function getAttributeRecord(element, attr, current) {
-    let records = attrRecords.get(element);
-    if (!records) {
-      records = new Map();
-      attrRecords.set(element, records);
-    }
-    if (!records.has(attr)) records.set(attr, { original: current, translated: "", translatedByUs: false });
-    return records.get(attr);
-  }
-  function translateElementAttributes(element) {
-    if (!element || element.nodeType !== Node.ELEMENT_NODE || element.closest(SKIP_SELECTOR)) return;
-    TRANSLATABLE_ATTRIBUTES.forEach((attr) => {
-      if (!element.hasAttribute(attr)) return;
-      const current = element.getAttribute(attr) || "";
-      if (!normalize(current)) return;
-      const record = getAttributeRecord(element, attr, current);
-      if (currentLanguage === "en") {
-        if (record.translatedByUs && current === record.translated) return;
-        record.original = current;
-        const translated = translateKey(normalize(record.original));
-        if (!translated) {
-          record.translated = "";
-          record.translatedByUs = false;
-          return;
-        }
-        if (translated !== current) {
-          element.setAttribute(attr, translated);
-          record.translated = translated;
-          record.translatedByUs = true;
-        } else {
-          record.translated = "";
-          record.translatedByUs = false;
-        }
-      } else if (record.translatedByUs) {
-        if (current !== record.original) element.setAttribute(attr, record.original);
-        record.translated = "";
-        record.translatedByUs = false;
-      }
-    });
-  }
-  function translateAttributes(root = document.body) {
-    if (!root) return;
-    if (root.nodeType === Node.ELEMENT_NODE) translateElementAttributes(root);
-    if (root.querySelectorAll) {
-      root.querySelectorAll("[aria-label], [alt], [title], [placeholder]").forEach(translateElementAttributes);
-    }
-  }
-  function translateTree(root = document.body) {
-    if (!root) return;
-    if (root.nodeType === Node.TEXT_NODE) {
-      translateTextNode(root);
-      return;
-    }
-    if (shouldSkipNode(root)) return;
-    translateAttributes(root);
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode(node) {
-        return shouldSkipNode(node) || !normalize(node.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
-      }
-    });
-    const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(translateTextNode);
-  }
-  function pauseObserver(callback) {
-    if (observer) observer.disconnect();
-    applying = true;
-    try {
-      callback();
-    } finally {
-      applying = false;
-      if (observer && document.body) observer.observe(document.body, OBSERVER_OPTIONS);
-    }
-  }
-  function syncChrome() {
-    document.documentElement.lang = currentLanguage === "en" ? "en" : "nl-BE";
-    document.title = currentLanguage === "en" && META.title ? META.title : originalTitle;
-    const description = document.querySelector('meta[name="description"]');
-    if (description) {
-      if (originalDescription === null) originalDescription = description.getAttribute("content") || "";
-      description.setAttribute("content", currentLanguage === "en" && META.description ? META.description : originalDescription);
-    }
-    document.querySelectorAll("[data-language-choice]").forEach((button) => {
-      const isActive = button.dataset.languageChoice === currentLanguage;
-      button.classList.toggle("is-active", isActive);
-      button.setAttribute("aria-pressed", String(isActive));
-    });
-  }
-  function setLanguage(language) {
-    currentLanguage = language === "en" ? "en" : "nl";
-    pauseObserver(() => {
-      translateTree(document.body);
-      syncChrome();
-    });
-    try { localStorage.setItem(LANGUAGE_KEY, currentLanguage); } catch (error) {}
-  }
-  function processQueuedMutations() {
-    translationScheduled = false;
-    if (applying || currentLanguage !== "en" || !queuedMutations.length) {
-      queuedMutations = [];
-      return;
-    }
-    const mutations = queuedMutations;
-    queuedMutations = [];
-    pauseObserver(() => {
-      const roots = new Set();
-      const textNodes = new Set();
-      mutations.forEach((mutation) => {
-        mutation.addedNodes.forEach((node) => {
-          if (node.nodeType === Node.TEXT_NODE) textNodes.add(node);
-          else if (node.nodeType === Node.ELEMENT_NODE) roots.add(node);
-        });
-        if (mutation.type === "characterData") textNodes.add(mutation.target);
-      });
-      roots.forEach((root) => translateTree(root));
-      textNodes.forEach((node) => translateTextNode(node));
-    });
-  }
-  function scheduleMutationTranslation(mutations) {
-    if (applying || currentLanguage !== "en") return;
-    queuedMutations.push(...mutations);
-    if (translationScheduled) return;
-    translationScheduled = true;
-    const schedule = window.requestAnimationFrame || ((callback) => window.setTimeout(callback, 0));
-    schedule(processQueuedMutations);
-  }
-  function initLanguageToggle() {
-    document.querySelectorAll("[data-language-choice]").forEach((button) => {
-      button.addEventListener("click", () => setLanguage(button.dataset.languageChoice));
-    });
-    observer = new MutationObserver(scheduleMutationTranslation);
-    let saved = "nl";
-    try {
-      const requested = new URLSearchParams(window.location.search).get("lang");
-      saved = requested || localStorage.getItem(LANGUAGE_KEY) || "nl";
-    } catch (error) {}
-    setLanguage(saved === "en" ? "en" : "nl");
-    window.setPlatformLanguage = setLanguage;
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initLanguageToggle);
-  else initLanguageToggle();
-
-})();
-</script>
 </body>
 </html>

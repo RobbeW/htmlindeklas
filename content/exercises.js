@@ -2,6 +2,23 @@
 window.HTMLK_CONTENT = {
   "version": 1,
   "project": "HTML in de Klas",
+  "description": "Contentstructuur voor de leerlijn HTML in de Klas.",
+  "legacyExerciseIds": [
+    "ex01-basisstructuur",
+    "ex02-hallo-html",
+    "ex03-title",
+    "ex04-koppen",
+    "ex05-alineas",
+    "ex06-afbeeldingen",
+    "ex07-geordende-lijsten",
+    "ex08-ongeordende-lijsten",
+    "ex09-video",
+    "ex10-synthese-gerecht",
+    "ex11-synthese-artiest",
+    "ex12-synthese-film",
+    "ex13-synthese-dier",
+    "ex14-tekst-namaken"
+  ],
   "concepts": {
     "document_structure": {
       "label": "basisstructuur",
@@ -309,8 +326,8 @@ window.HTMLK_CONTENT = {
     },
     {
       "title": "Oefening 6 — Afbeeldingen in HTML",
-      "markdown": "# Afbeeldingen in HTML: Breng je Gerecht tot Leven\n\nGebruik `<img>` met `src`, `alt` en `width`.\n\n## Gevraagd\n- Maak een pagina over **Kapsalon**.\n- `<title>Het Verhaal van Kapsalon</title>`\n- In de body:\n  - `<h1>Kapsalon</h1>`\n  - `<h2>De Geschiedenis</h2>`\n  - een alinea\n  - een afbeelding met `src`, `alt`, `width`",
-      "starter": "<!DOCTYPE html>\n...\n\n  <img src=\"\" alt=\"Afbeelding van een schotel Kapsalon\" width=\"50%\">\n...",
+      "markdown": "# Afbeeldingen in HTML: Breng je Gerecht tot Leven\n\nGebruik `<img>` met `src`, `alt` en `width`.\n\n## Gevraagd\n- Maak een pagina over **Kapsalon**.\n- `<title>Het Verhaal van Kapsalon</title>`\n- In de body:\n  - `<h1>Kapsalon</h1>`\n  - `<h2>De Geschiedenis</h2>`\n  - een alinea\n  - een afbeelding met `src`, `alt`, `width`\n\nGebruik de meegeleverde voorbeeldafbeelding of kies een eigen bron. Als je jouw HTML-bestand verplaatst, neem ook de afbeelding mee met dezelfde relatieve mapstructuur.",
+      "starter": "<!DOCTYPE html>\n...\n\n  <img src=\"assets/learning/kapsalon.png\" alt=\"Illustratie van een schotel kapsalon\" width=\"50%\">\n...",
       "eval": {
         "enforceText": true,
         "checks": [
@@ -391,7 +408,7 @@ window.HTMLK_CONTENT = {
     {
       "title": "Oefening 7 — Geordende lijsten (ol)",
       "markdown": "# Geordende Lijsten in HTML: Stap-voor-stap Recepten\n\nGebruik `<ol>` met `<li>` items.\n\n## Gevraagd\n- Maak een pagina over **Vegetarisch Kapsalon**.\n- `<title>Het Verhaal van Kapsalon</title>`\n- In de body: `h1`, `h2` (\"Het Recept\"), alinea, afbeelding, en een **geordende lijst** met de stappen van het recept.",
-      "starter": "<!DOCTYPE html>\n...\n\n  <img src=\"\" alt=\"Afbeelding van een schotel Kapsalon\" width=\"50%\">\n\n  <ol>\n    <li></li>\n  </ol>\n\n...",
+      "starter": "<!DOCTYPE html>\n...\n\n  <img src=\"assets/learning/kapsalon.png\" alt=\"Illustratie van een schotel kapsalon\" width=\"50%\">\n\n  <ol>\n    <li></li>\n  </ol>\n\n...",
       "eval": {
         "enforceText": false,
         "checks": [
@@ -527,8 +544,8 @@ window.HTMLK_CONTENT = {
     },
     {
       "title": "Oefening 9 — Video toevoegen",
-      "markdown": "# Video Toevoegen aan Jouw Webpagina\n\nGebruik een ingesloten video via `<iframe>` (bv. YouTube embed).\n\n## Gevraagd\n- Werk verder op je pagina van de vorige oefeningen.\n- Voeg een relevante video toe met `<iframe>`.",
-      "starter": "<!-- Start vanuit jouw vorige oefening of gebruik deze basisstructuur. -->\n<!DOCTYPE html>\n<html lang=\"nl\">\n<head>\n  <title>Mijn pagina met video</title>\n</head>\n<body>\n\n</body>\n</html>",
+      "markdown": "# Video toevoegen aan jouw webpagina\n\n## Gevraagd\n- Werk verder op jouw pagina van oefening 8. Heb je nog geen pagina, gebruik dan de basisstructuur in de editor.\n- Plaats een `<iframe>` in de `<body>` en vul het `src`-attribuut in met de embedlink van een relevante video. Gebruik bijvoorbeeld een YouTube-embedlink.\n\nDe controle kijkt of de iframe in de pagina staat en een bron heeft. Of de video afspeelt hangt ook af van de videodienst, je browser en het schoolnetwerk.",
+      "starter": "<!DOCTYPE html>\n<html lang=\"nl\">\n<head>\n  <title>Mijn pagina met video</title>\n</head>\n<body>\n  <!-- Plaats hier jouw iframe met een embedlink in src. -->\n</body>\n</html>",
       "eval": {
         "enforceText": false,
         "checks": [
@@ -552,11 +569,11 @@ window.HTMLK_CONTENT = {
           },
           {
             "kind": "tag",
-            "selector": "iframe"
+            "selector": "body iframe"
           },
           {
             "kind": "attrPresent",
-            "selector": "iframe",
+            "selector": "body iframe",
             "attr": "src"
           }
         ]
@@ -569,15 +586,13 @@ window.HTMLK_CONTENT = {
       ],
       "estimatedMinutes": 7,
       "summary": "Een video of andere externe inhoud insluiten met iframe.",
-      "starterFromPrevious": true,
-      "previousExerciseIdx": 7,
-      "order": 9,
-      "fallbackStarter": "\nStart met de code van jouw vorige oefening."
+      "starterFromExerciseId": "ex08-ongeordende-lijsten",
+      "order": 9
     },
     {
       "title": "Creatieve oefening 10 — Synthese: Favoriete gerecht",
-      "markdown": "# Synthese - Jouw Eigen Favoriete Gerecht\n\n## Gevraagd\nMaak een HTML-pagina voor jouw eigen favoriete gerecht.\n\nZorg dat deze elementen aanwezig zijn:\n- `title`\n- `h1`, `h2`\n- minstens 1 `p`\n- `img` (src + alt + width)\n- `ol` (minstens 3 items)\n- `ul` (minstens 3 items)\n- `iframe` (met src)",
-      "starter": "\n...",
+      "markdown": "# Synthese — Maak een receptenpagina\n\nMaak een webpagina over een gerecht dat jij graag eet. Een klasgenoot moet het recept snel kunnen begrijpen.\n\n## Gevraagd\n- Gebruik de volledige HTML-basisstructuur. Geef de browsertab een eigen titel en gebruik een hoofdkop en minstens één tussenkop.\n- Schrijf een korte inleiding in een alinea.\n- Voeg een afbeelding toe met een bron in src en een beschrijving in alt. Je mag assets/learning/kapsalon.png gebruiken als de afbeelding bij je pagina past of een andere afbeelding kiezen die al voor de les beschikbaar is.\n- Maak een ongeordende ingrediëntenlijst (ul) en een geordende stappenlijst (ol), elk met minstens drie eigen li-items.\n- Controleer je HTML en kijk in de preview. Bekijk na je eerste afgeronde controle het uitgewerkte voorbeeld als je hulp nodig hebt.\n\nBij de nabespreking kijkt je leerkracht ook naar de volgorde van de stappen, duidelijke koppen en of je afbeeldingsbeschrijving bij de pagina past. Een video mag erbij als extra.",
+      "starter": "<!DOCTYPE html>\n<html lang=\"nl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title></title>\n</head>\n<body>\n  <!-- Voeg je koppen, inleiding, afbeelding en lijsten toe. -->\n</body>\n</html>",
       "eval": {
         "enforceText": false,
         "checks": [
@@ -600,67 +615,44 @@ window.HTMLK_CONTENT = {
             "sourceRequired": true
           },
           {
-            "kind": "tag",
-            "selector": "title"
+            "kind": "nonEmpty",
+            "selector": "head title"
+          },
+          {
+            "kind": "nonEmpty",
+            "selector": "body h1"
+          },
+          {
+            "kind": "nonEmpty",
+            "selector": "body h2"
+          },
+          {
+            "kind": "nonEmpty",
+            "selector": "body p"
           },
           {
             "kind": "tag",
-            "selector": "h1"
-          },
-          {
-            "kind": "tag",
-            "selector": "h2"
-          },
-          {
-            "kind": "minCount",
-            "selector": "p",
-            "n": 1
-          },
-          {
-            "kind": "tag",
-            "selector": "img"
+            "selector": "body img"
           },
           {
             "kind": "attrPresent",
-            "selector": "img",
+            "selector": "body img",
             "attr": "src"
           },
           {
             "kind": "attrPresent",
-            "selector": "img",
+            "selector": "body img",
             "attr": "alt"
           },
           {
-            "kind": "attrPresent",
-            "selector": "img",
-            "attr": "width"
-          },
-          {
-            "kind": "tag",
-            "selector": "ol"
-          },
-          {
-            "kind": "minCount",
-            "selector": "ol li",
+            "kind": "minListItems",
+            "selector": "body ul",
             "n": 3
           },
           {
-            "kind": "tag",
-            "selector": "ul"
-          },
-          {
-            "kind": "minCount",
-            "selector": "ul li",
+            "kind": "minListItems",
+            "selector": "body ol",
             "n": 3
-          },
-          {
-            "kind": "tag",
-            "selector": "iframe"
-          },
-          {
-            "kind": "attrPresent",
-            "selector": "iframe",
-            "attr": "src"
           }
         ]
       },
@@ -669,9 +661,12 @@ window.HTMLK_CONTENT = {
       "concepts": [
         "synthesis"
       ],
-      "estimatedMinutes": 15,
-      "summary": "Een eigen pagina maken met structuur, tekst, media, lijsten en embed.",
-      "order": 10
+      "estimatedMinutes": 25,
+      "summary": "Een receptenpagina voor een klasgenoot maken met duidelijke structuur, een toegankelijke afbeelding en twee soorten lijsten.",
+      "order": 10,
+      "revision": "ex10-recept-v1",
+      "rubricRevision": "ex10-recept-rubric-v1",
+      "workedExample": "<!DOCTYPE html>\n<html lang=\"nl\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Kapsalon met geroosterde groenten</title>\n</head>\n<body>\n  <main>\n    <h1>Kapsalon met geroosterde groenten</h1>\n    <p>Voor dit recept mengen we knapperige friet met geroosterde groenten en frisse sla.</p>\n    <img src=\"assets/learning/kapsalon.png\" alt=\"Schotel met friet, groene sla en rode stukjes tomaat\">\n    <h2>Ingrediënten</h2>\n    <ul>\n      <li>Friet</li>\n      <li>Paprika en courgette</li>\n      <li>Sla en tomaat</li>\n    </ul>\n    <h2>Bereiding</h2>\n    <ol>\n      <li>Bak de friet volgens de aanwijzingen op de verpakking.</li>\n      <li>Snijd de paprika en courgette en rooster ze in de oven.</li>\n      <li>Verdeel de groenten over de friet en voeg de sla en tomaat toe.</li>\n    </ol>\n  </main>\n</body>\n</html>"
     },
     {
       "title": "Creatieve oefening 11 — Synthese: Favoriete artiest",
@@ -1011,7 +1006,8 @@ window.HTMLK_CONTENT = {
     },
     {
       "title": "Oefening 14 — Tekst exact namaken",
-      "markdown": "\n# Basisstructuur HTML\n\n## Gegeven\n\nRichard Ayoade\n\n**Richard Ayoade** (<u>born 23 May 1977</u>) is a British comedian, actor, writer, director, and presenter. He played the role of socially awkward IT technician **Maurice Moss** in Channel 4 sitcom *The IT Crowd*(2006–2013), for which he won the 2014 **BAFTA** for Best Male Comedy Performance. \n\nAyoade has written three comedic film-focused books: ***Ayoade on Ayoade: A Cinematic Odyssey*** (2014), *<u>The Grip of Film</u>* (2017), and **<u>Ayoade on Top</u>** (2019), as well as the children's book ***<u>The Book That No One Wanted to Read</u>*** (2022), illustrated by Tor Freeman. \n\n## Gevraagd\n- Maak bovenstaande tekst zo **exact** mogelijk na in HTML",
+      "markdown": "# Tekst exact namaken\n\n## Gevraagd\n- Neem de titelregel en beide alinea’s hieronder over in dezelfde volgorde. Gebruik een `<p>` of `<h1>` voor de titelregel en een `<p>` per alinea.\n- Geef dezelfde woorden vet, cursief en onderstreept weer. Gebruik `<b>` of `<strong>` voor vet, `<i>` of `<em>` voor cursief, en `<u>` voor onderstreping.\n- Leestekens en hoofdletters tellen mee. Witruimte door inspringen of afbreken van bronregels wordt genegeerd.",
+      "referenceMarkdown": "Richard Ayoade\n\n**Richard Ayoade** (<u>born 23 May 1977</u>) is a British comedian, actor, writer, director, and presenter. He played the role of socially awkward IT technician **Maurice Moss** in Channel 4 sitcom *The IT Crowd*(2006–2013), for which he won the 2014 **BAFTA** for Best Male Comedy Performance. \n\nAyoade has written three comedic film-focused books: ***Ayoade on Ayoade: A Cinematic Odyssey*** (2014), *<u>The Grip of Film</u>* (2017), and **<u>Ayoade on Top</u>** (2019), as well as the children's book ***<u>The Book That No One Wanted to Read</u>*** (2022), illustrated by Tor Freeman. ",
       "starter": "<!DOCTYPE html>",
       "eval": {
         "enforceText": true,
@@ -1039,33 +1035,7 @@ window.HTMLK_CONTENT = {
             "selector": "title"
           },
           {
-            "kind": "textContains",
-            "selector": "body",
-            "text": "Richard Ayoade",
-            "textCheck": true
-          },
-          {
-            "kind": "minCount",
-            "selector": "p",
-            "n": 2
-          },
-          {
-            "kind": "anySelector",
-            "selectors": [
-              "b",
-              "strong"
-            ]
-          },
-          {
-            "kind": "anySelector",
-            "selectors": [
-              "i",
-              "em"
-            ]
-          },
-          {
-            "kind": "tag",
-            "selector": "u"
+            "kind": "formattedCopy"
           }
         ]
       },

@@ -1,0 +1,31 @@
+{
+  "format": "htmlindeklas-submission",
+  "schemaVersion": 1,
+  "submissionId": "a103463c-59dc-4ed3-9f87-66da85268802",
+  "createdAt": "2026-11-30T15:10:00.000Z",
+  "courseId": "htmlk-18-12-2025",
+  "exerciseId": "ex10-synthese-gerecht",
+  "exerciseRevision": "ex10-recept-v1",
+  "rubricRevision": "ex10-recept-rubric-v1",
+  "identity": {
+    "classCode": "DEMO-A",
+    "learnerCode": "TEST-01"
+  },
+  "source": {
+    "file": "answer.html",
+    "encoding": "utf-8",
+    "byteLength": 553,
+    "sha256": "0ee1b443ed7dcd928fc3eb696b795a34513e4516ec36a6d2f97a0e1abcff5933"
+  },
+  "state": "checked_pass",
+  "check": {
+    "checkedAt": "2026-11-30T15:09:00.000Z",
+    "sourceSha256": "0ee1b443ed7dcd928fc3eb696b795a34513e4516ec36a6d2f97a0e1abcff5933",
+    "outcome": "pass",
+    "diagnostics": []
+  },
+  "review": {
+    "file": "review.pdf",
+    "language": "nl"
+  }
+}
