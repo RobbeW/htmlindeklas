@@ -48,6 +48,22 @@ A delayed-script replay reproduced the landing page painting before the old spla
 | Immediate rendering for landing content and a loader for genuine ZIP work | Landing content is available directly. The ZIP indicator can show the real delay without holding up fast completion. |
 | Native page links for Dutch and English | The language links navigate between documents. The sliding indicator belongs to the interactive exercise and workspace tab controls. |
 | Title-only splash with direct dismissal | The project owner requested the title and mark alone. Keyboard, pointer, and drop dismissal remain available. |
+| Editor and browser mock-ups | The landing code sample and the workspace preview frame keep a dark code surface and red, amber and green window dots. They imitate a window and are illustration colours, not UI tokens. |
+| Feedback link colour follows the panel | Aqua on the dark feedback console (15:1), dark purple on the white dark-theme panel (11.6:1). |
+
+## Re-audit · 2 December 2026
+
+The project owner kept **From tags to preview**. A fresh pass over the same three pages found the launch, focus, hover, motion, reduced-motion and structure rules still met. It fixed the remaining token gaps:
+
+- **Workspace colours.** About 30 hard-coded colours in `platform.html` now use tokens. Neutral lines use `--line`. Purple tints use `--brand-purple-soft` or the new `--brand-purple-tint`. Tour text uses `--text` and `--muted`. Status and toast colours use the new `--success*` and `--danger*` tokens in `brand.css`. Dark-theme borders and pills use `--workspace-dark-*` tokens. An unused subtitle rule was removed.
+- **Sibling-named style block.** The exercise-strip rules that sat in a block named after another project moved to the end of `workspace.css` with a neutral comment. They keep their place in the cascade.
+- **Form field boundary.** The submission form inputs now use a `--muted` border (about 6.4:1 instead of 1.4:1).
+- **Theme toggle state.** The Theme button exposes `aria-pressed` and updates it on every toggle.
+- **Landing text colours.** The Dodona note and the logic note use `--brand-aqua-ink` and `--text`.
+- **Loader easing.** The loader dots and shimmer use `--ease-standard`.
+- **Launch mark size.** Above 900 px the mark scales 1.3× (198 × 125 px instead of 152 × 96) so it holds its own next to the title. Timing, shapes and the reduced-motion fades are unchanged.
+
+Live checks at 1440 px and 375 px covered all four page variants: one main landmark, a working skip link, no horizontal page scroll and no console errors. Real Tab presses showed the 2 px ring at 10.8:1 or better in light theme and 15:1 in dark theme. Escape leaves the editor. The launch was captured mid-animation and at rest at both widths. A real Enter, Escape, letter key and pointer press each skipped it, the next Tab reached the skip link, and the skipping click did not reach the control behind the panel. The browser pane cannot emulate reduced motion, so the reduced-motion rules were applied to the page directly: the launch kept its timing with fades only and ended fully drawn, and hover turned into an opacity change without movement. The workspace browser suite repeats those reduced-motion checks with real emulation.
 
 ## Verification scope
 

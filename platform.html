@@ -19,7 +19,7 @@
 
   <!-- html lint for evaluation -->
   <script src="assets/vendor/htmlhint/htmlhint.min.js"></script>
-  <link rel="stylesheet" href="assets/css/brand.css">
+  <link rel="stylesheet" href="assets/css/brand.css?v=2">
   <style>
     :root{
       /* Wordt in JS gesynchroniseerd met de echte topbar-hoogte */
@@ -47,7 +47,7 @@
       width:100%;
       box-sizing:border-box;
       background:var(--brand-white);
-      border-bottom:1.5px solid #eee;
+      border-bottom:1.5px solid var(--line);
       padding:0.8rem 1.2rem;
       display:flex;
       gap:1rem;
@@ -102,7 +102,7 @@
 
     .exercise-progress::-webkit-scrollbar{ height:6px; }
     .exercise-progress::-webkit-scrollbar-thumb{
-      background:#d6d9e3;
+      background:var(--line);
       border-radius:var(--radius-pill);
     }
 
@@ -132,15 +132,15 @@
       background:var(--brand-white);
       color:var(--brand-purple);
       border:2px solid var(--brand-purple);
-      box-shadow:0 0 0 3px #ece6fa;
+      box-shadow:0 0 0 3px var(--brand-purple-tint);
       opacity:1;
       z-index:2;
     }
 
     /* ===== Progress status colours (top circular exercise buttons) ===== */
     :root{
-      --ok:#19a974;
-      --bad:#d64545;
+      --ok:var(--success);
+      --bad:var(--danger);
     }
 
     .exercise-btn.done{
@@ -239,14 +239,14 @@
       width:7px;
       min-width:7px;
       cursor:col-resize;
-      background:linear-gradient(to right, #eee 0%, #ddd 100%);
+      background:var(--line);
       z-index:10;
       border-radius:var(--radius-small);
       height:100%;
       touch-action:none;
     }
     .splitter.dragging{
-      background:linear-gradient(to right, #b7b7ff 0%, var(--brand-purple) 100%);
+      background:linear-gradient(to right, var(--brand-purple-tint) 0%, var(--brand-purple) 100%);
     }
 
     body.is-splitting{ cursor:col-resize; }
@@ -284,7 +284,7 @@
     }
     .md-box ul, .md-box ol{ padding-left:1.25rem; margin:0.35rem 0; }
     .md-box code{
-      background:#f2f0fd;
+      background:var(--brand-purple-tint);
       padding:2px 6px;
       border-radius:var(--radius-small);
       font-family:var(--font-mono);
@@ -308,13 +308,13 @@
       margin:0.75rem 0;
       padding:0.7rem 0.85rem;
       border-left:5px solid var(--brand-purple);
-      background:#f7f5ff;
+      background:var(--brand-purple-soft);
       border-radius:var(--radius-small);
     }
     .md-box img{
       max-width:100%;
       border-radius:var(--radius-control);
-      border:1px solid #eee;
+      border:1px solid var(--line);
       box-shadow:0 1px 10px rgba(0,0,0,0.06);
       display:block;
       margin:0.7rem 0;
@@ -378,7 +378,7 @@
       display:inline-flex;
       align-items:center;
       border:1px solid rgba(var(--brand-purple-rgb),0.18);
-      background:#f7f4ff;
+      background:var(--brand-purple-soft);
       color:var(--brand-purple-dark);
       border-radius:var(--radius-pill);
       padding:0.32rem 0.62rem;
@@ -389,7 +389,7 @@
     .concept-pill.muted{
       background:var(--brand-white);
       color:var(--muted);
-      border-color:#e6e7ef;
+      border-color:var(--line);
     }
 
     .fab-help{
@@ -518,12 +518,12 @@
     }
     .tour-callout p{
       margin:0 0 0.75rem;
-      color:#2f3440;
+      color:var(--text);
     }
     .tour-status{
       display:block;
       margin-bottom:0.75rem;
-      color:#6b7280;
+      color:var(--muted);
       font-size:0.84rem;
       font-weight:900;
     }
@@ -651,7 +651,7 @@
       font-size:1.05rem;
       padding:0.65rem 0.75rem;
       border-radius:var(--radius-small);
-      border:1.5px solid #ddd;
+      border:1.5px solid var(--muted);
     }
     .field input:focus{
       border-color:var(--brand-purple);
@@ -670,7 +670,7 @@
       align-items:flex-start;
       gap:1rem;
       margin-bottom:1rem;
-      border-bottom:1px solid #eee;
+      border-bottom:1px solid var(--line);
       padding-bottom:0.85rem;
     }
     .help-header h2{
@@ -690,7 +690,7 @@
       gap:0.85rem;
     }
     .help-card{
-      border:1px solid #ececf3;
+      border:1px solid var(--line);
       border-radius:var(--radius-panel);
       padding:0.9rem;
       background:var(--brand-white);
@@ -720,7 +720,7 @@
     }
     .help-card code{
       font-family:var(--font-mono);
-      background:#f2f0fd;
+      background:var(--brand-purple-tint);
       color:var(--brand-purple-dark);
       padding:1px 5px;
       border-radius:var(--radius-small);
@@ -755,14 +755,14 @@
       color:var(--brand-white);
     }
     body.dark .main-layout{ background:var(--workspace-dark-panel); }
-    body.dark .topbar{ background:var(--workspace-dark-panel) !important; border-bottom:1.5px solid #333; }
+    body.dark .topbar{ background:var(--workspace-dark-panel) !important; border-bottom:1.5px solid var(--workspace-dark-border); }
     body.dark .editor-pane, body.dark .preview-pane{ background:var(--workspace-dark-panel); color:var(--brand-white); }
     body.dark .md-box{ background:var(--workspace-dark-panel); border-color:var(--workspace-dark-border); box-shadow:none; }
     body.dark .md-box blockquote{ background:var(--workspace-dark-soft); border-left-color:var(--brand-aqua); }
-    body.dark .md-box code{ background:var(--workspace-dark-code); color:var(--brand-white); border:1px solid #444; }
+    body.dark .md-box code{ background:var(--workspace-dark-code); color:var(--brand-white); border:1px solid var(--workspace-dark-border); }
     body.dark #feedback{ background:var(--brand-white) !important; color:var(--workspace-dark-panel) !important; }
-    body.dark .concept-pill{ background:#302b42; color:var(--brand-white); border-color:#4a4264; }
-    body.dark .concept-pill.muted{ background:var(--workspace-dark-panel); color:var(--workspace-dark-muted); border-color:#444b5c; }
+    body.dark .concept-pill{ background:var(--workspace-dark-pill); color:var(--brand-white); border-color:var(--workspace-dark-pill-border); }
+    body.dark .concept-pill.muted{ background:var(--workspace-dark-panel); color:var(--workspace-dark-muted); border-color:var(--workspace-dark-border); }
     body.dark .help-card{ background:var(--workspace-dark-panel); border-color:var(--workspace-dark-border); }
     body.dark .help-header{ border-bottom-color:var(--workspace-dark-border); }
     body.dark .help-header p{ color:var(--workspace-dark-muted); }
@@ -771,7 +771,7 @@
       color:var(--brand-white);
     }
     body.dark .help-card pre{
-      background:#11141d;
+      background:var(--workspace-dark-bg);
       color:var(--brand-white);
     }
     body.dark .help-card pre code{
@@ -931,7 +931,6 @@
     }
 
     .brand .title{color:var(--brand-white)}
-    .brand .subtitle{color:#d7c7ff}
 
     .brand-btn,
     .small-btn,
@@ -1051,7 +1050,7 @@
     .topbar{
       background:var(--brand-white);
       color:var(--ink);
-      border-bottom:1.5px solid #eee;
+      border-bottom:1.5px solid var(--line);
       box-shadow:none;
       overflow:visible;
       padding:0.8rem 1.2rem;
@@ -1120,7 +1119,7 @@
       background:var(--brand-white);
       color:var(--brand-purple);
       border:2px solid var(--brand-purple);
-      box-shadow:0 0 0 3px #ece6fa;
+      box-shadow:0 0 0 3px var(--brand-purple-tint);
       opacity:1;
     }
 
@@ -1165,7 +1164,7 @@
   html:not([lang="en"]) .language-note { display:none; }
   .feedback-entry { margin:0 0 10px; line-height:1.5; }
   .feedback-entry:last-child { margin-bottom:0; }
-  .feedback-entry a { color:#9bffe8; text-decoration:underline; }
+  .feedback-entry a { color:var(--brand-aqua); text-decoration:underline; }
   body.dark .feedback-entry a { color:var(--brand-purple-dark); }
   .preview-media-status { margin:0; padding:4px 0; font-size:.85rem; }
   @media (max-width:900px) {
@@ -1693,30 +1692,8 @@ html.dark .topbar.learning-header .opdracht span {
   }
 }
 </style>
-<style id="smart-plants-design-system">
-h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{letter-spacing:0}
-
-/* Compact exercise navigation uses the shared Smart Plants control states. */
-.exercise-btn {
-  border: 1px solid rgba(var(--brand-purple-rgb), 0.32);
-  background: var(--brand-white);
-  color: var(--brand-purple);
-}
-.exercise-btn.current,
-.exercise-btn.current.done,
-.exercise-btn.current.fail {
-  border-color: var(--brand-purple);
-  background: var(--brand-purple);
-  color: var(--brand-white);
-  box-shadow: 0 0 0 3px #ece6fa;
-}
-.exercise-btn:hover,
-.exercise-btn:focus-visible {
-  border-color: var(--brand-purple);
-}
-</style>
-<link rel="stylesheet" href="assets/css/workspace.css?v=2">
-<link rel="stylesheet" href="assets/css/launch.css?v=3">
+<link rel="stylesheet" href="assets/css/workspace.css?v=3">
+<link rel="stylesheet" href="assets/css/launch.css?v=4">
 <script>
 (() => {
   const root = document.documentElement;
@@ -1763,7 +1740,7 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
         <button type="button" class="is-active" data-language-choice="nl" aria-pressed="true">NL</button>
         <button type="button" data-language-choice="en" aria-pressed="false">ENG</button>
       </div>
-      <button class="brand-btn" id="toggle-theme" data-i18n-title="toggleTheme" data-i18n="theme" title="Donkere/lichte modus">Thema</button>
+      <button class="brand-btn" id="toggle-theme" aria-pressed="false" data-i18n-title="toggleTheme" data-i18n="theme" title="Donkere/lichte modus">Thema</button>
       <button class="brand-btn" id="export-batch" data-i18n-title="pdfBatchHint" data-i18n="pdfBatch" title="Exporteer reeks naar PDF">PDF-reeks</button>
       <button class="brand-btn tour-launch-button" id="start-tour" type="button">Start rondleiding</button>
       <button class="brand-btn" id="reset-progress" data-i18n-title="resetHint" data-i18n="reset" title="Wis opgeslagen voortgang">Voortgang wissen</button>
@@ -3400,8 +3377,8 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
     currentToastKey = key;
     const toast = document.getElementById("eval-toast");
     toast.textContent = tr(key);
-    toast.style.background = success ? "#e6fff8" : "#fff0f0";
-    toast.style.color = success ? "#04695c" : "#c81c1c";
+    toast.style.background = success ? "var(--success-soft)" : "var(--danger-soft)";
+    toast.style.color = success ? "var(--success-ink)" : "var(--danger-ink)";
     toast.style.display = "block";
     clearTimeout(window.evalToastTimeout);
     window.evalToastTimeout = setTimeout(() => { toast.style.display = "none"; }, 4200);
@@ -3714,7 +3691,8 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
     }
 
     document.getElementById("toggle-theme").onclick = () => {
-      document.body.classList.toggle("dark");
+      const dark = document.body.classList.toggle("dark");
+      document.getElementById("toggle-theme").setAttribute("aria-pressed", String(dark));
       syncTopbarHeight();
     };
 

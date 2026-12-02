@@ -6,6 +6,8 @@
   --workspace-dark-code: #363c4a;
   --workspace-dark-muted: #cbd2df;
   --workspace-dark-accent: #c7afff;
+  --workspace-dark-pill: #302b42;
+  --workspace-dark-pill-border: #4a4264;
   --workspace-control-surface: var(--panel);
 }
 
@@ -114,7 +116,7 @@ body.dark :is(.modal-content, .modal-box, .tour-callout, #feedback) { --focus-ri
   height:7px;
   border-radius:50%;
   background:var(--brand-purple);
-  animation:htmlk-dot-pulse 900ms ease-in-out infinite;
+  animation:htmlk-dot-pulse 900ms var(--ease-standard) infinite;
 }
 .aik-loading-dots span:nth-child(2) { animation-delay:120ms; }
 .aik-loading-dots span:nth-child(3) { animation-delay:240ms; }
@@ -131,7 +133,7 @@ body.dark :is(.modal-content, .modal-box, .tour-callout, #feedback) { --focus-ri
   position:absolute;
   inset:0;
   background:linear-gradient(90deg, transparent, var(--brand-white), transparent);
-  animation:htmlk-shimmer 1200ms ease-in-out infinite;
+  animation:htmlk-shimmer 1200ms var(--ease-standard) infinite;
 }
 @keyframes htmlk-dot-pulse {
   0%, 100% { transform:scale(.6); opacity:.5; }
@@ -189,4 +191,26 @@ body.dark :is(.modal-content, .modal-box, .tour-callout, #feedback) { --focus-ri
   .topbar.learning-header .toolbar { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .topbar.learning-header .toolbar .language-toggle { grid-column:1 / -1; }
   .topbar.learning-header .toolbar > button { min-width:0; }
+}
+
+/* Workspace heading spacing and exercise strip states (moved from platform.html). */
+h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{letter-spacing:0}
+
+/* Exercise strip: outlined steps, filled current step with a soft tint ring. */
+.exercise-btn {
+  border: 1px solid rgba(var(--brand-purple-rgb), 0.32);
+  background: var(--brand-white);
+  color: var(--brand-purple);
+}
+.exercise-btn.current,
+.exercise-btn.current.done,
+.exercise-btn.current.fail {
+  border-color: var(--brand-purple);
+  background: var(--brand-purple);
+  color: var(--brand-white);
+  box-shadow: 0 0 0 3px var(--brand-purple-tint);
+}
+.exercise-btn:hover,
+.exercise-btn:focus-visible {
+  border-color: var(--brand-purple);
 }
