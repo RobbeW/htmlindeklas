@@ -366,31 +366,14 @@
       color:var(--brand-purple);
     }
 
-    .concept-strip{
-      display:flex;
-      flex-wrap:wrap;
-      gap:0.45rem;
-      align-items:center;
-      margin:-0.15rem 0 0.2rem;
-      min-height:28px;
+    .learning-goal{
+      margin:0;
+      color:var(--text);
+      font-size:0.92rem;
+      line-height:1.45;
     }
-    .concept-pill{
-      display:inline-flex;
-      align-items:center;
-      border:1px solid rgba(var(--brand-purple-rgb),0.18);
-      background:var(--brand-purple-soft);
-      color:var(--brand-purple-dark);
-      border-radius:var(--radius-pill);
-      padding:0.32rem 0.62rem;
-      font-size:0.86rem;
-      font-weight:900;
-      line-height:1;
-    }
-    .concept-pill.muted{
-      background:var(--brand-white);
-      color:var(--muted);
-      border-color:var(--line);
-    }
+    .learning-goal strong{ color:var(--brand-purple-dark); }
+    .learning-goal strong::after{ content:":"; }
 
     .fab-help{
       position:fixed;
@@ -761,8 +744,8 @@
     body.dark .md-box blockquote{ background:var(--workspace-dark-soft); border-left-color:var(--brand-aqua); }
     body.dark .md-box code{ background:var(--workspace-dark-code); color:var(--brand-white); border:1px solid var(--workspace-dark-border); }
     body.dark #feedback{ background:var(--brand-white) !important; color:var(--workspace-dark-panel) !important; }
-    body.dark .concept-pill{ background:var(--workspace-dark-pill); color:var(--brand-white); border-color:var(--workspace-dark-pill-border); }
-    body.dark .concept-pill.muted{ background:var(--workspace-dark-panel); color:var(--workspace-dark-muted); border-color:var(--workspace-dark-border); }
+    body.dark .learning-goal{ color:var(--workspace-dark-muted); }
+    body.dark .learning-goal strong{ color:var(--workspace-dark-accent); }
     body.dark .help-card{ background:var(--workspace-dark-panel); border-color:var(--workspace-dark-border); }
     body.dark .help-header{ border-bottom-color:var(--workspace-dark-border); }
     body.dark .help-header p{ color:var(--workspace-dark-muted); }
@@ -1158,12 +1141,15 @@
     margin:6px 0;
     font-size:.85rem;
   }
-  #revision-status { font-weight:650; }
   #retry-save[hidden], #preview-media-status[hidden] { display:none; }
   .language-note { margin:4px 0; font-size:.8rem; }
   html:not([lang="en"]) .language-note { display:none; }
   .feedback-entry { margin:0 0 10px; line-height:1.5; }
   .feedback-entry:last-child { margin-bottom:0; }
+  .feedback-entry p { margin:.15rem 0 0; }
+  .feedback-entry ul.feedback-messages { margin:.15rem 0 0; padding-left:1.15rem; }
+  .feedback-entry ul.feedback-messages li { margin:.1rem 0; }
+  .feedback-entry .feedback-step { opacity:.88; }
   .feedback-entry a { color:var(--brand-aqua); text-decoration:underline; }
   body.dark .feedback-entry a { color:var(--brand-purple-dark); }
   .preview-media-status { margin:0; padding:4px 0; font-size:.85rem; }
@@ -1692,7 +1678,7 @@ html.dark .topbar.learning-header .opdracht span {
   }
 }
 </style>
-<link rel="stylesheet" href="assets/css/workspace.css?v=3">
+<link rel="stylesheet" href="assets/css/workspace.css?v=4">
 <link rel="stylesheet" href="assets/css/launch.css?v=4">
 <script>
 (() => {
@@ -1759,10 +1745,9 @@ html.dark .topbar.learning-header .opdracht span {
     <div class="editor-pane" id="editor-pane">
       <section id="assignment-panel" class="workspace-panel assignment-view">
         <div class="section-label" id="assignment-heading" data-i18n="assignment">Oefening</div>
+        <p class="learning-goal" id="learning-goal" hidden><strong data-i18n="learningGoal">Leerdoel</strong> <span lang="nl"></span></p>
         <div class="md-box" id="md-render" role="region" aria-labelledby="assignment-heading" tabindex="0" lang="nl"></div>
         <p class="language-note" data-i18n="languageNote"></p>
-        <div class="concept-strip" id="concept-strip" lang="nl" data-i18n-label="conceptFocus" aria-label="Conceptfocus"></div>
-        <button type="button" id="exercise-reference" class="small-btn assignment-reference" aria-haspopup="dialog" aria-controls="help-modal" aria-expanded="false" data-reference-topic="structure" data-i18n="exerciseReference">Hulp bij deze oefening</button>
         <details id="worked-example" lang="nl" hidden>
           <summary>Uitgewerkt voorbeeld</summary>
           <p>Vergelijk de opbouw met jouw pagina en pas daarna je eigen recept verder aan.</p>
@@ -1772,8 +1757,7 @@ html.dark .topbar.learning-header .opdracht span {
 
       <section id="code-panel" class="workspace-panel code-view">
         <div class="section-label" data-i18n="editor">Code-editor</div>
-        <p class="editor-exit-hint" id="editor-exit-hint" data-i18n="editorExit">Druk op Escape om verder te gaan naar Controleer mijn HTML.</p>
-        <div id="code-editor"></div>
+        <div id="code-editor"><p class="editor-exit-hint" id="editor-exit-hint" data-i18n="editorExit">Druk op Escape om verder te gaan naar Controleer mijn HTML.</p></div>
         <div id="desktop-actions">
           <div class="run-row" id="workspace-actions">
             <button id="run-code" type="button" data-i18n="check" class="brand-btn run-btn">Controleer mijn HTML</button>
@@ -1785,7 +1769,6 @@ html.dark .topbar.learning-header .opdracht span {
       <div class="draft-state">
         <span id="save-status" role="status"></span>
         <button id="retry-save" data-i18n="retrySave" class="small-btn" type="button" hidden>Probeer opnieuw op te slaan</button>
-        <span id="revision-status"></span>
       </div>
       <div class="section-label" data-i18n="feedback">Feedback</div>
         <div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -1804,7 +1787,7 @@ html.dark .topbar.learning-header .opdracht span {
     </section>
   </main>
 
-  <button class="fab-help" id="help-open" data-i18n-label="help" data-i18n-title="help" type="button" title="Toon HTML-formularium" aria-label="Toon HTML-formularium" aria-haspopup="dialog" aria-controls="help-modal" aria-expanded="false">?</button>
+  <button class="fab-help" id="help-open" data-reference-topic="structure" data-i18n-label="help" data-i18n-title="help" type="button" title="Toon HTML-formularium" aria-label="Toon HTML-formularium" aria-haspopup="dialog" aria-controls="help-modal" aria-expanded="false">?</button>
 
   <dialog id="confirm-modal" class="modal workspace-dialog" aria-labelledby="confirm-modal-msg">
     <div class="modal-box">
@@ -1910,15 +1893,15 @@ html.dark .topbar.learning-header .opdracht span {
   <script src="assets/vendor/codemirror/codemirror.min.js"></script>
   <script src="assets/vendor/codemirror/xml.min.js"></script>
   <script src="assets/vendor/codemirror/htmlmixed.min.js"></script>
-  <script src="content/exercises.js"></script>
+  <script src="content/exercises.js?v=2"></script>
   <script src="assets/js/progress.js"></script>
   <script src="assets/js/preview.js"></script>
-  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/i18n.js?v=2"></script>
   <script src="assets/js/diagnostics.js"></script>
   <script src="assets/js/motion.js?v=2"></script>
   <script src="assets/js/workspace.js"></script>
   <script src="content/formularium/topics.js"></script>
-  <script src="assets/js/formularium.js"></script>
+  <script src="assets/js/formularium.js?v=2"></script>
   <script src="assets/js/pdf-export.js"></script>
   <script src="assets/js/submission.js"></script>
 
@@ -2063,7 +2046,7 @@ html.dark .topbar.learning-header .opdracht span {
 
   const progressBar = document.getElementById("exercise-progress");
   const mdRender = document.getElementById("md-render");
-  const conceptStrip = document.getElementById("concept-strip");
+  const learningGoal = document.getElementById("learning-goal");
   const feedback = document.getElementById("feedback");
   const preview = document.getElementById("preview");
   const topTitle = document.getElementById("exercise-title-top");
@@ -2130,13 +2113,13 @@ html.dark .topbar.learning-header .opdracht span {
       },
       {
         selector:"#run-code",
-        title:"Render website",
-        text:"Met deze knop render je jouw HTML en controleert het platform de structuur van je pagina."
+        title:"Controleer mijn HTML",
+        text:"Met deze knop werk je de preview bij en controleert het platform de structuur van je pagina."
       },
       {
         selector:"#feedback",
         title:"Feedback",
-        text:"Na het renderen verschijnt hier feedback. Bij fouten krijg je een concrete aanwijzing om verder te zoeken."
+        text:"Na het controleren verschijnt hier feedback. Bij fouten krijg je een concrete aanwijzing om verder te zoeken."
       },
       {
         selector:"#preview-pane",
@@ -2151,7 +2134,7 @@ html.dark .topbar.learning-header .opdracht span {
       {
         selector:"#help-open",
         title:"Formularium",
-        text:"Het vraagteken opent het HTML-formularium met voorbeelden van tags, attributen, lijsten, media en veelgemaakte fouten."
+        text:"Het vraagteken opent het HTML-formularium bij het onderwerp van deze oefening, met voorbeelden van tags, attributen, lijsten, media en veelgemaakte fouten."
       }
     ]
   };
@@ -2201,34 +2184,64 @@ html.dark .topbar.learning-header .opdracht span {
       note.textContent = tr(feedbackNote);
       output.append(note);
     }
+    // One block per category: the messages, then each next step and each formularium topic once.
+    const groups = new Map();
     for (const item of checkFeedback){
+      if (!groups.has(item.category)) groups.set(item.category, []);
+      groups.get(item.category).push(item);
+    }
+    const topicTitles = new Map((window.HTMLKReferenceTopics || []).map(topic => [topic.id, topic.title]));
+    for (const [category, items] of groups){
       const row = document.createElement("div");
       row.className = "feedback-entry";
-      row.dataset.category = item.category;
+      row.dataset.category = category;
       const title = document.createElement("strong");
-      title.textContent = tr(item.category);
-      row.append(title);
-      if (Number.isInteger(item.line) && item.line > 0){
-        const key = Number.isInteger(item.column) && item.column > 0 ? "location" : "lineOnly";
-        row.append(" · " + tr(key, item));
+      title.textContent = tr(category);
+      const messages = document.createElement(items.length > 1 ? "ul" : "div");
+      messages.className = "feedback-messages";
+      const steps = new Set();
+      const topics = new Set();
+      for (const item of items){
+        const message = document.createElement(items.length > 1 ? "li" : "p");
+        if (Number.isInteger(item.line) && item.line > 0){
+          const key = Number.isInteger(item.column) && item.column > 0 ? "location" : "lineOnly";
+          message.append(tr(key, item) + ": ");
+        }
+        const args = { ...item.values };
+        if (args.partKey) args.part = tr(args.partKey, args);
+        message.append(tr(item.key, args));
+        messages.append(message);
+        steps.add(tr(item.step || category + "Step"));
+        topics.add(window.HTMLKFormularium.topicFor(EXERCISES[currentIdx], item));
       }
-      const args = { ...item.values };
-      if (args.partKey) args.part = tr(args.partKey, args);
-      row.append("\n" + tr(item.key, args));
-      row.append("\n" + tr(item.step || item.category + "Step"));
-      const topic = window.HTMLKFormularium.topicFor(EXERCISES[currentIdx], item);
-      const link = document.createElement("a");
-      link.href = "#reference-" + topic;
-      link.dataset.referenceTopic = topic;
-      link.setAttribute("aria-haspopup", "dialog");
-      link.setAttribute("aria-controls", "help-modal");
-      link.setAttribute("aria-expanded", "false");
-      link.textContent = tr("conceptLink");
-      row.append("\n", link);
+      row.append(title, messages);
+      for (const step of steps){
+        const line = document.createElement("p");
+        line.className = "feedback-step";
+        line.textContent = step;
+        row.append(line);
+      }
+      for (const topic of topics){
+        const link = document.createElement("a");
+        link.href = "#reference-" + topic;
+        link.dataset.referenceTopic = topic;
+        link.setAttribute("aria-haspopup", "dialog");
+        link.setAttribute("aria-controls", "help-modal");
+        link.setAttribute("aria-expanded", "false");
+        link.textContent = tr("conceptLink") + (topics.size > 1 && topicTitles.has(topic) ? ": " + topicTitles.get(topic) : "");
+        const holder = document.createElement("p");
+        holder.className = "feedback-link";
+        holder.append(link);
+        row.append(holder);
+      }
       output.append(row);
     }
     feedback.replaceChildren(output);
-    if (reveal) window.HTMLKMotion.reveal(feedback);
+    if (reveal){
+      window.HTMLKMotion.reveal(feedback);
+      // Bring the start of the feedback into view without moving focus from the check button.
+      feedback.firstElementChild?.scrollIntoView({ block:"nearest", behavior:"auto" });
+    }
   }
 
   function noteFeedback(key){
@@ -2247,13 +2260,25 @@ html.dark .topbar.learning-header .opdracht span {
     return { status, last, olderPass:passing !== null && readSnapshot(passing)?.status === "success" };
   }
 
+  // Saving is silent while it works. Only a problem, and the recovery after one, is shown.
+  let saveProblem = false;
+  let recovered = null;
   function renderSaveStatus(){
-    const draft = EXERCISES[currentIdx] && progress.get(codeKey(currentIdx));
-    let message = typeof draft === "string" ? "saveSaved" : "saveNew";
+    let message = "";
     if (progress.hasPending) message = "saveUnsaved";
     if (progress.unavailable) message = "saveUnavailable";
+    const draft = EXERCISES[currentIdx] && progress.get(codeKey(currentIdx));
+    if (message){
+      saveProblem = true;
+      recovered = null;
+    } else if (saveProblem){
+      saveProblem = false;
+      recovered = { idx:currentIdx, draft };
+    }
+    if (!message && recovered?.idx === currentIdx && recovered.draft === draft) message = "saveRecovered";
+    else if (!message) recovered = null;
     const text = document.getElementById("save-status");
-    const next = tr(message);
+    const next = message ? tr(message) : "";
     if (text.textContent !== next){
       if (text.textContent) window.HTMLKMotion.reveal(text, { fadeOnly:true, duration:150 });
       text.textContent = next;
@@ -2277,24 +2302,21 @@ html.dark .topbar.learning-header .opdracht span {
       btn.className = "exercise-btn" + (isCurrent ? " current" : "")
         + (state.status === "success" ? " done" : state.status === "fail" ? " fail" : "");
       btn.dataset.status = state.status;
-      const status = tr("revision_" + state.status);
-      btn.title = ex.title + " — " + status;
+      // The circle's colour shows the status; its tooltip and accessible name carry the details.
+      const outcome = state.status === "draft" && state.last ? " · " + tr("previous_" + state.last.status) : "";
+      const history = state.olderPass && state.status !== "success" && state.last?.status !== "success" ? " · " + tr("earlierPass") : "";
+      btn.title = ex.title + " — " + tr("revision_" + state.status) + outcome + history;
       btn.setAttribute("aria-label", btn.title);
       if (isCurrent) btn.setAttribute("aria-current", "step");
       else btn.removeAttribute("aria-current");
-      if (isCurrent){
-        exerciseIndicator?.select(btn);
-        const outcome = state.status === "draft" && state.last ? " · " + tr("previous_" + state.last.status) : "";
-        const history = state.olderPass && state.status !== "success" && state.last?.status !== "success" ? " · " + tr("earlierPass") : "";
-        document.getElementById("revision-status").textContent = status + outcome + history;
-      }
+      if (isCurrent) exerciseIndicator?.select(btn);
     });
     renderSaveStatus();
     syncTopbarHeight();
   }
 
   function renderMarkdown(ex){
-    document.getElementById("exercise-reference").dataset.referenceTopic = window.HTMLKFormularium.topicFor(ex);
+    document.getElementById("help-open").dataset.referenceTopic = window.HTMLKFormularium.topicFor(ex);
     const md = ex?.referenceMarkdown
       ? ex.markdown + "\n\n## Gegeven\n\n" + ex.referenceMarkdown
       : ex?.markdown || "";
@@ -2313,27 +2335,10 @@ html.dark .topbar.learning-header .opdracht span {
     details.querySelector("code").textContent = ready ? exercise.workedExample : "";
   }
 
-  function renderConceptStrip(ex){
-    if (!conceptStrip) return;
-    const labels = conceptLabelsForExercise(ex);
-    conceptStrip.innerHTML = "";
-
-    if (!labels.length){
-      const pill = document.createElement("span");
-      pill.className = "concept-pill muted";
-      pill.textContent = "HTML";
-      conceptStrip.appendChild(pill);
-      return;
-    }
-
-    labels.forEach((label, index) => {
-      const pill = document.createElement("span");
-      pill.className = "concept-pill";
-      pill.textContent = label;
-      pill.id = "concept-" + ex.concepts[index];
-      pill.tabIndex = -1;
-      conceptStrip.appendChild(pill);
-    });
+  function renderLearningGoal(ex){
+    const description = CONCEPTS[ex?.concepts?.[0]]?.description || "";
+    learningGoal.querySelector("span").textContent = description;
+    learningGoal.hidden = !description;
   }
 
   function stripMarkdownForSummary(md){
@@ -2401,7 +2406,7 @@ html.dark .topbar.learning-header .opdracht span {
     renderProgress();
     topTitle.textContent = demoExercise?.title || "Rondleiding";
     renderMarkdown(demoExercise);
-    renderConceptStrip(demoExercise);
+    renderLearningGoal(demoExercise);
     setEditorValueWithoutAutosave(TOUR_DEMO_SOURCE);
     updatePreviewTitle(TOUR_DEMO_SOURCE);
     renderPreview(TOUR_DEMO_SOURCE);
@@ -3328,7 +3333,7 @@ html.dark .topbar.learning-header .opdracht span {
     topTitle.textContent = ex.title;
 
     renderMarkdown(ex);
-    renderConceptStrip(ex);
+    renderLearningGoal(ex);
     renderWorkedExample(ex);
 
     const saved = progress.get(codeKey(currentIdx));
@@ -3701,6 +3706,10 @@ html.dark .topbar.learning-header .opdracht span {
 
     setupTopbarObservers();
     editor.getInputField().setAttribute("aria-describedby", "editor-exit-hint");
+    document.addEventListener("keydown", event => {
+      if (event.key === "Tab") document.documentElement.classList.add("htmlk-keyboard");
+    }, true);
+    document.addEventListener("pointerdown", () => document.documentElement.classList.remove("htmlk-keyboard"), true);
     window.HTMLKFormularium.setup();
     window.HTMLKSubmission.setup({ readCandidate:readSubmissionCandidate, t:tr });
     exerciseIndicator = window.HTMLKMotion.indicator(progressBar, { side:9, bottom:6 });

@@ -108,7 +108,7 @@ async function checkLint(browser) {
     await load();
     await setCode(documentWith("<div><span>Voorbeeld</div>"));
     await check();
-    assert.match(await feedback(), /HTML-syntax · Regel \d+, kolom \d+.*Sluit geneste tags/s, "The vendored tag-pair diagnostic is visible in the learner flow");
+    assert.match(await feedback(), /HTML-syntax\s+Regel \d+, kolom \d+: .*Sluit geneste tags/s, "The vendored tag-pair diagnostic is visible in the learner flow");
     assert.equal(await success.isVisible(), false, "Invalid nesting must not pass");
     if (evidence) await page.screenshot({ path: path.join(evidence, "lint-desktop.png"), fullPage: true });
 
@@ -267,7 +267,7 @@ async function checkReorderedCourse(browser) {
       localStorage.setItem("htmlk-saved-" + COURSE_ID + "-index", JSON.stringify([key]));
     });
     const script = await fs.readFile(path.join(root, "content", "exercises.js"), "utf8");
-    await context.route("**/content/exercises.js", route => route.fulfill({
+    await context.route("**/content/exercises.js*", route => route.fulfill({
       contentType: "text/javascript",
       body: script + "\nwindow.HTMLK_CONTENT.exercises[0].order = 2;\nwindow.HTMLK_CONTENT.exercises[1].order = 1;"
     }));
@@ -321,13 +321,13 @@ async function checkRevisions(browser) {
     assert.equal(await exercise(1).getAttribute("data-status"), "draft");
     await check();
     assert.equal(await exercise(1).getAttribute("data-status"), "fail");
-    assert.match(await page.locator("#revision-status").innerText(), /Eerder geslaagde versie bewaard/);
+    assert.match(await exercise(1).getAttribute("aria-label"), /Eerder geslaagde code bewaard/);
     await setCode(draft);
     assert.equal(await exercise(1).getAttribute("data-status"), "draft");
     await exercise(2).click();
     await page.reload();
     assert.equal(await getCode(), draft);
-    assert.match(await page.locator("#revision-status").innerText(), /Concept nog niet gecontroleerd.*Laatste controle vroeg aanpassingen/);
+    assert.match(await exercise(1).getAttribute("aria-label"), /Gewijzigd, nog niet gecontroleerd.*Laatste controle vroeg aanpassingen/);
     const batches = await page.evaluate(() => {
       const date = _dateKeyLocal();
       return ["checked", "passing"].map(mode => getSavedForDate(date, mode).map(item => [item.exerciseId, item.status, item.html]));
@@ -353,7 +353,7 @@ async function checkRevisions(browser) {
     await page.reload();
     assert.equal(await getCode(), draft);
     assert.equal(await exercise(1).getAttribute("data-status"), "draft");
-    assert.match(await page.locator("#revision-status").innerText(), /Laatste controle vroeg aanpassingen/,
+    assert.match(await exercise(1).getAttribute("aria-label"), /Laatste controle vroeg aanpassingen/,
       "Reload recovers the most recent durable check after a partial storage write");
   } finally {
     await context.close();
@@ -396,7 +396,7 @@ async function checkStorageRecovery(browser) {
       assert.equal((await downloadHtml(page)).source, draft);
       await page.evaluate(() => window.restoreStorage());
       await page.locator("#retry-save").click();
-      assert.match(await page.locator("#save-status").innerText(), /Concept opgeslagen/);
+      assert.match(await page.locator("#save-status").innerText(), /Je werk is weer opgeslagen/);
       assert.equal(await page.evaluate(() => localStorage.getItem(codeKey(0))), draft);
       assert.equal(await page.evaluate(() => localStorage.getItem(codeKey(1))), other);
       await page.evaluate(() => localStorage.setItem("unrelated", "retained"));
@@ -471,8 +471,9 @@ async function checkLanguage(browser) {
     await page.locator("#run-code").press("Enter");
     assert.match(await feedback(), /HTML-syntax.*Oefenvereiste/s);
     assert.equal(await page.locator('#feedback [data-category="requirement"]').first().innerText().then(value => /Regel \d/.test(value)), false);
+    assert.equal(await page.locator('#feedback [data-category="requirement"] .feedback-step').count(), 1, "Each feedback group states its next step once");
     assert.equal(await page.locator("#feedback a").first().getAttribute("href"), "#reference-nesting");
-    await page.locator("#concept-document_structure").waitFor({ state:"attached" });
+    assert.match(await page.locator("#learning-goal").textContent(), /geldige HTML-pagina/);
 
     await page.getByRole("button", { name:"ENG" }).click();
     assert.match(await feedback(), /HTML syntax.*Exercise requirement/s);
@@ -483,7 +484,7 @@ async function checkLanguage(browser) {
     await page.locator(".language-note").waitFor();
     assert.match(await page.locator(".language-note").innerText(), /PDF reports are in Dutch/);
     await page.locator("#view-code").click();
-    assert.match(await page.locator("#save-status").innerText(), /Draft saved/);
+    assert.equal(await page.locator("#save-status").textContent(), "", "Saving is silent while it works");
     assert.equal(await getCode(), source);
     const english = await downloadHtml(page);
     await page.locator("#reset-progress").click();
@@ -530,13 +531,13 @@ async function checkReference(browser) {
     assert.equal(await getCode(), draft, "Contextual help preserves the original draft");
 
     await exercise(6).click();
-    await page.locator("#exercise-reference").click();
+    await page.locator("#help-open").click();
     const images = reference.locator("#reference-images");
     await images.waitFor();
     assert.match(await images.innerText(), /alternatieve tekst/);
     if (evidence) await page.screenshot({ path:path.join(evidence, "reference-desktop.png") });
     await page.keyboard.press("Escape");
-    await page.waitForFunction(() => document.activeElement.id === "exercise-reference");
+    await page.waitForFunction(() => document.activeElement.id === "help-open");
   } finally {
     await context.close();
   }
@@ -553,9 +554,9 @@ async function checkKeyboard(browser) {
     await page.keyboard.press("Tab");
     assert.equal(await page.evaluate(() => document.activeElement.id), "md-render");
     await page.keyboard.press("Tab");
-    assert.equal(await page.evaluate(() => document.activeElement.id), "exercise-reference");
-    await page.keyboard.press("Tab");
     assert(await page.evaluate(() => document.activeElement.classList.contains("CodeMirror") || !!document.activeElement.closest(".CodeMirror")));
+    assert(await page.locator("#editor-exit-hint").evaluate(hint => hint.getBoundingClientRect().width > 50),
+      "The Escape hint shows while the editor has keyboard focus");
     await page.keyboard.press("Control+a");
     const source = documentWith("<h1>Pagina met toetsenbord</h1>");
     await page.keyboard.insertText(source);
@@ -747,7 +748,7 @@ async function checkSubmission(browser, mobile = false) {
   try {
     if (mobile) {
       const catalog = await fs.readFile(path.join(root, "content/exercises.js"), "utf8");
-      await context.route("**/content/exercises.js", route => route.fulfill({
+      await context.route("**/content/exercises.js*", route => route.fulfill({
         contentType:"text/javascript",
         body:catalog + '\nwindow.HTMLK_CONTENT.exercises[9].schoolSubmissionUrl = "' + schoolUrl + '";'
       }));
@@ -1053,7 +1054,7 @@ async function checkWorkspaceMotion(browser, reduced = false) {
     const partial = (await fs.readFile(path.join(root, "tests", "fixtures", "html", "pilot", "answer-partial.html"), "utf8"))
       .replace(/\r\n/g, "\n");
     await setCode(partial);
-    assert.match(await page.locator("#save-status").innerText(), /opgeslagen op dit toestel/i);
+    assert.equal(await page.locator("#save-status").textContent(), "");
     assert.equal(await page.evaluate(() => progress.get(codeKey(currentIdx))), partial);
     await check();
     assert.match(await feedback(), /attribuut alt/);

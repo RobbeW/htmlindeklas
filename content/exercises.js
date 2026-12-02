@@ -781,7 +781,7 @@ window.HTMLK_CONTENT = {
       "order": 11
     },
     {
-      "title": "Creatieve opdracht 12 — Synthese: Favoriete film",
+      "title": "Creatieve oefening 12 — Synthese: Favoriete film",
       "markdown": "# Synthese - Jouw Favoriete Film\n\n## Gevraagd\nMaak een HTML-pagina voor jouw favoriete film.\n\nZorg dat aanwezig is:\n- `title`\n- `h1`\n- minstens 2 subtitels (`h2`)\n- minstens 2 alinea's (`p`)\n- minstens 1 vet en 1 schuingedrukt woord\n- `img`\n- `iframe`\n- lijst met minstens 5 acteurs (ol of ul)",
       "starter": "\n...",
       "eval": {
@@ -893,7 +893,7 @@ window.HTMLK_CONTENT = {
       "order": 12
     },
     {
-      "title": "Creatieve opdracht 13 — Synthese: Favoriete dier",
+      "title": "Creatieve oefening 13 — Synthese: Favoriete dier",
       "markdown": "# Synthese - Jouw Favoriete Dier\n\n## Gevraagd\nMaak een HTML-pagina voor jouw favoriete dier.\n\nZorg dat aanwezig is:\n- `title`\n- `h1`\n- minstens 2 subtitels (`h2`)\n- minstens 2 alinea's (`p`)\n- minstens 1 vet en 1 schuingedrukt woord\n- `img`\n- `iframe`\n- lijst met 5 naamvoorstellen (ol of ul)",
       "starter": "\n...",
       "eval": {

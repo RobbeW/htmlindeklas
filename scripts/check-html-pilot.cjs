@@ -61,7 +61,7 @@ async function makeSubmissions(browser, bundle, work) {
     await page.locator('a[href="platform.html?lang=nl"]').first().click();
     await page.locator(".CodeMirror").waitFor();
     await exercise(10).click();
-    await page.locator("#exercise-reference").press("Enter");
+    await page.locator("#help-open").press("Enter");
     await page.getByRole("dialog", { name:"HTML-formularium" }).waitFor();
     await page.keyboard.press("Escape");
     await page.locator("#help-modal").waitFor({ state:"hidden" });

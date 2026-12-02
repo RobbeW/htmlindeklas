@@ -6,8 +6,6 @@
   --workspace-dark-code: #363c4a;
   --workspace-dark-muted: #cbd2df;
   --workspace-dark-accent: #c7afff;
-  --workspace-dark-pill: #302b42;
-  --workspace-dark-pill-border: #4a4264;
   --workspace-control-surface: var(--panel);
 }
 
@@ -30,9 +28,40 @@
 #mobile-workspace-controls { display:none; }
 .assignment-view, .code-view { min-width:0; }
 .assignment-view .section-label, .code-view .section-label { margin-bottom:.4rem; }
-.assignment-view .concept-strip { margin-top:.5rem; }
-.assignment-view .assignment-reference { display:inline-block; margin-top:.5rem; }
-.editor-exit-hint { font-size:.78rem; margin:.25rem 0; }
+.assignment-view .learning-goal { margin:0 0 .5rem; }
+.code-view #desktop-actions { margin-top:.75rem; }
+.code-view .draft-state:not(:has(#save-status:not(:empty), #retry-save:not([hidden]))) { display:none; }
+.code-view > .section-label:not(:first-child) { margin-top:1rem; }
+
+/* The editor keeps Tab for indentation; Escape leaves it. Screen readers get the hint through
+   aria-describedby. Sighted keyboard users see it only while the editor has keyboard focus. */
+#code-editor { position:relative; }
+.editor-exit-hint {
+  position:absolute;
+  right:.5rem;
+  bottom:.5rem;
+  z-index:5;
+  width:1px;
+  height:1px;
+  margin:0;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+  pointer-events:none;
+}
+.htmlk-keyboard #code-editor:has(.CodeMirror-focused) .editor-exit-hint {
+  width:auto;
+  height:auto;
+  max-width:calc(100% - 1rem);
+  padding:.3rem .55rem;
+  clip-path:none;
+  white-space:normal;
+  border-radius:var(--radius-small);
+  background:var(--brand-purple-dark);
+  color:var(--brand-white);
+  font-size:.78rem;
+  animation:htmlk-detail-fade var(--motion-fast) var(--ease-out) both;
+}
 body.dark {
   --focus-ring:var(--brand-white);
   --workspace-control-surface:var(--workspace-dark-panel);

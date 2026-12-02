@@ -28,7 +28,6 @@
     const dialog = document.getElementById("help-modal");
     const navigation = document.getElementById("reference-topics");
     const sections = document.getElementById("reference-sections");
-    const general = document.getElementById("help-open");
     const cards = new Map();
 
     function select(id) {
@@ -96,7 +95,7 @@
       trigger.setAttribute("aria-expanded", "false");
     }
 
-    general.addEventListener("click", () => open(general));
+    // The "?" button carries the current exercise's topic, so one handler serves it and the feedback links.
     document.addEventListener("click", event => {
       const trigger = event.target.closest("[data-reference-topic]");
       if (!trigger) return;
