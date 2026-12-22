@@ -1168,6 +1168,7 @@
   .feedback-entry:last-child { margin-bottom:0; }
   .feedback-entry p { margin:.15rem 0 0; }
   .feedback-entry ul.feedback-messages { margin:.15rem 0 0; padding-left:1.15rem; }
+  .feedback-entry[data-category="requirement"] ul.feedback-messages { padding-left:1.7rem; list-style-type:"✗ "; }
   .feedback-entry ul.feedback-messages li { margin:.1rem 0; }
   .feedback-entry .feedback-step { opacity:.88; }
   .feedback-entry a { color:var(--brand-aqua); text-decoration:underline; }
@@ -1925,11 +1926,11 @@ html.dark .topbar.learning-header .opdracht span {
   <script src="content/exercises.js?v=2"></script>
   <script src="assets/js/progress.js"></script>
   <script src="assets/js/preview.js"></script>
-  <script src="assets/js/i18n.js?v=2"></script>
+  <script src="assets/js/i18n.js?v=3"></script>
   <script src="assets/js/diagnostics.js"></script>
   <script src="assets/js/motion.js?v=3"></script>
   <script src="assets/js/workspace.js?v=2"></script>
-  <script src="content/formularium/topics.js"></script>
+  <script src="content/formularium/topics.js?v=2"></script>
   <script src="assets/js/formularium.js?v=2"></script>
   <script src="assets/js/pdf-export.js"></script>
   <script src="assets/js/submission.js?v=2"></script>
@@ -2204,6 +2205,7 @@ html.dark .topbar.learning-header .opdracht span {
 
   let feedbackNote = "waitingFeedback";
   let checkFeedback = [];
+  let checkTests = null;
 
   function renderFeedback(reveal = false){
     const output = document.createDocumentFragment();
@@ -2225,13 +2227,14 @@ html.dark .topbar.learning-header .opdracht span {
       row.className = "feedback-entry";
       row.dataset.category = category;
       const title = document.createElement("strong");
-      title.textContent = tr(category);
-      const messages = document.createElement(items.length > 1 ? "ul" : "div");
+      const tests = category === "requirement" ? checkTests : null;
+      title.textContent = tests ? tr("testsFailed", tests) : tr(category);
+      const messages = document.createElement(tests || items.length > 1 ? "ul" : "div");
       messages.className = "feedback-messages";
       const steps = new Set();
       const topics = new Set();
       for (const item of items){
-        const message = document.createElement(items.length > 1 ? "li" : "p");
+        const message = document.createElement(tests || items.length > 1 ? "li" : "p");
         if (Number.isInteger(item.line) && item.line > 0){
           const key = Number.isInteger(item.column) && item.column > 0 ? "location" : "lineOnly";
           message.append(tr(key, item) + ": ");
@@ -2912,7 +2915,8 @@ html.dark .topbar.learning-header .opdracht span {
     const exercise = EXERCISES[currentIdx];
     const raw = editor.getValue();
     if (_srcHasPlaceholderDots(raw)){
-      return { ok:false, items:[{ category:"requirement", key:"placeholder" }] };
+      const placeholder = { category:"requirement", key:"placeholder" };
+      return { ok:false, tests:null, items:[placeholder], feedback:[placeholder] };
     }
     const lint = runHtmlLint(raw, lintRulesForExercise(exercise));
     const doc = _parseDom(raw);
@@ -2923,9 +2927,13 @@ html.dark .topbar.learning-header .opdracht span {
     }) : [{ category:"requirement", key:"parseFailed" }];
     const syntax = lint.items.filter(item => item.category === "syntax");
     const style = lint.items.filter(item => item.category === "style");
+    const total = (exercise.eval?.checks || []).filter(check => !check.textCheck || exercise.eval.enforceText).length;
     return {
       ok:syntax.length === 0 && requirements.length === 0,
       notice:lint.notice,
+      tests:doc ? { passed:total - requirements.length, total } : null,
+      // Learners see every failing test. The saved record keeps its own short selection in `items`.
+      feedback:[...syntax.slice(0, 4).filter(error => !requirements.some(item => item.key === error.key)), ...requirements, ...style.slice(0, 2)],
       items:[...syntax.slice(0, 4), ...requirements.filter(item => !syntax.some(error => error.key === item.key)).slice(0, 4), ...style.slice(0, 2)]
     };
   }
@@ -3492,8 +3500,9 @@ html.dark .topbar.learning-header .opdracht span {
     const result = evaluateCurrent();
     feedbackNote = result.ok ? (result.notice ? "syntaxPartial" : "checkPassed") : "";
     checkFeedback = result.notice
-      ? [{ category:"syntax", key:result.notice, step:"retryStep" }, ...result.items]
-      : result.items;
+      ? [{ category:"syntax", key:result.notice, step:"retryStep" }, ...result.feedback]
+      : result.feedback;
+    checkTests = result.tests;
     renderFeedback(true);
 
     progress.set(codeKey(currentIdx), code);

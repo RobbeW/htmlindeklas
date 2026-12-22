@@ -131,8 +131,8 @@ async function checkLint(browser) {
     const source = documentWith("<p>Mijn voorlopige pagina</p>");
     await unavailable.setCode(source);
     await unavailable.page.locator("#run-code").press("Enter");
-    assert.match(await unavailable.feedback(), /syntaxcontrole kon niet laden.*oefenvereisten zijn gecontroleerd/s);
-    assert.match(await unavailable.feedback(), /Je voldoet aan de oefenvereisten/);
+    assert.match(await unavailable.feedback(), /syntaxcontrole kon niet laden.*tests van deze oefening zijn uitgevoerd/s);
+    assert.match(await unavailable.feedback(), /Je code slaagt voor alle tests/);
     assert.equal(await unavailable.success.isVisible(), false, "A partial check does not show a full-pass dialog");
     assert.equal(await unavailable.exercise(1).evaluate(button => button.classList.contains("done")), false, "A partial check does not mark the exercise done");
     if (evidence) await unavailable.page.screenshot({ path: path.join(evidence, "lint-unavailable-mobile.png"), fullPage: true });
@@ -169,7 +169,7 @@ async function checkVideo(browser) {
     await setCode(starter.replace("</body>", '<iframe src="https://media.example.test/embed/demo" title="Video"></iframe></body>'));
     await check();
     await success.waitFor();
-    assert.match(await page.locator("#confirm-modal-msg").innerText(), /HTML voldoet aan de oefenvereisten/);
+    assert.match(await page.locator("#confirm-modal-msg").innerText(), /je code slaagt voor alle tests/);
     assert.equal(await page.locator("#eval-toast").isVisible(), false, "A successful retry dismisses the previous error");
     if (evidence) await page.screenshot({ path: path.join(evidence, "video-check-desktop.png"), fullPage: true });
   } finally {
@@ -469,14 +469,14 @@ async function checkLanguage(browser) {
     await page.locator("#view-preview").click();
     await page.frameLocator("#preview").getByText("Leerlingwerk").waitFor();
     await page.locator("#run-code").press("Enter");
-    assert.match(await feedback(), /HTML-syntax.*Oefenvereiste/s);
+    assert.match(await feedback(), /HTML-syntax.*slaagt voor \d+ van de \d+ tests/s);
     assert.equal(await page.locator('#feedback [data-category="requirement"]').first().innerText().then(value => /Regel \d/.test(value)), false);
     assert.equal(await page.locator('#feedback [data-category="requirement"] .feedback-step').count(), 1, "Each feedback group states its next step once");
     assert.equal(await page.locator("#feedback a").first().getAttribute("href"), "#reference-nesting");
     assert.match(await page.locator("#learning-goal").textContent(), /geldige HTML-pagina/);
 
     await page.getByRole("button", { name:"ENG" }).click();
-    assert.match(await feedback(), /HTML syntax.*Exercise requirement/s);
+    assert.match(await feedback(), /HTML syntax.*passes \d+ of \d+ tests/s);
     assert.equal(await page.locator("#run-code").textContent(), "Check my HTML");
     assert.equal(await page.locator(".CodeMirror textarea").getAttribute("aria-label"), "Code editor");
     assert.equal(await page.locator("#help-open").getAttribute("aria-label"), "Open the HTML reference");
@@ -493,7 +493,7 @@ async function checkLanguage(browser) {
     assert.equal(await page.locator("#view-code").getAttribute("aria-selected"), "true");
     if (evidence) await page.screenshot({ path:path.join(evidence, "english-feedback-mobile.png"), fullPage:true });
     await page.getByRole("button", { name:"NL", exact:true }).click();
-    assert.match(await feedback(), /HTML-syntax.*Oefenvereiste/s);
+    assert.match(await feedback(), /HTML-syntax.*slaagt voor \d+ van de \d+ tests/s);
     assert.equal(await page.locator("#run-code").textContent(), "Controleer mijn HTML");
     assert.deepEqual(await downloadHtml(page), english);
     assert.equal(await getCode(), source);
@@ -1020,6 +1020,31 @@ async function checkLaunchReduced(browser) {
   }
 }
 
+async function checkFailingTests(browser) {
+  const { context, page, setCode, load, check, feedback } = await openWorkspace(browser);
+  try {
+    await load();
+    const failing = page.locator('#feedback [data-category="requirement"] li');
+    await setCode("<!DOCTYPE html>\n<html>\n<head></head>\n</html>");
+    await check();
+    assert.match(await feedback(), /slaagt voor 3 van de 4 tests/);
+    assert.deepEqual(await failing.allInnerTexts(), ["Voeg <body> en </body> toe."], "One failing test is still a list");
+    await page.locator(".exercise-btn").nth(10).click();
+    await setCode("<p>x</p>");
+    await check();
+    const [, passed, total] = (await feedback()).match(/slaagt voor (\d+) van de (\d+) tests/).map(Number);
+    assert.equal(total, 19);
+    assert.equal(await failing.count(), total - passed, "Every failing test is listed");
+    assert.equal(await page.locator("#feedback").getByText("<!DOCTYPE html>").count(), 1, "A missing doctype is reported once");
+    await setCode("<...>");
+    await check();
+    assert.match(await feedback(), /tests zijn nog niet uitgevoerd/);
+    assert.doesNotMatch(await feedback(), /van de/);
+  } finally {
+    await context.close();
+  }
+}
+
 async function checkAuditFixes(browser) {
   const { context, page, load } = await openWorkspace(browser, { viewport:{ width:375, height:812 } });
   try {
@@ -1221,6 +1246,7 @@ async function main() {
       [checkLaunchReduced, "MOT-02: hidden launch, reduced-motion timing and drop skip"],
       [checkWorkspaceMotion, "MOT-03: latest exercise and tab, resize, save and actual ZIP loading"],
       [browser => checkWorkspaceMotion(browser, true), "MOT-03: reduced-motion indicators and ZIP loading"],
+      [checkFailingTests, "FB-03: number of passed tests and every failing test"],
       [checkAuditFixes, "UI-01: long titles, visible step, retargeted marker, step status and dark formularium"]
     ];
     for (const [check, label] of checks) {

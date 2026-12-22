@@ -12,15 +12,15 @@ window.HTMLKReferenceTopics = [
     title: "Tags sluiten en nesten",
     wrong: "<p><strong>Let op</p></strong>",
     right: "<p><strong>Let op</strong></p>",
-    preview: "Alleen ‘Let op’ krijgt nadruk. Bij verkeerd gesloten tags moet de browser de structuur zelf herstellen.",
+    preview: "‘Let op’ staat in het vet. Bij verkeerd gesloten tags moet de browser de structuur zelf herstellen.",
     check: "Sluit eerst de binnenste tag. Controleer de gemelde regel én de regel erboven."
   },
   {
     id: "text",
-    title: "Koppen, alinea’s en tekstnadruk",
+    title: "Koppen, alinea’s en tekstopmaak",
     wrong: "<p>Bereiding</p>\n<p>Roer <p>zachtjes</p>.</p>",
     right: "<h2>Bereiding</h2>\n<p>Roer <em>zachtjes</em>.</p>",
-    preview: "De kop staat op een eigen regel boven de alinea. Alleen ‘zachtjes’ krijgt nadruk.",
+    preview: "De kop staat op een eigen regel boven de alinea. Alleen ‘zachtjes’ staat cursief.",
     check: "Gebruik h1 voor de hoofdtitel, h2 voor onderdelen en p voor alinea’s. Bij exacte tekst mag je b of strong en i of em gebruiken als de opdracht dat toestaat."
   },
   {
