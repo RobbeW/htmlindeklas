@@ -212,6 +212,7 @@
     let records = new Map();
     let busy = false;
     let loadingTimer;
+    let loadingSince = 0;
 
     function setBusy(value) {
       confirm.disabled = value || Boolean(active?.tooLarge);
@@ -220,11 +221,20 @@
       history.setAttribute("aria-busy", String(value));
       if (value && !busy) {
         message.textContent = t("submissionPreparing");
-        loadingTimer = setTimeout(() => { loading.hidden = false; }, 120);
-      }
-      if (!value) {
         clearTimeout(loadingTimer);
-        loading.hidden = true;
+        loadingTimer = setTimeout(() => {
+          loading.hidden = false;
+          loadingSince = performance.now();
+        }, window.HTMLKMotion.time("--motion-feedback-delay"));
+      }
+      // Once visible, the loader stays long enough to read. The result message never waits for it.
+      if (!value && busy) {
+        clearTimeout(loadingTimer);
+        const shown = performance.now() - loadingSince;
+        if (!loading.hidden) {
+          loadingTimer = setTimeout(() => { loading.hidden = true; },
+            Math.max(0, window.HTMLKMotion.time("--motion-feedback-min") - shown));
+        }
       }
       busy = value;
     }

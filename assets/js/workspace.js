@@ -119,7 +119,7 @@
       if (view === "code") editorScroll = editor.getScrollInfo();
       view = name;
       render();
-      window.HTMLKMotion.reveal(panels.get(view), { fadeOnly:true, duration:150 });
+      window.HTMLKMotion.reveal(panels.get(view));
       window.scrollTo({ top:offsets.get(view) ?? Math.min(window.scrollY, tabTop), behavior:"instant" });
     }
 

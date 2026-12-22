@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=ff7968036640">
   <link rel="shortcut icon" type="image/png" sizes="64x64" href="./favicon.png?v=ff7968036640">
   <!-- /generated:favicon -->
-  <link rel="stylesheet" href="assets/css/brand.css?v=2">
+  <link rel="stylesheet" href="assets/css/brand.css?v=3">
   <style>
     .section-kicker { margin: 0 0 8px; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
     *{box-sizing:border-box}
@@ -112,10 +112,15 @@
       border-radius:var(--radius-pill);
       text-decoration:none;
     }
-    .nav-links a:hover,
     .nav-links a:focus-visible{
       color:var(--brand-purple);
       background:var(--panel-soft);
+    }
+    @media (hover:hover) and (pointer:fine){
+      .nav-links a:hover{
+        color:var(--brand-purple);
+        background:var(--panel-soft);
+      }
     }
     .nav-actions{
       display:flex;
@@ -147,10 +152,15 @@
       border-radius:var(--radius-pill);
       background:currentColor;
     }
-    .menu-button:hover,
     .menu-button:focus-visible{
       background:var(--panel-soft);
       border-color:rgba(var(--brand-purple-rgb),.40);
+    }
+    @media (hover:hover) and (pointer:fine){
+      .menu-button:hover{
+        background:var(--panel-soft);
+        border-color:rgba(var(--brand-purple-rgb),.40);
+      }
     }
     .hero{
       display:grid;
@@ -189,14 +199,18 @@
     .btn-small{min-height:46px; padding:.84rem 1.15rem; font-size:1rem}
     .btn.primary,
     .btn-primary{background:var(--brand-purple); color:white; box-shadow:0 16px 30px rgba(var(--brand-purple-rgb),.23)}
-    .btn.primary:hover,
-    .btn-primary:hover,
     .btn-primary:focus-visible{background:var(--brand-purple-dark)}
+    @media (hover:hover) and (pointer:fine){
+      .btn.primary:hover,
+      .btn-primary:hover{background:var(--brand-purple-dark)}
+    }
     .btn.secondary,
     .btn-secondary{background:white; color:var(--brand-purple); border-color:rgba(var(--brand-purple-rgb),.22)}
-    .btn.secondary:hover,
-    .btn-secondary:hover,
     .btn-secondary:focus-visible{background:var(--panel-soft); border-color:rgba(var(--brand-purple-rgb),.40)}
+    @media (hover:hover) and (pointer:fine){
+      .btn.secondary:hover,
+      .btn-secondary:hover{background:var(--panel-soft); border-color:rgba(var(--brand-purple-rgb),.40)}
+    }
     .hero-card{
       background:rgba(255,255,255,.88);
       border:1.5px solid var(--line);
@@ -314,10 +328,15 @@
     }
     .tree-node.root strong,.tree-node.root span{color:white}
 
-    .tree-node:hover,
-    .tree-node:focus-visible {
+    .tree-node:focus-visible{
       border-color: var(--brand-purple);
       box-shadow: 0 18px 38px rgba(var(--brand-purple-rgb),.14);
+    }
+    @media (hover:hover) and (pointer:fine){
+      .tree-node:hover{
+        border-color: var(--brand-purple);
+        box-shadow: 0 18px 38px rgba(var(--brand-purple-rgb),.14);
+      }
     }
     .tree-branches{
       position:relative;
@@ -405,10 +424,10 @@
       .delphi-dodona-pair{grid-template-columns:1fr}
       .tree-branches::before,.tree-branch::before{display:none}
     }
-    @media (max-width:760px){
+    @media (max-width:900px){
       .nav{display:grid; grid-template-columns:auto minmax(0,1fr); justify-content:initial; gap:12px; padding:12px 16px}
       .menu-button{display:inline-flex; grid-column:1; grid-row:1}
-      .brand-link{grid-column:2; grid-row:1}
+      .brand-link{grid-column:2; grid-row:1; min-height:44px}
       .brand-mark,.brand-subtitle{display:none}
       .nav-panel{display:none; grid-column:1 / -1; grid-row:2; padding:12px; border:1px solid rgba(var(--brand-purple-rgb),.16); border-radius:var(--radius-small); background:var(--brand-white); box-shadow:0 12px 28px rgba(40,32,55,.12)}
       .nav-panel.is-open{display:grid; gap:12px}
@@ -424,6 +443,12 @@
       .grid,.path{grid-template-columns:1fr}
       .page{width:min(100% - 24px, 1180px)}
       h1{letter-spacing:0; overflow-wrap:anywhere}
+    }
+    .rw-tracks .rw-title{display:flex; align-items:center; min-height:24px}
+    @media (any-pointer:coarse){
+      .nav-links a,.site-header .language-toggle a{display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px}
+      .nav-panel.is-open .nav-links a{justify-content:flex-start}
+      .rw-tracks .rw-title,.privacy-license-details summary{min-height:44px}
     }
     h1,h2,h3,h4,h5,h6,label,button,table,th,td,.btn,.brand-title,.section-title,.branch-title{letter-spacing:0}
   </style>
@@ -480,7 +505,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://robbew.github.io/htmlindeklas/#webpage","url":"https://robbew.github.io/htmlindeklas/","name":"HTML in de Klas","description":"HTML in de Klas is een browseroefenomgeving waarin leerlingen HTML schrijven en direct hun webpagina bekijken.","inLanguage":"nl-BE","about":{"@id":"https://robbew.github.io/htmlindeklas/#resource"},"mainEntity":{"@id":"https://robbew.github.io/htmlindeklas/#resource"}},{"@type":"Person","@id":"https://robbew.github.io/aiindeklas/#robbe-wulgaert","name":"Robbe Wulgaert","url":"https://robbew.github.io/aiindeklas/"},{"@type":["WebApplication","LearningResource"],"@id":"https://robbew.github.io/htmlindeklas/#resource","name":"HTML in de Klas","description":"HTML in de Klas is een browseroefenomgeving waarin leerlingen HTML schrijven en direct hun webpagina bekijken.","url":"https://robbew.github.io/htmlindeklas/","creator":{"@id":"https://robbew.github.io/aiindeklas/#robbe-wulgaert"},"license":"https://robbew.github.io/htmlindeklas/LICENSE.md","inLanguage":"nl-BE","teaches":["Webpagina’s structureren met HTML","Tekst, lijsten en media toevoegen"],"abstract":"Feedback: Live preview en automatische controles; Export: HTML-bestand of PDF; Voortgang: Lokaal bewaard in de browser","isPartOf":[{"@type":"CollectionPage","name":"Computationeel denken","url":"https://robbew.github.io/aiindeklas/computationeel-denken"}]}]}</script>
 <!-- /generated:seo-head -->
 <style id="seo-facts-styles">.seo-facts dl { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; } .seo-facts dl > div { min-width: 10rem; } .seo-facts dt { font-weight: 700; } .seo-facts dd { margin: 0; } .language-toggle a { text-decoration: none; }</style>
-<link rel="stylesheet" href="assets/css/launch.css?v=4">
+<link rel="stylesheet" href="assets/css/launch.css?v=5">
 <script>
 (() => {
   const root = document.documentElement;
@@ -714,7 +739,7 @@
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 760) setMenuState(false);
+    if (window.innerWidth > 900) setMenuState(false);
   });
 })();
 </script>

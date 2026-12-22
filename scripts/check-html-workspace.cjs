@@ -1020,6 +1020,67 @@ async function checkLaunchReduced(browser) {
   }
 }
 
+async function checkAuditFixes(browser) {
+  const { context, page, load } = await openWorkspace(browser, { viewport:{ width:375, height:812 } });
+  try {
+    await load();
+    const contrast = elements => elements.map(el => {
+      const luminance = color => color.match(/[\d.]+/g).slice(0, 3).map(Number)
+        .map(value => value / 255).map(value => value <= .03928 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4)
+        .reduce((sum, value, index) => sum + value * [.2126, .7152, .0722][index], 0);
+      let surface = el;
+      while (getComputedStyle(surface).backgroundColor === "rgba(0, 0, 0, 0)") surface = surface.parentElement;
+      const [light, dark] = [getComputedStyle(el).color, getComputedStyle(surface).backgroundColor].map(luminance).sort((x, y) => y - x);
+      return (light + .05) / (dark + .05);
+    });
+
+    await page.locator(".exercise-btn").nth(9).evaluate(button => button.click());
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), "A long title wraps");
+    assert(await page.locator("#exercise-progress").evaluate(strip => {
+      const current = strip.querySelector("[aria-current=step]").getBoundingClientRect();
+      const track = strip.getBoundingClientRect();
+      return current.left >= track.left && current.right <= track.right;
+    }), "The strip shows the current exercise");
+
+    const slide = await page.evaluate(() => {
+      const strip = document.getElementById("exercise-progress");
+      const marker = strip.querySelector(".aik-indicator");
+      const choices = strip.querySelectorAll("button");
+      const left = () => new DOMMatrixReadOnly(getComputedStyle(marker).transform).m41;
+      marker.getAnimations().forEach(animation => animation.finish());
+      choices[3].click();
+      const running = marker.getAnimations()[0];
+      running.pause();
+      running.currentTime = 80;
+      const before = left();
+      choices[7].click();
+      const [next] = marker.getAnimations();
+      next.pause();
+      next.currentTime = 0;
+      const after = left();
+      next.finish();
+      return { before, after, end:left(), target:choices[7].offsetLeft + 9 };
+    });
+    assert(Math.abs(slide.before - slide.after) < 1, "A new choice continues from the marker's position");
+    assert(Math.abs(slide.end - slide.target) < 1, "The marker goes straight to the new choice");
+
+    const steps = await page.locator(".exercise-btn").evaluateAll(buttons => {
+      buttons[1].classList.add("fail");
+      buttons[2].classList.add("done");
+      return [buttons[1], buttons[2]].map(button => getComputedStyle(button, "::after").content);
+    });
+    assert.deepEqual(steps, ['"!"', '"\u2713"'], "The status has a mark as well as a colour");
+    for (const ratio of await page.locator(".exercise-btn:is(.fail, .done)").evaluateAll(contrast)) assert(ratio >= 4.5);
+
+    await page.locator("#toggle-theme").click();
+    await page.locator("#help-open").click();
+    const ratios = await page.locator("#help-modal :is(.help-header p, .help-card:not([hidden]) :is(h3, p, strong, code))").evaluateAll(contrast);
+    assert(ratios.length > 5 && ratios.every(ratio => ratio >= 4.5), "The formularium stays readable in the dark theme");
+  } finally {
+    await context.close();
+  }
+}
+
 async function checkWorkspaceMotion(browser, reduced = false) {
   const { context, page, setCode, getCode, load, check, feedback } = await openWorkspace(browser,
     { viewport:{ width:375, height:812 }, reducedMotion:reduced ? "reduce" : "no-preference" });
@@ -1159,7 +1220,8 @@ async function main() {
       [browser => checkLaunch(browser, true), "MOT-02: narrow English launch and pointer skip"],
       [checkLaunchReduced, "MOT-02: hidden launch, reduced-motion timing and drop skip"],
       [checkWorkspaceMotion, "MOT-03: latest exercise and tab, resize, save and actual ZIP loading"],
-      [browser => checkWorkspaceMotion(browser, true), "MOT-03: reduced-motion indicators and ZIP loading"]
+      [browser => checkWorkspaceMotion(browser, true), "MOT-03: reduced-motion indicators and ZIP loading"],
+      [checkAuditFixes, "UI-01: long titles, visible step, retargeted marker, step status and dark formularium"]
     ];
     for (const [check, label] of checks) {
       try {

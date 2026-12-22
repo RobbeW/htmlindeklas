@@ -78,7 +78,7 @@
   height:.37rem;
   border-radius:50%;
   background:var(--brand-aqua);
-  --arrival:scale(.4);
+  --arrival:scale(.9);
   --delay:520ms;
 }
 .aik-launch__title {

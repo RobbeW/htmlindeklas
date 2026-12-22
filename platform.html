@@ -19,7 +19,7 @@
 
   <!-- html lint for evaluation -->
   <script src="assets/vendor/htmlhint/htmlhint.min.js"></script>
-  <link rel="stylesheet" href="assets/css/brand.css?v=2">
+  <link rel="stylesheet" href="assets/css/brand.css?v=3">
   <style>
     :root{
       /* Wordt in JS gesynchroniseerd met de echte topbar-hoogte */
@@ -187,9 +187,15 @@
       box-shadow:0 2px 8px rgba(var(--brand-purple-rgb),0.10);
       white-space:nowrap;
     }
-    .brand-btn:hover, .brand-btn:focus{
+    .brand-btn:focus{
       background:var(--brand-purple-dark);
       color:var(--brand-white);
+    }
+    @media (hover:hover) and (pointer:fine){
+      .brand-btn:hover{
+        background:var(--brand-purple-dark);
+        color:var(--brand-white);
+      }
     }
 
     .main-layout{
@@ -360,10 +366,12 @@
       cursor:pointer;
       white-space:nowrap;
     }
-    .small-btn:hover{
-      background:var(--brand-aqua);
-      border-color:var(--brand-aqua);
-      color:var(--brand-purple);
+    @media (hover:hover) and (pointer:fine){
+      .small-btn:hover{
+        background:var(--brand-aqua);
+        border-color:var(--brand-aqua);
+        color:var(--brand-purple);
+      }
     }
 
     .learning-goal{
@@ -394,10 +402,15 @@
       display:grid;
       place-items:center;
     }
-    .fab-help:hover,
     .fab-help:focus{
       background:var(--brand-purple-dark);
       box-shadow:0 20px 46px rgba(var(--brand-purple-rgb),0.42);
+    }
+    @media (hover:hover) and (pointer:fine){
+      .fab-help:hover{
+        background:var(--brand-purple-dark);
+        box-shadow:0 20px 46px rgba(var(--brand-purple-rgb),0.42);
+      }
     }
     body.tour-active:not(.tour-target-help) .fab-help{
       opacity:0;
@@ -603,9 +616,11 @@
       cursor:pointer;
       font-weight:900;
     }
-    .modal-btn:hover{
-      background:var(--brand-aqua);
-      color:var(--brand-purple);
+    @media (hover:hover) and (pointer:fine){
+      .modal-btn:hover{
+        background:var(--brand-aqua);
+        color:var(--brand-purple);
+      }
     }
 
     .modal-btn-secondary{
@@ -613,10 +628,12 @@
       color:var(--brand-purple);
       border:1.5px solid var(--brand-purple);
     }
-    .modal-btn-secondary:hover{
-      background:var(--brand-aqua);
-      color:var(--brand-purple);
-      border-color:var(--brand-aqua);
+    @media (hover:hover) and (pointer:fine){
+      .modal-btn-secondary:hover{
+        background:var(--brand-aqua);
+        color:var(--brand-purple);
+        border-color:var(--brand-aqua);
+      }
     }
 
     .field{
@@ -729,9 +746,10 @@
       z-index:9999;
       box-shadow:0 4px 16px rgba(0,0,0,0.16);
       max-width:85vw;
-      display:none;
       white-space:pre-line;
     }
+    /* Always rendered, so screen readers announce the text when it arrives. */
+    #eval-toast:empty{ padding:0; box-shadow:none; }
 
     body.dark{
       background:var(--workspace-dark-bg);
@@ -746,30 +764,17 @@
     body.dark #feedback{ background:var(--brand-white) !important; color:var(--workspace-dark-panel) !important; }
     body.dark .learning-goal{ color:var(--workspace-dark-muted); }
     body.dark .learning-goal strong{ color:var(--workspace-dark-accent); }
-    body.dark .help-card{ background:var(--workspace-dark-panel); border-color:var(--workspace-dark-border); }
-    body.dark .help-header{ border-bottom-color:var(--workspace-dark-border); }
-    body.dark .help-header p{ color:var(--workspace-dark-muted); }
-    body.dark .help-card code{
-      background:var(--workspace-dark-code);
-      color:var(--brand-white);
-    }
-    body.dark .help-card pre{
-      background:var(--workspace-dark-bg);
-      color:var(--brand-white);
-    }
-    body.dark .help-card pre code{
-      background:transparent;
-      color:var(--brand-white);
-    }
     body.dark .brand-btn{
       background:var(--brand-white);
       color:var(--brand-purple);
       border:1.5px solid var(--brand-purple);
     }
-    body.dark .brand-btn:hover{
-      background:var(--brand-aqua);
-      color:var(--brand-purple);
-      border-color:var(--brand-aqua);
+    @media (hover:hover) and (pointer:fine){
+      body.dark .brand-btn:hover{
+        background:var(--brand-aqua);
+        color:var(--brand-purple);
+        border-color:var(--brand-aqua);
+      }
     }
     body.dark .fab-help{
       background:var(--brand-aqua);
@@ -777,10 +782,15 @@
       border-color:var(--workspace-dark-panel);
       box-shadow:0 18px 44px rgba(var(--brand-aqua-rgb),0.22);
     }
-    body.dark .fab-help:hover,
     body.dark .fab-help:focus{
       background:var(--brand-white);
       color:var(--brand-purple);
+    }
+    @media (hover:hover) and (pointer:fine){
+      body.dark .fab-help:hover{
+        background:var(--brand-white);
+        color:var(--brand-purple);
+      }
     }
     body.dark .exercise-btn{ opacity:0.8; }
     body.dark .exercise-btn.current{
@@ -938,12 +948,17 @@
       box-shadow:0 16px 30px rgba(var(--brand-purple-rgb),.23);
     }
 
-    .brand-btn:hover,
     .brand-btn:focus-visible,
-    .run-btn:hover,
     .run-btn:focus-visible{
       background:var(--brand-purple-dark);
       border-color:var(--brand-purple-dark);
+    }
+    @media (hover:hover) and (pointer:fine){
+      .brand-btn:hover,
+      .run-btn:hover{
+        background:var(--brand-purple-dark);
+        border-color:var(--brand-purple-dark);
+      }
     }
 
     .main-layout{
@@ -1067,16 +1082,21 @@
       white-space:nowrap;
     }
 
-    .brand-btn:hover,
     .brand-btn:focus-visible,
-    .small-btn:hover,
     .small-btn:focus-visible,
-    .run-btn:hover,
     .run-btn:focus-visible,
-    .toolbar button:hover,
     .toolbar button:focus-visible{
       background:var(--brand-purple-dark);
       color:var(--brand-white);
+    }
+    @media (hover:hover) and (pointer:fine){
+      .brand-btn:hover,
+      .small-btn:hover,
+      .run-btn:hover,
+      .toolbar button:hover{
+        background:var(--brand-purple-dark);
+        color:var(--brand-white);
+      }
     }
 
     .exercise-progress{
@@ -1285,19 +1305,23 @@ header .app-actions #btn-pdf {
   color: var(--brand-white);
   box-shadow: var(--platform-strong-shadow);
 }
-.app-page .header-actions .primary-button:hover,
-.app-page .header-actions .secondary-button:hover,
-.app-page .header-actions .ghost-button:hover,
-.topbar .toolbar > button:hover,
-header .app-actions .btn:hover {
-  border-color: rgba(var(--brand-purple-rgb), 0.45);
-  box-shadow: 0 14px 30px rgba(var(--brand-purple-rgb), 0.12);
+@media (hover:hover) and (pointer:fine){
+  .app-page .header-actions .primary-button:hover,
+  .app-page .header-actions .secondary-button:hover,
+  .app-page .header-actions .ghost-button:hover,
+  .topbar .toolbar > button:hover,
+  header .app-actions .btn:hover{
+    border-color: rgba(var(--brand-purple-rgb), 0.45);
+    box-shadow: 0 14px 30px rgba(var(--brand-purple-rgb), 0.12);
+  }
 }
-.app-page .header-actions .primary-button:hover,
-header .app-actions .btn.primary:hover,
-header .app-actions #btn-pdf:hover {
-  background: var(--platform-brand-dark);
-  border-color: var(--platform-brand-dark);
+@media (hover:hover) and (pointer:fine){
+  .app-page .header-actions .primary-button:hover,
+  header .app-actions .btn.primary:hover,
+  header .app-actions #btn-pdf:hover{
+    background: var(--platform-brand-dark);
+    border-color: var(--platform-brand-dark);
+  }
 }
 .language-toggle {
   min-height: 42px;
@@ -1537,9 +1561,7 @@ body > header.topbar.learning-header {
   color: var(--platform-muted);
   font-size: 0.92rem;
   font-weight: 700;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .topbar.learning-header .toolbar,
@@ -1575,16 +1597,23 @@ body > header.topbar.learning-header {
   box-shadow: var(--platform-shadow);
 }
 
-.topbar.learning-header .toolbar > button:hover,
 .topbar.learning-header .toolbar > button:focus-visible,
-.topbar.learning-header .app-actions > button:hover,
 .topbar.learning-header .app-actions > button:focus-visible,
-.topbar.learning-header .app-actions > .btn:hover,
-.topbar.learning-header .app-actions > .btn:focus-visible {
+.topbar.learning-header .app-actions > .btn:focus-visible{
   background: var(--brand-white);
   border-color: rgba(var(--brand-purple-rgb), 0.45);
   color: var(--platform-brand-dark);
   box-shadow: 0 14px 30px rgba(var(--brand-purple-rgb), 0.12);
+}
+@media (hover:hover) and (pointer:fine){
+  .topbar.learning-header .toolbar > button:hover,
+  .topbar.learning-header .app-actions > button:hover,
+  .topbar.learning-header .app-actions > .btn:hover{
+    background: var(--brand-white);
+    border-color: rgba(var(--brand-purple-rgb), 0.45);
+    color: var(--platform-brand-dark);
+    box-shadow: 0 14px 30px rgba(var(--brand-purple-rgb), 0.12);
+  }
 }
 
 body.dark > header.topbar.learning-header,
@@ -1678,8 +1707,8 @@ html.dark .topbar.learning-header .opdracht span {
   }
 }
 </style>
-<link rel="stylesheet" href="assets/css/workspace.css?v=4">
-<link rel="stylesheet" href="assets/css/launch.css?v=4">
+<link rel="stylesheet" href="assets/css/workspace.css?v=5">
+<link rel="stylesheet" href="assets/css/launch.css?v=5">
 <script>
 (() => {
   const root = document.documentElement;
@@ -1887,7 +1916,7 @@ html.dark .topbar.learning-header .opdracht span {
     </div>
   </dialog>
 
-  <div id="eval-toast"></div>
+  <div id="eval-toast" role="status"></div>
 
   <!-- CodeMirror -->
   <script src="assets/vendor/codemirror/codemirror.min.js"></script>
@@ -1898,12 +1927,12 @@ html.dark .topbar.learning-header .opdracht span {
   <script src="assets/js/preview.js"></script>
   <script src="assets/js/i18n.js?v=2"></script>
   <script src="assets/js/diagnostics.js"></script>
-  <script src="assets/js/motion.js?v=2"></script>
-  <script src="assets/js/workspace.js"></script>
+  <script src="assets/js/motion.js?v=3"></script>
+  <script src="assets/js/workspace.js?v=2"></script>
   <script src="content/formularium/topics.js"></script>
   <script src="assets/js/formularium.js?v=2"></script>
   <script src="assets/js/pdf-export.js"></script>
-  <script src="assets/js/submission.js"></script>
+  <script src="assets/js/submission.js?v=2"></script>
 
   <script>
   /* =========================================================
@@ -2280,10 +2309,21 @@ html.dark .topbar.learning-header .opdracht span {
     const text = document.getElementById("save-status");
     const next = message ? tr(message) : "";
     if (text.textContent !== next){
-      if (text.textContent) window.HTMLKMotion.reveal(text, { fadeOnly:true, duration:150 });
+      if (text.textContent) window.HTMLKMotion.reveal(text);
       text.textContent = next;
     }
     document.getElementById("retry-save").hidden = !progress.hasPending;
+  }
+
+  // The strip scrolls sideways on small screens. Keep the current exercise in view without moving the page.
+  function showCurrentStep(){
+    const btn = progressBar.querySelector("[aria-current=step]");
+    if (!btn) return;
+    const margin = btn.offsetWidth;
+    const start = btn.offsetLeft - margin;
+    const end = btn.offsetLeft + btn.offsetWidth + margin - progressBar.clientWidth;
+    if (progressBar.scrollLeft > start) progressBar.scrollLeft = start;
+    else if (progressBar.scrollLeft < end) progressBar.scrollLeft = end;
   }
 
   function renderProgress(){
@@ -2486,7 +2526,14 @@ html.dark .topbar.learning-header .opdracht span {
     skipButton.textContent = tr("tourSkip");
 
     controls.append(prevButton, nextButton, skipButton);
-    callout.append(title, text, status, controls);
+    // The steps change in place, so screen readers hear each new step from this live region.
+    const step = document.createElement("div");
+    step.id = "tour-step";
+    step.setAttribute("aria-live", "polite");
+    step.setAttribute("aria-atomic", "true");
+    step.append(title, text, status);
+    callout.setAttribute("aria-describedby", step.id);
+    callout.append(step, controls);
     overlay.append(highlight, callout);
 
     let stepIndex = 0;
@@ -2565,7 +2612,7 @@ html.dark .topbar.learning-header .opdracht span {
       prevButton.disabled = stepIndex === 0;
       nextButton.textContent = tr(stepIndex === steps.length - 1 ? "tourDone" : "tourNext");
       positionTour();
-      window.HTMLKMotion.reveal(highlight, { fadeOnly:true, duration:150 });
+      window.HTMLKMotion.reveal(highlight);
       requestAnimationFrame(positionTour);
     }
 
@@ -3368,6 +3415,7 @@ html.dark .topbar.learning-header .opdracht span {
     stopWorkTimer();
     currentIdx = idx;
     loadExercise();
+    showCurrentStep();
     if (!document.getElementById("assignment-panel").hidden) {
       window.HTMLKMotion.reveal(document.getElementById("assignment-panel"));
     }
@@ -3384,9 +3432,14 @@ html.dark .topbar.learning-header .opdracht span {
     toast.textContent = tr(key);
     toast.style.background = success ? "var(--success-soft)" : "var(--danger-soft)";
     toast.style.color = success ? "var(--success-ink)" : "var(--danger-ink)";
-    toast.style.display = "block";
     clearTimeout(window.evalToastTimeout);
-    window.evalToastTimeout = setTimeout(() => { toast.style.display = "none"; }, 4200);
+    window.evalToastTimeout = setTimeout(hideToast, 4200);
+  }
+
+  function hideToast(){
+    clearTimeout(window.evalToastTimeout);
+    currentToastKey = null;
+    document.getElementById("eval-toast").textContent = "";
   }
 
   function confirmCheck(values){
@@ -3429,9 +3482,7 @@ html.dark .topbar.learning-header .opdracht span {
     const exercise = EXERCISES[currentIdx];
     if (!exercise) return;
     workspaceViews?.show("code");
-    clearTimeout(window.evalToastTimeout);
-    currentToastKey = null;
-    document.getElementById("eval-toast").style.display = "none";
+    hideToast();
     _incAttempts(currentIdx);
     stopWorkTimer();
 
@@ -3716,6 +3767,7 @@ html.dark .topbar.learning-header .opdracht span {
     workspaceViews = window.HTMLKWorkspace.setupViews(editor);
     setupSplitter();
     loadExercise();
+    if (typeof ResizeObserver === "function") new ResizeObserver(showCurrentStep).observe(progressBar);
 
     setTimeout(syncTopbarHeight, 0);
     setTimeout(syncTopbarHeight, 180);

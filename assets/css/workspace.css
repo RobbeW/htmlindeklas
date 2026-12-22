@@ -67,7 +67,7 @@ body.dark {
   --workspace-control-surface:var(--workspace-dark-panel);
 }
 body.dark .section-label,
-body.dark :is(.md-box, .help-card) :is(h1, h2, h3, h4, h5, h6, a) {
+body.dark .md-box :is(h1, h2, h3, h4, h5, h6, a) {
   color:var(--workspace-dark-accent);
 }
 #feedback { --focus-ring:var(--brand-white); }
@@ -104,6 +104,7 @@ body.dark :is(.modal-content, .modal-box, .tour-callout, #feedback) { --focus-ri
 .reference-examples pre code, #worked-example pre code { white-space:inherit; overflow-wrap:inherit; }
 #worked-example { border:1px solid var(--border); border-radius:var(--radius-control); padding:.75rem; margin-top:.75rem; }
 #worked-example summary { cursor:pointer; font-weight:700; }
+#worked-example summary, #submission-source-label { padding-block:.25rem; }
 #open-submission[hidden], #submission-dialog [hidden] { display:none !important; }
 #workspace-actions { flex-wrap:wrap; }
 #submission-dialog .modal-content { box-sizing:border-box; width:min(100%,56rem); min-width:0; }
@@ -231,6 +232,27 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
   background: var(--brand-white);
   color: var(--brand-purple);
 }
+.exercise-btn.done, .exercise-btn.fail { opacity:1; }
+.exercise-btn.done { --step-ink:var(--success-ink); --step-mark:"\2713"; background:var(--success-soft); }
+.exercise-btn.fail { --step-ink:var(--danger-ink); --step-mark:"!"; background:var(--danger-soft); }
+.exercise-btn:is(.done, .fail) { border-color:var(--step-ink); color:var(--step-ink); }
+.exercise-btn:is(.done, .fail)::after {
+  /* A mark next to the colour, so the status does not depend on colour alone. */
+  content:var(--step-mark);
+  position:absolute;
+  top:-5px;
+  right:-5px;
+  display:grid;
+  place-items:center;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--step-ink);
+  color:var(--brand-white);
+  font-size:10px;
+  line-height:1;
+}
+body.dark .exercise-btn:is(.done, .fail) { opacity:1; }
 .exercise-btn.current,
 .exercise-btn.current.done,
 .exercise-btn.current.fail {
@@ -239,7 +261,35 @@ h1,h2,h3,h4,h5,h6,label,button,table,th,td,.brand .title,.eyebrow,.help-card h3{
   color: var(--brand-white);
   box-shadow: 0 0 0 3px var(--brand-purple-tint);
 }
-.exercise-btn:hover,
-.exercise-btn:focus-visible {
+.exercise-btn:focus-visible{
   border-color: var(--brand-purple);
+}
+@media (hover:hover) and (pointer:fine){
+  .exercise-btn:hover{
+    border-color: var(--brand-purple);
+  }
+}
+
+/* Code is read from a distance on a schoolboard. 16 px also keeps iPads from zooming in on focus. */
+#code-editor .CodeMirror { font-family:var(--font-mono); font-size:15px; }
+#code-editor .CodeMirror textarea { font-size:16px; }
+@media (max-width:900px), (any-pointer:coarse) {
+  #code-editor .CodeMirror { font-size:16px; }
+}
+@media (min-width:1800px) {
+  #code-editor .CodeMirror { font-size:18px; }
+}
+
+/* Touch screens and digital schoolboards, also when a mouse is connected. */
+@media (any-pointer:coarse) {
+  .topbar .exercise-btn.exercise-btn { flex-basis:44px; width:44px; height:44px; }
+  .topbar.learning-header .exercise-progress { max-height:none; }
+  .topbar.learning-header .toolbar > button,
+  .topbar.learning-header .language-toggle button,
+  .tour-controls .brand-btn.brand-btn,
+  :is(#workspace-views, #workspace-actions, #reference-topics, .modal-actions, .submission-heading, .help-header) button,
+  :is(#submission-confirm, #submission-repeat, #retry-save),
+  .workspace-skip { min-height:44px; }
+  #worked-example summary, #submission-source-label { padding-block:.75rem; }
+  .field :is(input, select) { min-height:44px; }
 }

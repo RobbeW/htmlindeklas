@@ -3,14 +3,18 @@
   const ease = getComputedStyle(document.documentElement).getPropertyValue("--ease-standard").trim() || "ease-out";
   const reveals = new WeakMap();
 
-  function reveal(element, { fadeOnly = false, duration = 260 } = {}) {
+  // Reads a time token from brand.css, in milliseconds.
+  function time(token) {
+    return parseFloat(getComputedStyle(document.documentElement).getPropertyValue(token)) || 0;
+  }
+
+  // Frequent changes only fade. A repeat continues from the opacity the running fade has reached.
+  function reveal(element) {
     if (!element.animate) return;
-    reveals.get(element)?.cancel();
-    const fade = fadeOnly || reduced.matches;
-    const frames = fade
-      ? [{ opacity:.65 }, { opacity:1 }]
-      : [{ transform:"translateY(8px)", opacity:.75 }, { transform:"none", opacity:1 }];
-    const animation = element.animate(frames, { duration, easing:ease });
+    const running = reveals.get(element);
+    const from = running ? getComputedStyle(element).opacity : .65;
+    running?.cancel();
+    const animation = element.animate([{ opacity:from }, { opacity:1 }], { duration:time("--motion-fast"), easing:ease });
     reveals.set(element, animation);
     animation.addEventListener("finish", () => {
       if (reveals.get(element) === animation) reveals.delete(element);
@@ -39,16 +43,19 @@
       marker.hidden = false;
       if (position === next) return;
       const previous = position;
+      // A new choice takes over from where the marker is now, also halfway through a slide.
+      const { transform, opacity } = getComputedStyle(marker);
+      const from = reduced.matches ? { opacity:movement ? opacity : .35 } : { transform:movement ? transform : previous };
+      movement?.cancel();
+      movement = null;
       position = next;
       marker.style.transform = next;
       if (!animate || !previous || !marker.animate) return;
-      const frames = reduced.matches ? [{ opacity:.35 }, { opacity:1 }] : [{ transform:previous }, { transform:next }];
-      const animation = marker.animate(frames, { duration:260, easing:ease });
+      const to = reduced.matches ? { opacity:1 } : { transform:next };
+      const animation = marker.animate([from, to], { duration:time("--motion-medium"), easing:ease });
       movement = animation;
       animation.addEventListener("finish", () => {
-        if (movement !== animation) return;
-        movement = null;
-        place(true);
+        if (movement === animation) movement = null;
       }, { once:true });
     }
 
@@ -69,10 +76,10 @@
       select(button) {
         if (button === active) return;
         active = button;
-        if (!movement) place(true);
+        place(true);
       }
     };
   }
 
-  window.HTMLKMotion = { indicator, reveal };
+  window.HTMLKMotion = { indicator, reveal, time };
 })();

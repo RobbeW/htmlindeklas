@@ -44,6 +44,13 @@
   --motion-slow: 520ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-exit: 150ms;
+  --motion-stagger: 40ms;
+  --motion-feedback-delay: 300ms;
+  --motion-feedback-min: 500ms;
+  --motion-press-scale: 0.97;
+  --motion-press-scale-icon: 0.95;
+  --motion-distance: 8px;
 }
 
 :where(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
@@ -51,10 +58,9 @@
   outline-offset: var(--focus-offset);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  :where(a[href], button):where(.btn, .tree-node, .menu-button, .brand-btn, .run-btn, .small-btn, .fab-help, .exercise-btn, .modal-btn):not(:disabled) {
-    transition: transform var(--motion-fast) var(--ease-standard), opacity var(--motion-fast) var(--ease-standard);
-  }
+:where(button, a.btn, a.tree-node, .language-toggle a) {
+  transition: transform var(--motion-fast) var(--ease-out), opacity var(--motion-fast) var(--ease-out);
+  touch-action: manipulation;
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -63,16 +69,30 @@
   }
 }
 
+/* Pressed state. It follows the hover lift, so a press wins from it. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, a.btn, a.tree-node, .language-toggle a):not(:disabled):not([aria-disabled="true"]):active {
+    transform: scale(var(--motion-press-scale));
+  }
+  :where(.menu-button, .fab-help, .exercise-btn):not(:disabled):not([aria-disabled="true"]):active {
+    transform: scale(var(--motion-press-scale-icon));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html:root { scroll-behavior: auto; }
+  :where(button, a.btn, a.tree-node, .language-toggle a) { transition-property: opacity; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
-  :where(a[href], button):where(.btn, .tree-node, .menu-button, .brand-btn, .run-btn, .small-btn, .fab-help, .exercise-btn, .modal-btn):not(:disabled) {
-    transition-property: opacity;
-  }
   :where(a[href], button):where(.btn, .tree-node, .menu-button, .brand-btn, .run-btn, .small-btn, .fab-help, .exercise-btn, .modal-btn):not(:disabled):hover:not(:focus-visible) {
     opacity: .94;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(button, a.btn, a.tree-node, .language-toggle a):not(:disabled):not([aria-disabled="true"]):active {
+    opacity: .75;
   }
 }
 
